@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-11-28",
+  "last_utc_day": "2026-11-29",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -922,6 +922,131 @@
       "source_sha256": "29f9c6573116a5d9d6549a4fa9f2aae7db92538c6f2d78de7cf7ad11714684b2",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "8604c3b87ddf870ecee832a6ced8f29b2fe47835baeae139f479c5788a0b2fb1"
+    },
+    {
+      "base_lean_sha256": "5df7ecb5fb9078b2549cf7e0bafa6e898eb0795a1b83424f8e761dce48782122",
+      "base_model": {
+        "name": "fd_f59ade787079a84a",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          0,
+          4
+        ],
+        "pair": [
+          4,
+          8
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      },
+      "base_request_sha256": "17b956433f995e185c3439cbfaf8e16a9214c93e35b7e0627ac08eb779b597dc",
+      "baseline": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            4,
+            8
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "78d77b673654a6c65a02d371650ae8d0c8253fd7991aafa8d6a729f7bfbb80ab",
+      "criterion": {
+        "direction": "decrease",
+        "metric": "global_distinctions"
+      },
+      "date": "2026-11-29",
+      "derived": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            4,
+            8
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "derived_lean_sha256": "7ecf3057c2115d0138e5ff59894adcb8bd1acb75a86d0458265ba95a61bdfe97",
+      "derived_model": {
+        "name": "fd_b3195857a976cad1",
+        "observations": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair": [
+          4,
+          8
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      },
+      "derived_request_sha256": "0ea82859c7f64bd54cf941e9c271db3c6aeb88ddf7f78efebce369fd78a5e9d7",
+      "expression": {
+        "arg": {
+          "op": "read"
+        },
+        "label": 1,
+        "op": "bit"
+      },
+      "finite_state_sha256": "a4b00bd22b57f1e5eefc447f125a33b232cf5f1ea35187f33f930d249b5d472d",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "define_2c245308aed41837",
+      "metric": {
+        "baseline_kind": "EQUIVALENT",
+        "baseline_word": null,
+        "derived_kind": "EQUIVALENT",
+        "derived_word": null,
+        "direction": "decrease",
+        "metric": "global_distinctions",
+        "score": 12,
+        "value": -22
+      },
+      "parent": null,
+      "previous_sha256": "a8b3cd693a670e6c0dbb0fca4f3ee2affea0d41956951c7bf6c74128dda6b3cc",
+      "score": 12,
+      "semantics_sha256": "549ec95d722940de4264c38e135ed494db7829a4527138ecfc17facb9bedc33f",
+      "source_id": "strategy:rule_6b212ee2fac3157b",
+      "source_sha256": "d9907d83d9f999bac5bc4ce528a2a897148b338b8d86e59555b5c44e7db73c8b",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "929fb4f54790bbc16db56a0ce5617174f9f45331eae2fc0dd5c4cf4a83b9194f"
     }
   ],
   "schema_version": 1
