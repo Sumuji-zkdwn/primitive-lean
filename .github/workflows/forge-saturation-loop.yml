@@ -1,0 +1,170 @@
+name: Forge saturation loop - isolated shadow ledger
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/autonomy/forge_saturation_loop.py'
+      - 'tools/autonomy/forge_lean_monoid.py'
+      - 'tools/autonomy/forge_tower.py'
+      - 'tools/autonomy/forge_rule_search.py'
+      - 'tools/autonomy/forge_rule_composition.py'
+      - '.github/workflows/forge-saturation-loop.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/autonomy/forge_saturation_loop.py'
+      - '.github/workflows/forge-saturation-loop.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-saturation-shadow
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      append: ${{ steps.replay.outputs.append }}
+      slot: ${{ steps.replay.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: autonomy/forge-saturation-shadow-state
+          path: shadow
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: autonomy/forge-lean-evolution-state
+          path: evolution
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: autonomy/semantic-capability-state
+          path: semantic
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check complete bounded loop, replay and stop conditions
+        if: github.event_name == 'pull_request'
+        working-directory: control
+        run: python -B -m tools.autonomy.forge_saturation_loop --selftest
+      - name: Reconstruct the reviewed root and propose one shadow cycle
+        id: replay
+        working-directory: control
+        shell: bash
+        run: |
+          set -euo pipefail
+          head="$(git rev-parse HEAD)"
+          test "$head" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          slot="$(python -B -m tools.autonomy.forge_saturation_loop --slot-now)"
+          python -B -m tools.autonomy.forge_saturation_loop \
+            --state ../shadow/docs/autonomy/forge-saturation-shadow-state.json \
+            --live-evolution ../evolution/docs/autonomy/forge-lean-evolution-state.json \
+            --live-semantic ../semantic/docs/autonomy/semantic-capability-state.json \
+            --slot "$slot" --head "$head" --out ../proposal
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          x=json.load(open("../proposal/report.json"))
+          print("append="+str(x["status"]=="APPEND_SHADOW_CYCLE").lower())
+          print("slot="+x["slot"])
+          PY
+          git -C ../shadow diff --exit-code
+          git -C ../evolution diff --exit-code
+          git -C ../semantic diff --exit-code
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: saturation-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proposal/
+          if-no-files-found: warn
+          retention-days: 30
+
+  persist:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') && needs.plan.outputs.append == 'true'
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: autonomy/forge-saturation-shadow-state
+          path: shadow
+          persist-credentials: true
+      - uses: actions/checkout@v5
+        with:
+          ref: autonomy/forge-lean-evolution-state
+          path: evolution
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: autonomy/semantic-capability-state
+          path: semantic
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: saturation-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proposal
+      - name: Independently replay exact source against current verified data
+        working-directory: control
+        env:
+          SLOT: ${{ needs.plan.outputs.slot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -B -m tools.autonomy.forge_saturation_loop \
+            --state ../shadow/docs/autonomy/forge-saturation-shadow-state.json \
+            --live-evolution ../evolution/docs/autonomy/forge-lean-evolution-state.json \
+            --live-semantic ../semantic/docs/autonomy/semantic-capability-state.json \
+            --slot "$SLOT" --head "$GITHUB_SHA" --out ../replay
+          cmp ../proposal/next-state.json ../replay/next-state.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("../shadow/docs/autonomy/forge-saturation-shadow-state.json")
+          old=json.loads(p.read_text())
+          new=Path("../replay/next-state.json")
+          nxt=json.loads(new.read_text())
+          report=json.loads(Path("../replay/report.json").read_text())
+          assert report["status"]=="APPEND_SHADOW_CYCLE"
+          assert nxt["cycles"][:-1]==old["cycles"]
+          assert len(nxt["cycles"])==len(old["cycles"])+1
+          assert not old["cycles"] or nxt["root"]==old["root"]
+          p.write_bytes(new.read_bytes())
+          PY
+      - name: Append the single shadow JSON only
+        working-directory: shadow
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = autonomy/forge-saturation-shadow-state
+          git add -- docs/autonomy/forge-saturation-shadow-state.json
+          test "$(git diff --cached --name-only)" = docs/autonomy/forge-saturation-shadow-state.json
+          git diff --exit-code
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Forge saturation: append independently replayed shadow cycle'
+          git push origin HEAD:refs/heads/autonomy/forge-saturation-shadow-state
