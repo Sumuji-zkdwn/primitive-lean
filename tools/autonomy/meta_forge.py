@@ -27,7 +27,7 @@ EVALUATOR = "meta-forge-v1-independent-rewrite-and-exhaustive-program"
 STATUS = "EVALUATED_META_RULE_FINITE_ONLY"
 ZERO = "0" * 64
 MAX_RULE_STEPS = 4
-MAX_HISTORY = 64
+MAX_HISTORY = 96
 # The permanent MAX_HISTORY ceiling bounds unattended operation.
 MAX_EVALUATIONS = 88
 MAX_PARENT_RULES = 8
