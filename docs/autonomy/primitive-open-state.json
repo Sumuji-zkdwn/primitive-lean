@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-11-28",
+  "last_utc_day": "2026-11-29",
   "receipts": [
     {
       "chain_sha256": "418aea158b7fd9bfaff075e9955cf4debe27b771d474c3f7b8fd29e6ed6f383b",
@@ -578,6 +578,141 @@
       "upstream_head": "babadea780e7193d45253dbb6cd4459f17a168a121702a69f4d84450f5331fb3",
       "word": [
         0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain_sha256": "83d085629dbe8c0bb51a25e8d00c6f4fb284c48858799b1ca08e4eb534ba58d8",
+      "day": "2026-11-29",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "po_cf823633a2a50040c705",
+      "lean_sha256": "848c50f047cf17a5ee3b5a185999626ed6b7bd1dfd161d04f5c31741c14a4256",
+      "model": {
+        "name": "fd_1ef5f67f3def63ac",
+        "observations": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            2,
+            3,
+            4,
+            3,
+            5,
+            6,
+            7,
+            8,
+            8
+          ],
+          [
+            4,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      },
+      "objective": "SHORTEST_WORD_LENGTH_CHANGED",
+      "outcome": "DISTINGUISHABLE",
+      "parameters": {
+        "dest": 4,
+        "state": 0
+      },
+      "parent": "v2:b7bce33c392c21cda79f1dd7927f6caf994294c8d31bc8a5e02c455d7a11e01f",
+      "previous_sha256": "f175f4df0003dacacc952a97f41b6a3a08654791bb33d6e5ab9ea53ca0afb7c3",
+      "request_sha256": "f28895f0fcd475f04654d745de91a4799b8df50d821638d02e0c095128e7f055",
+      "root_kind": "DISTINGUISHABLE",
+      "root_lean_sha256": "e2646a34b74874412896b0b4a91965fd89af63539ec0d4531eafa528cd582f3c",
+      "root_model": {
+        "name": "fd_06b54a5ea6eaa412",
+        "observations": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            2,
+            3,
+            4,
+            3,
+            5,
+            6,
+            7,
+            8,
+            8
+          ]
+        ]
+      },
+      "root_request_sha256": "c0cc34ce4ff8d5693732f5e7f4a2eea96d219aa092e600cbe54a5d94d14e5270",
+      "root_word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rule": "add_single_probe",
+      "score": 20,
+      "status": "LEAN_VERIFIED_FINITE_MUTATION_ONLY",
+      "upstream_head": "b7bce33c392c21cda79f1dd7927f6caf994294c8d31bc8a5e02c455d7a11e01f",
+      "word": [
+        2,
+        1,
         1,
         1,
         1
