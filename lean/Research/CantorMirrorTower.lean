@@ -11,6 +11,8 @@ namespace CantorMirror
 
 universe u v
 
+noncomputable section
+
 def diagonal {X : Type u} (f : X → Set X) : Set X :=
   {x | x ∉ f x}
 
@@ -165,8 +167,7 @@ noncomputable def imageEquiv {X : Type u} {Y : Type v}
     apply Set.ext
     intro x
     change x ∈ f z.1 ↔ (x, y) ∈ b.val
-    rw [← hz]
-    rfl⟩
+    rw [← hz] <;> rfl⟩
   left_inv := by
     intro a
     apply Subtype.ext
@@ -178,8 +179,7 @@ noncomputable def imageEquiv {X : Type u} {Y : Type v}
     apply Set.ext
     intro w
     change (w.1, y) ∈ b.val ↔ w ∈ b.val
-    rw [← hz]
-    rfl
+    rw [← hz] <;> rfl
 
 structure State where
   X : Type u
@@ -271,5 +271,7 @@ theorem real_cylinder_iff (A : Set ℝ) :
     (∀ t ∈ realSeed.T, (t ∈ A ↔ t ∉ realSeed.f t)) ↔ (0 : ℝ) ∈ A := by
   change (∀ t ∈ ({0} : Set ℝ), (t ∈ A ↔ t ∉ (∅ : Set ℝ))) ↔ (0 : ℝ) ∈ A
   simp
+
+end
 
 end CantorMirror
