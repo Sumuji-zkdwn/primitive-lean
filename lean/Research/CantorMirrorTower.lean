@@ -167,7 +167,7 @@ noncomputable def imageEquiv {X : Type u} {Y : Type v}
     apply Set.ext
     intro x
     change x ∈ f z.1 ↔ (x, y) ∈ b.val
-    rw [← hz] <;> rfl⟩
+    rw [← hz]; rfl⟩
   left_inv := by
     intro a
     apply Subtype.ext
@@ -179,7 +179,7 @@ noncomputable def imageEquiv {X : Type u} {Y : Type v}
     apply Set.ext
     intro w
     change (w.1, y) ∈ b.val ↔ w ∈ b.val
-    rw [← hz] <;> rfl
+    rw [← hz]; rfl
 
 structure State where
   X : Type u
