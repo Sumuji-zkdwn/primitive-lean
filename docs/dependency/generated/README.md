@@ -1,6 +1,6 @@
 # primitive-lean dependency graphs
 
-Snapshot: main 654aad605db5a8bb85946192389469d940a00492, PR metadata 2026-11-05.
+Snapshot: main 8df748359d36d59fb21beeeed5e564c87eb0fe52, PR metadata 2026-11-05.
 Main sources, registries and PR snapshot were read from Git blobs at main_commit.
 PR overlays use immutable base/head SHAs listed in graph.json pr_inputs.
 
