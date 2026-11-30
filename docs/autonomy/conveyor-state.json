@@ -1,6 +1,6 @@
 {
-  "last_source_sha": "00d7c56ad366f78d41a052fea3c1568deb0b383829f5a38b4c3dff92a40a32e9",
-  "last_utc_day": "2026-11-29",
+  "last_source_sha": "d979ca6d1eeea64d9bf737e733bfa5e3c13dac39c0118a808cf2656b099b2905",
+  "last_utc_day": "2026-11-30",
   "results": [
     {
       "generated_lean_sha256": "bb7862169c1d628ab74a8f7b80a205294b86277d138c87619872d30ff9ae171b",
@@ -116,6 +116,21 @@
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "task_id": "observer_hidden",
       "utc_day": "2026-11-29"
+    },
+    {
+      "generated_lean_sha256": "e072dacd539c88764336804ffedd1832649fbb8d9d02b9cca3d8069453dbd084",
+      "kind": "DISTINGUISHABLE",
+      "lead_id": "6ae94476ef81461fa865",
+      "main_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "model_sha256": "8a1758215a99d35684fd4a878d19d90762d1da681ad8630128db813be323bcce",
+      "scope": "FINITE_LAAKSO_RAW_VERTEX_ONLY",
+      "shortest_word": [
+        1
+      ],
+      "source_sha256": "d979ca6d1eeea64d9bf737e733bfa5e3c13dac39c0118a808cf2656b099b2905",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "task_id": "laakso_w2_advance",
+      "utc_day": "2026-11-30"
     }
   ],
   "schema_version": 1
