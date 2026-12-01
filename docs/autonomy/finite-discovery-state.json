@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-11-30",
+  "last_utc_day": "2026-12-01",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -459,6 +459,55 @@
       "previous_sha256": "dc9141e02cca9c3e90cae1adb95856a8f5054ea134bfb308a21c440aec9f0124",
       "request_sha256": "d8be1757f39fb96adce33ad5b7912326eb2b3848790349aa41c98c7e53d3125f",
       "seed": "observer",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": null
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "c0c20d7e78a7af9f2be2392596eae4ec313ab6ac0b71629cb50093dcb43504cd",
+      "comparison": "FINITE_PAIR_BEHAVIOR_CHANGED",
+      "day": "2026-12-01",
+      "depth": 1,
+      "fingerprint": "a1dd7902002d69c5b3aa8b1b67ee1866383e1141937b1faf5f1aba24f449c606",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "lean_sha256": "80880cd46981b896d8f4bf9624af908df91f2f0d31cb476bc2f54453446ecd31",
+      "model": {
+        "name": "fd_a1dd7902002d69c5",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ]
+      },
+      "mutation": "remove_last_action",
+      "name": "fd_a1dd7902002d69c5",
+      "outcome": "EQUIVALENT",
+      "parent": "fd_1f30ef3d048d1579",
+      "previous_sha256": "a2f0c5a6476058c8fc7b7b146c4bc746955ed4ad7e29415db85772c7ed8c1590",
+      "request_sha256": "89ae0d5fd441b79274c257fba90a2e86d2ea81a433fcdb0e62709760c40a60f1",
+      "seed": "laakso",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": null
     }
