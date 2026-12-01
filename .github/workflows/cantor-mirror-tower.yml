@@ -1,0 +1,70 @@
+name: Cantor mirror tower verification
+on:
+  pull_request:
+    paths:
+      - 'lean/Research/CantorMirrorTower.lean'
+      - 'tools/check_cantor_mirror_tower.py'
+      - 'docs/research/2026-11-30-cantor-mirror-tower.md'
+      - '.github/workflows/cantor-mirror-tower.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - name: Exhaustive finite check
+        run: python -B tools/check_cantor_mirror_tower.py
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Compile and audit all theorems and equivalences
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('Research/CantorMirrorTower.lean')
+          src = p.read_text(encoding='utf8')
+          names = re.findall(r'(?m)^(?:theorem|(?:noncomputable )?def)\s+([A-Za-z][A-Za-z0-9_]*)', src)
+          assert names and 'freeEquiv' in names and 'iterateImageEquiv' in names
+          p.with_name('CantorMirrorTowerAudit.lean').write_text(src + '\n' +
+              '\n'.join('#print axioms CantorMirror.' + name for name in names) + '\n', encoding='utf8')
+          PY
+          lake env lean --trust=0 Research/CantorMirrorTowerAudit.lean > ../cantor-mirror.log 2>&1 || { cat ../cantor-mirror.log; exit 1; }
+          cat ../cantor-mirror.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path('Research/CantorMirrorTower.lean').read_text(encoding='utf8')
+          names = re.findall(r'(?m)^(?:theorem|(?:noncomputable )?def)\s+([A-Za-z][A-Za-z0-9_]*)', src)
+          log = Path('../cantor-mirror.log').read_text(encoding='utf8')
+          assert 'warning:' not in log and 'sorryAx' not in log
+          allow = {'propext', 'Quot.sound', 'Classical.choice'}
+          seen = []
+          for line in log.splitlines():
+              match = re.fullmatch(r"'CantorMirror\.([A-Za-z0-9_]+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)", line)
+              if match:
+                  seen.append(match.group(1))
+                  assert {a.strip() for a in (match.group(2) or '').split(',') if a.strip()} <= allow, line
+          assert seen == names, (seen, names)
+          print(f'PASS: {len(names)} declarations audited')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cantor-mirror-lean-log
+          path: cantor-mirror.log
+          if-no-files-found: warn

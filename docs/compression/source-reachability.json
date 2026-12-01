@@ -2,7 +2,7 @@
   "counts": {
     "all_source_edges": 1383,
     "eligible_direct_edges": 428,
-    "nodes": 434,
+    "nodes": 435,
     "retained_pairs": 307,
     "transitive_pairs_removed": 114,
     "unique_eligible_pairs": 421,
@@ -1299,6 +1299,7 @@
     "main:lean/PrismAiryReflectance.lean",
     "main:lean/PrismHysteresisReadout.lean",
     "main:lean/PrismObliqueTMM.lean",
+    "main:lean/Research/CantorMirrorTower.lean",
     "main:lean/Research/ChairPieKillSpot.lean",
     "main:lean/Research/DelayedAetherCochain.lean",
     "main:lean/Research/DelayedAetherEdgeRegge.lean",
@@ -1677,8 +1678,8 @@
   "schema_version": 1,
   "semantics": "strong lexical source reachability only; not Lean proof implication",
   "source": {
-    "graph_sha256": "8aa9cd4efa1cff4c8180e88dba788c9b18f4cf7088fe1af4d981fd873c95f1d2",
-    "main_commit": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+    "graph_sha256": "3bfe5ea47f4a4973a739f77cbe92163999f9268ff15edc5a8ec94f0f650d83eb",
+    "main_commit": "8df748359d36d59fb21beeeed5e564c87eb0fe52",
     "pr_snapshot": "2026-11-05"
   },
   "source_link_kinds": [
