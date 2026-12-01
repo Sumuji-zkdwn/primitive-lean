@@ -1,0 +1,33 @@
+name: SU3 all-shape vacuum adiabatic obstruction
+on:
+  pull_request:
+    paths:
+      - 'tools/check_su3_shape_adiabatic.py'
+      - 'docs/research/2026-12-02-su3-all-shapes-adiabatic.md'
+      - '.github/workflows/su3-all-shapes-adiabatic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact all-shape curvature and spectral checks
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          git rev-parse HEAD | tee verification/head.txt
+          sha256sum tools/check_su3_shape_adiabatic.py | tee verification/oracle.sha256
+          python -m pip install sympy==1.14.0
+          python -B tools/check_su3_shape_adiabatic.py | tee verification/shape-adiabatic.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: su3-all-shapes-adiabatic-audit
+          path: verification/
