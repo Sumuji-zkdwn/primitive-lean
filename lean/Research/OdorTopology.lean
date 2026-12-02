@@ -15,7 +15,7 @@ of #305 is not reproved here.
 
 namespace OdorTopology
 
-open Set Filter Topology
+open Set Filter Topology TopologicalSpace
 universe u v w
 
 noncomputable section
@@ -205,7 +205,8 @@ theorem finite_support_neighborhood (b : I → Bool) (U : Set (I → Bool))
   obtain ⟨F, W, hW, hWV⟩ := isOpen_pi_iff.mp hVo b hbV
   refine ⟨F, fun c hc => hVU (hWV ?_)⟩
   intro i hi
-  exact hc i hi ▸ (hW i hi).2
+  rw [hc i hi]
+  exact (hW i hi).2
 
 /-- A countable sequence of neighborhoods cannot be a local base if I is uncountable.
 This explicitly formalizes the obstruction, independently of filter-base API. -/
