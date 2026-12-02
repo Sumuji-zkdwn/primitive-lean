@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-11-30",
+  "last_utc_day": "2026-12-02",
   "receipts": [
     {
       "chain_sha256": "418aea158b7fd9bfaff075e9955cf4debe27b771d474c3f7b8fd29e6ed6f383b",
@@ -855,6 +855,159 @@
       "upstream_head": "61ebd2864980ba289d7cc5e1cea95447e116bac80b2eeeca6b338d5a7212495c",
       "word": [
         2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "chain_sha256": "3d44ff284e2885947813b0ea0e5340801d9d75249ed666634978f97d77500f0e",
+      "day": "2026-12-02",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "po_3c70682a475a1c131c21",
+      "lean_sha256": "e4cc7542de213526719531d736d99260e6eed2993ff211685ee26f3c12828d6b",
+      "model": {
+        "name": "fd_2ef4e6ce694b3417",
+        "observations": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            2,
+            3,
+            4,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10
+          ],
+          [
+            4,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "objective": "SHORTEST_WORD_LENGTH_CHANGED",
+      "outcome": "DISTINGUISHABLE",
+      "parameters": {
+        "dest": 4,
+        "state": 0
+      },
+      "parent": "v2:8c9456cf48cb0554ce1b5c0c836bd4577e72d04d47b667a311d66c7ffb392a62",
+      "previous_sha256": "3a028c3b4faf0ee1e2e9924551f65baf08d54b55d47e6a7ff83c7b5a4108371a",
+      "request_sha256": "fdd2413924e556607d20477e3d5fb83540fe73de82ec29970399c427457aeb6a",
+      "root_kind": "DISTINGUISHABLE",
+      "root_lean_sha256": "070f0bdfb4977385172a5de42d4f38893c26945457aa392a9bab4a66fdde9d5c",
+      "root_model": {
+        "name": "fd_94b21e1df28ec161",
+        "observations": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            2,
+            3,
+            4,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10
+          ]
+        ]
+      },
+      "root_request_sha256": "6cbfd8915c75410a1b5d1c2da48e9104eb6f0359afae2b68291d13c5fdc82dbb",
+      "root_word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rule": "add_single_probe",
+      "score": 20,
+      "status": "LEAN_VERIFIED_FINITE_MUTATION_ONLY",
+      "upstream_head": "8c9456cf48cb0554ce1b5c0c836bd4577e72d04d47b667a311d66c7ffb392a62",
+      "word": [
+        2,
+        1,
         1,
         1,
         1,
