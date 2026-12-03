@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-01",
+  "last_utc_day": "2026-12-03",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -510,6 +510,57 @@
       "seed": "laakso",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": null
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "2ac963959cac490108021f3526964e69209c09fa499ee2570803c711a07c8fa4",
+      "comparison": "FINITE_PAIR_BEHAVIOR_CHANGED",
+      "day": "2026-12-03",
+      "depth": 1,
+      "fingerprint": "285fc4ae1c67f2d5d777a8f4eaa6d0803f8a61f54bb5d3747b11ba2b3f187c78",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "lean_sha256": "51031983a2bce9157e536cca510e1f0631c03877badfe8655676f30a22892c9d",
+      "model": {
+        "name": "fd_285fc4ae1c67f2d5",
+        "observations": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "pair": [
+          3,
+          6
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            8,
+            6,
+            1,
+            2,
+            5,
+            4,
+            7,
+            3
+          ]
+        ]
+      },
+      "mutation": "split_hidden_readout",
+      "name": "fd_285fc4ae1c67f2d5",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_704928a5380c3738",
+      "previous_sha256": "c0c20d7e78a7af9f2be2392596eae4ec313ab6ac0b71629cb50093dcb43504cd",
+      "request_sha256": "1c02ace950228eec53043aa863fd32115f4b28e836a2d00e50d8a8fab822c60d",
+      "seed": "siphon",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": []
     }
   ],
   "schema_version": 1
