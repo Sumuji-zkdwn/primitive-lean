@@ -1,6 +1,6 @@
 {
-  "last_source_sha": "00d7c56ad366f78d41a052fea3c1568deb0b383829f5a38b4c3dff92a40a32e9",
-  "last_utc_day": "2026-12-02",
+  "last_source_sha": "31624f032a2d4c69a443655dec4855b31ffb9a43249802e4aa2dd672dbe79a5a",
+  "last_utc_day": "2026-12-03",
   "results": [
     {
       "generated_lean_sha256": "bb7862169c1d628ab74a8f7b80a205294b86277d138c87619872d30ff9ae171b",
@@ -160,6 +160,19 @@
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "task_id": "observer_visible",
       "utc_day": "2026-12-02"
+    },
+    {
+      "generated_lean_sha256": "c48e8178b6ff871cd9152ef5b015f2d711db182d032143300b106e8258db17fa",
+      "kind": "EQUIVALENT",
+      "lead_id": "3145d1dda4648e6a988d",
+      "main_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "model_sha256": "76aef4024ed6fc1644223ad08d59a411fe9c65073c085f7eae2d9c3ee0ac2bd5",
+      "scope": "FINITE_Z3_MODEL_ONLY",
+      "shortest_word": null,
+      "source_sha256": "31624f032a2d4c69a443655dec4855b31ffb9a43249802e4aa2dd672dbe79a5a",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "task_id": "siphon_z3_u2_old",
+      "utc_day": "2026-12-03"
     }
   ],
   "schema_version": 1
