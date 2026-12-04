@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-03",
+  "last_utc_day": "2026-12-04",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -559,6 +559,65 @@
       "previous_sha256": "c0c20d7e78a7af9f2be2392596eae4ec313ab6ac0b71629cb50093dcb43504cd",
       "request_sha256": "1c02ace950228eec53043aa863fd32115f4b28e836a2d00e50d8a8fab822c60d",
       "seed": "siphon",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": []
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "a4004ce27c62ce813a89500c77623755d60d919f67b4789fc2df8e0828e94150",
+      "comparison": "FINITE_PAIR_BEHAVIOR_CHANGED",
+      "day": "2026-12-04",
+      "depth": 1,
+      "fingerprint": "8f1b6355feee51eb1447c1409faed953f2f927081853c1bed4a9de2e214710a5",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "lean_sha256": "523d5fb3651ff065acc8aae828d6f2a4d9cea8d99ac94f94aa056690b6d6b530",
+      "model": {
+        "name": "fd_8f1b6355feee51eb",
+        "observations": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ]
+        ]
+      },
+      "mutation": "split_hidden_readout",
+      "name": "fd_8f1b6355feee51eb",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_683fbde138063470",
+      "previous_sha256": "2ac963959cac490108021f3526964e69209c09fa499ee2570803c711a07c8fa4",
+      "request_sha256": "5528bfb75529d0fb5d8a112e4f46f097b03c960d2956192acaa406eef085673a",
+      "seed": "observer_hidden",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": []
     }
