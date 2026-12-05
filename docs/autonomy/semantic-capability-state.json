@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-04",
+  "last_utc_day": "2026-12-05",
   "receipts": [
     {
       "chain_sha256": "764b71a0bc7602d1387d5ec442e07ecabd04e5f87811b650dffda771c0623bce",
@@ -676,6 +676,72 @@
         {
           "kind": "existing",
           "name": "reverse"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "f261601d49a97ea57ceabbd6a386cb8b7223593b13faa918313a9734ced994bc",
+      "day": "2026-12-05",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_93ef48891f6c3259",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "f8d6d2bfeff6aa2d1ac945609623488854250adf4dc35251b372dbe721a28911",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          1,
+          4,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_38b66a2c30305877",
+      "previous_sha256": "9dd1ced2c150835570c092e6f5575ea48f270bf5b4446f7eb4a4b58e627582ca",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "rotate_left"
         },
         {
           "kind": "peak",
