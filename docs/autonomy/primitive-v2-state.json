@@ -307,9 +307,33 @@
       "word": [
         1
       ]
+    },
+    {
+      "baseline_lean_sha256": "09d141df32aa11665f6e891faf4ebba2875ed71cf046828ccd056deb2b0a3a38",
+      "baseline_request_sha256": "4e5e89c68a99e62a0143004cf0681dea20f2ecc72c92e8298987395c538689fd",
+      "candidate_lean_sha256": "ce9cb9aca2aa88822a2eca6665c7a9551c2cf0c822723843657f272b03c6c0eb",
+      "candidate_request_sha256": "074990b78d6a815deecd2e712adb99134c64bea61b8648d039a2d1f138a17a90",
+      "chain_sha256": "a0cc5519ee4eaa6d743779ecc27795e363fe550cb96481f7a5f87c31d96623ec",
+      "day": "2026-12-06",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "pa2_d1f4b2d79d487035",
+      "legacy_sha256": "2b63878689f871c7331c6856e50d47d076fc00f17cce9063bfd8328cbd04a23f",
+      "novelty": 0,
+      "outcome": "DISTINGUISHABLE",
+      "previous_sha256": "ff33c8baff3ede59c038ace37f459fa67ce06dd726004c8fc253573311fb5524",
+      "spec": {
+        "a": 0,
+        "b": 3,
+        "family": "legacy_split",
+        "states": 4
+      },
+      "status": "LEAN_VERIFIED_FINITE_OPERATOR_COMPARISON_ONLY",
+      "word": [
+        1
+      ]
     }
   ],
-  "last_utc_day": "2026-12-05",
+  "last_utc_day": "2026-12-06",
   "legacy_sha256": "2b63878689f871c7331c6856e50d47d076fc00f17cce9063bfd8328cbd04a23f",
   "schema_version": 1
 }
