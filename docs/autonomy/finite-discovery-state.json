@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-06",
+  "last_utc_day": "2026-12-07",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -723,6 +723,70 @@
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": [
         0
+      ]
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "771c3fbdfcbe38d19a2c8ea31d6ece1913132dc38c84c6a98e0c6df971291ec4",
+      "comparison": "FINITE_PAIR_BEHAVIOR_CHANGED",
+      "day": "2026-12-07",
+      "depth": 1,
+      "fingerprint": "d55bd761397eef49a057742c37412c55eb4047e1296903f303aff8a5774ccfe8",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "lean_sha256": "c563a778e22e5e5b64bcd04d852ebde257a34a1cfcf9d92ee3958b493576389e",
+      "model": {
+        "name": "fd_d55bd761397eef49",
+        "observations": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "pair": [
+          3,
+          6
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            8,
+            6,
+            1,
+            2,
+            5,
+            4,
+            7,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            1,
+            7,
+            8
+          ]
+        ]
+      },
+      "mutation": "append_distinguishing_probe",
+      "name": "fd_d55bd761397eef49",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_704928a5380c3738",
+      "previous_sha256": "685e99856f1170e0ff86119a58cd46d21bcb50f8adbef574e6a4bf6e746a7019",
+      "request_sha256": "ab69ad67ab249db411e48db7b5d769c225981221522ecd9505a9cd1970765c75",
+      "seed": "siphon",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": [
+        1
       ]
     }
   ],
