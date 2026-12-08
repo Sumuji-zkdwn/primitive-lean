@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-07",
+  "last_utc_day": "2026-12-08",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -1397,6 +1397,140 @@
       "source_id": "finite-discovery:fd_8f1b6355feee51eb",
       "status": "LEAN_VERIFIED_FINITE_PAIR_COMPARISON_ONLY",
       "upstream_sha256": "c28e8b2b00cdee6a7780ea90c1a02b64fc56fcd7d9512e0e43b5a6bf9ff64f32",
+      "word": null
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "f0789ac5557ed8a9453ab3c97875b8b7496509f7deb14abfe9b4b1ecb5d83673",
+      "day": "2026-12-08",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "rule_3e4aa401ddec84e3",
+      "lean_sha256": "8d962b74bc6ccab533e8b59c2a54b0782fce07dcef3fd3d45cd7d69da8e7af65",
+      "model": {
+        "name": "fd_7c6cb1d1cc80c1a4",
+        "observations": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair": [
+          0,
+          8
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            3,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      },
+      "model_fingerprint": "7c6cb1d1cc80c1a439f963e6dff294a544f143b1dd75aaedcfa4641ffd030427",
+      "objective": "PAIR_DISTINGUISHABILITY_FLIPPED",
+      "outcome": "EQUIVALENT",
+      "parent_rule": null,
+      "previous_sha256": "c04122e6c3bc472f0e9dcecd56599d5f46af4ef5d94346d235d707a784bc87ce",
+      "program": [
+        "adjoin_absorbing_state"
+      ],
+      "request_sha256": "421eb41704d4af794288fce8000563a1451f4391e60bd53ea3b7d53ae6c4ffc0",
+      "reward": 12,
+      "root_fingerprint": "c63c69bd475f643baa3be9c7eda529bf4f5b88ec06c8bdc6f95e3a8505fd48d8",
+      "root_kind": "DISTINGUISHABLE",
+      "root_lean_sha256": "19d8a4094853aae773c56ab960c25263d222227f31c0e6d5c9cb1ae54742b673",
+      "root_model": {
+        "name": "fd_c63c69bd475f643b",
+        "observations": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            3,
+            5,
+            6,
+            7
+          ]
+        ]
+      },
+      "root_request_sha256": "11b38c34435d7e2e37f12d5bb60cf6f4c293ecc858ad9fc2947eb9e912f3b999",
+      "root_word": [
+        2
+      ],
+      "source_chain_sha256": "97acb8b25a1c8ee53583385e3e1c31a36df272e9c26d5562e3ba50ac67c89fa4",
+      "source_id": "finite-discovery:fd_c63c69bd475f643b",
+      "status": "LEAN_VERIFIED_FINITE_PAIR_COMPARISON_ONLY",
+      "upstream_sha256": "ce7cf6a9cf04e3bdc4604d0884ffa633e74fdf60e8d318a232204855f361fe30",
       "word": null
     }
   ],
