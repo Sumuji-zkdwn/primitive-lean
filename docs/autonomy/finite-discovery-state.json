@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-07",
+  "last_utc_day": "2026-12-08",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -787,6 +787,77 @@
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": [
         1
+      ]
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "97acb8b25a1c8ee53583385e3e1c31a36df272e9c26d5562e3ba50ac67c89fa4",
+      "comparison": "FINITE_PAIR_BEHAVIOR_CHANGED",
+      "day": "2026-12-08",
+      "depth": 1,
+      "fingerprint": "c63c69bd475f643baa3be9c7eda529bf4f5b88ec06c8bdc6f95e3a8505fd48d8",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "lean_sha256": "19d8a4094853aae773c56ab960c25263d222227f31c0e6d5c9cb1ae54742b673",
+      "model": {
+        "name": "fd_c63c69bd475f643b",
+        "observations": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            3,
+            5,
+            6,
+            7
+          ]
+        ]
+      },
+      "mutation": "append_distinguishing_probe",
+      "name": "fd_c63c69bd475f643b",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_683fbde138063470",
+      "previous_sha256": "771c3fbdfcbe38d19a2c8ea31d6ece1913132dc38c84c6a98e0c6df971291ec4",
+      "request_sha256": "11b38c34435d7e2e37f12d5bb60cf6f4c293ecc858ad9fc2947eb9e912f3b999",
+      "seed": "observer_hidden",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": [
+        2
       ]
     }
   ],
