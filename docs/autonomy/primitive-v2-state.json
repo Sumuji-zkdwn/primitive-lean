@@ -375,9 +375,29 @@
       "word": [
         1
       ]
+    },
+    {
+      "baseline_lean_sha256": "c9a049d5d19ebe21e2d8ae2f506a38edae89335d5094fc9c013398d5d1d92336",
+      "baseline_request_sha256": "9b95aeface4bc7a03c82c1228eee3113b16a7a7173885c675ca6f25f48d23e4a",
+      "candidate_lean_sha256": "54e2a2c8eb08b09df46079ad2e0a145864d20124f33f468c3e7fc400dfecdb61",
+      "candidate_request_sha256": "71fc90132c64d352231ac9c65d3190b4c73e7e0dd879d6f77fe0f32d55485813",
+      "chain_sha256": "4309b508350726700de553bb9ab0c70ed673ea5693b76dd44242e35f35fe6783",
+      "day": "2026-12-09",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "pa2_9579c1254b540ab8",
+      "legacy_sha256": "2b63878689f871c7331c6856e50d47d076fc00f17cce9063bfd8328cbd04a23f",
+      "novelty": 0,
+      "outcome": "EQUIVALENT",
+      "previous_sha256": "48778e7c9d64df0db99592b7077b2beb762d15e7a50e9e119ad78717b4c03c81",
+      "spec": {
+        "family": "inert_swap",
+        "states": 6
+      },
+      "status": "LEAN_VERIFIED_FINITE_OPERATOR_COMPARISON_ONLY",
+      "word": null
     }
   ],
-  "last_utc_day": "2026-12-08",
+  "last_utc_day": "2026-12-09",
   "legacy_sha256": "2b63878689f871c7331c6856e50d47d076fc00f17cce9063bfd8328cbd04a23f",
   "schema_version": 1
 }
