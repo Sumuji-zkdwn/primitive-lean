@@ -20,6 +20,7 @@ from tools.autonomy import forge_lean_reentry as reentry
 from tools.autonomy import generic_forge as gf
 from tools.autonomy import semantic_forge as sf
 from tools.autonomy import forge_lean_group as group
+from tools.autonomy import forge_lean_rank as rank
 
 ROOT = cert.ROOT
 FIXTURE = ROOT / "tests/fixtures/semantic_bridge_semantic.json"
@@ -28,6 +29,7 @@ MANUAL_LIMIT = 5
 PARENTS = 4
 ZERO = "0" * 64
 OLD_SEED = "7f7362913e80569f688708a82fcda85dfb661fba6fd8126558214663a7a6099e"
+RANK_RECIPE = ("orient_seed_even", "seed:reversible")
 
 CORE = r"""
 namespace ForgeEvolution
@@ -208,6 +210,14 @@ def productions(tables, all_parents=False):
 
 
 def evaluate(recipe, tables, independent=False):
+    if recipe == list(RANK_RECIPE):
+        require(recipe[1] in tables, "missing reversible seed for oriented production")
+        parent = tables[recipe[1]]
+        if independent:
+            result = list(range(256))
+            result[::2] = parent[::2]
+            return result
+        return [x if x & 1 else parent[x] for x in range(256)]
     require(type(recipe) is list and len(recipe) == 5, "invalid recipe")
     parent, target, output, other, mode = recipe
     require(type(parent) is str and parent in tables
@@ -280,10 +290,35 @@ def search(tables):
     chosen, invariants, counts = legacy_search(tables)
     if chosen is not None:
         return chosen, invariants, counts
-    return group.search(tables, productions, evaluate, invariants, counts)
+    chosen, invariants, counts = group.search(tables, productions, evaluate, invariants, counts)
+    if chosen is not None:
+        return chosen, invariants, counts
+
+    recipe = list(RANK_RECIPE)
+    cap = rank.singular_rank_cap(tables)
+    invariant = {"kind": "rank_gap", "members": [cap]}
+    invariants = invariants + [invariant]
+    stats = {"parent": recipe[1], "rank_cap": cap, "candidate_rank": None,
+             "generated": 0, "distinct": 0, "separating": 0}
+    counts["rank_extension"] = stats
+    if recipe[1] not in tables:
+        return None, invariants, counts
+    values = evaluate(recipe, tables)
+    size = len(set(values))
+    behavior = bytes(values)
+    distinct = all(behavior != bytes(v) for v in tables.values())
+    stats.update(generated=1, distinct=int(distinct), candidate_rank=size)
+    if not distinct or not cap < size < 256:
+        return None, invariants, counts
+    require(values == evaluate(recipe, tables, independent=True), "rank evaluator drift")
+    pair = list(reentry.collision(values))
+    stats["separating"] = 1
+    return (recipe, values, invariant, pair), invariants, counts
 
 
 def certificate(tables, values, invariant, pair, out):
+    if invariant["kind"] == "rank_gap":
+        return rank.certificate(tables, values, invariant, pair, out)
     if invariant["kind"] in group.KINDS:
         return group.certificate(tables, values, invariant, pair, out, CORE)
     require(invariant in list(components(tables)) and witness(values, invariant) == pair,
@@ -291,7 +326,7 @@ def certificate(tables, values, invariant, pair, out):
     require(all(witness(v, invariant) is None for v in tables.values() if len(set(v)) == 256),
             "candidate invariant is not closed under the permutation letters")
     source = ["import Mathlib\nset_option maxRecDepth 16384\n"
-              "set_option maxHeartbeats 50000000\n", cert.WORDS.read_text(), CORE]
+              "set_option maxHeartbeats 50000000\n", cert.WORDS.read_text(encoding="utf-8"), CORE]
     names = ["good_comp", "good_word", "noninjective_of_collision"]
     kind, members = invariant["kind"], invariant["members"]
     if kind == "unary":
@@ -389,7 +424,7 @@ end ForgeEvolution
     source.extend(f"#print axioms ForgeEvolution.{name}\n" for name in names)
     out.mkdir(parents=True, exist_ok=True)
     path = out / "Certificate.lean"
-    path.write_text("".join(source), encoding="utf-8")
+    path.write_text("".join(source), encoding="utf-8", newline="\n")
     fb.write(out / "mapping.json", {"status": "GENERATED_PENDING_KERNEL_VERIFICATION",
              "receipt_count": 1, "theorem_count": len(names), "theorems": names,
              "alphabet": [{"id": k, "behavior_sha256": fingerprint(v)} for k,v in tables.items()],
@@ -465,12 +500,17 @@ def replay(state, semantic, seeds, out):
                 "semantic ancestry mismatch")
         tables = roots(semantic, n, seeds)
         tables.update(accepted)
-        require(row["recipe"] in productions(tables, all_parents=row["invariant"]["kind"] in group.KINDS),
-                "unreviewed historical recipe")
+        kind = row["invariant"]["kind"]
+        if kind == "rank_gap":
+            require(row["recipe"] == list(RANK_RECIPE), "unreviewed historical rank recipe")
+        else:
+            require(row["recipe"] in productions(tables, all_parents=kind in group.KINDS),
+                    "unreviewed historical recipe")
         values = evaluate(row["recipe"], tables)
         require(values == evaluate(row["recipe"], tables, independent=True)
-                and all(values[values[x]] == x for x in range(256))
                 and fingerprint(values) == row["behavior_sha256"], "historical behavior drift")
+        if kind != "rank_gap":
+            require(all(values[values[x]] == x for x in range(256)), "historical involution drift")
         stage = out / f"history-{i}"
         sha = certificate(tables, values, row["invariant"], row["witness"], stage)
         require(sha == row["certificate_sha256"], "historical certificate drift")

@@ -80,7 +80,7 @@ def read(path):
 
 
 def write(path, data):
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 def finite_function(name, n, values):
@@ -94,7 +94,7 @@ def finite_function(name, n, values):
 
 
 def append_proofs(out, code, names, report):
-    with (out / "Certificate.lean").open("a", encoding="utf-8") as f:
+    with (out / "Certificate.lean").open("a", encoding="utf-8", newline="\n") as f:
         f.write(code + "\nend ForgeLeanCertificate\n")
         for name in names:
             f.write(f"#print axioms ForgeLeanCertificate.{name}\n")

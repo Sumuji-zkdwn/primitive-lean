@@ -275,7 +275,7 @@ def certificate(tables, values, invariant, pair, out, legacy_core):
     end = legacy_core.index("theorem noninjective_of_collision ")
     shared_core = legacy_core[:start] + legacy_core[end:]
     source = ["import Mathlib\nset_option maxRecDepth 16384\n"
-              "set_option maxHeartbeats 50000000\n", cert.WORDS.read_text(),
+              "set_option maxHeartbeats 50000000\n", cert.WORDS.read_text(encoding="utf-8"),
               shared_core, PROPERTY_CORE, AFFINE_CORE if kind == "affine" else EVEN_CORE]
     names = ["goodP_comp", "goodP_word", "property_id", "property_comp"]
     names += ["rel_xor", "linearBit_preserves"] if kind == "affine" else ["swapProduct_sign"]
@@ -367,7 +367,7 @@ end ForgeEvolution
     source.extend(f"#print axioms ForgeEvolution.{name}\n" for name in names)
     out.mkdir(parents=True, exist_ok=True)
     path = out / "Certificate.lean"
-    path.write_text("".join(source), encoding="utf-8")
+    path.write_text("".join(source), encoding="utf-8", newline="\n")
     import hashlib
     fb.write(out / "mapping.json", {"status": "GENERATED_PENDING_KERNEL_VERIFICATION",
              "receipt_count": 1, "theorem_count": len(names), "theorems": names,

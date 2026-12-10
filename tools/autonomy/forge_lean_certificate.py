@@ -138,14 +138,14 @@ theorem {prefix}_not_macros {{κ : Type*}} (code : κ → List Primitive) (word 
     parts.append("\nend ForgeLeanCertificate\n")
     parts.extend(f"#print axioms ForgeLeanCertificate.{name}\n" for name in names)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "Certificate.lean").write_text("".join(parts), encoding="utf-8")
+    (output / "Certificate.lean").write_text("".join(parts), encoding="utf-8", newline="\n")
     report = {"ledger_sha256": hashlib.sha256(state_path.read_bytes()).hexdigest(),
               "word_source_sha256": hashlib.sha256(WORDS.read_bytes()).hexdigest(),
               "receipt_count": len(rows), "theorem_count": len(names),
               "theorems": names, "receipts": rows,
               "status": "GENERATED_PENDING_KERNEL_VERIFICATION"}
     (output / "mapping.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
-                                         encoding="utf-8")
+                                         encoding="utf-8", newline="\n")
 
 
 def audit(output: Path):
@@ -162,7 +162,7 @@ def audit(output: Path):
                 "unexpected theorem axiom")
     report["status"] = "KERNEL_AND_AXIOM_AUDIT_PASSED"
     (output / "mapping.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
-                                         encoding="utf-8")
+                                         encoding="utf-8", newline="\n")
     print(report["status"], report["receipt_count"], "receipts", report["theorem_count"], "theorems")
 
 
