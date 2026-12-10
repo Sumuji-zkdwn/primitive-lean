@@ -52,3 +52,5 @@
 /sources/curve_word_chain_20261110/theorem-chain-2026-10-20.md -text
 /sources/curve_word_chain_20261110/check_chain_exact.py -text
 /sources/curve_word_chain_20261110/check_signature_levels.py -text
+/tests/fixtures/forge_lean_rank_48478501670/*.json -text
+/tests/fixtures/semantic_bridge_semantic.json text eol=lf

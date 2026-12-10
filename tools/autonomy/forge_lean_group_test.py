@@ -69,7 +69,9 @@ def main():
             raise AssertionError("corrupted witness accepted")
         tables["e:extension-" + kind] = values
         print("PASS", kind, recipe, evo.fingerprint(values), pair, flush=True)
-    assert evo.search(tables)[0] is None
+    selected, _, report = evo.search(tables)
+    assert not report["group_extension"]["available_invariants"]
+    assert selected is not None and selected[2]["kind"] == "rank_gap"
     print("PASS both group extensions; no unsupported full-group claim", flush=True)
 
 
