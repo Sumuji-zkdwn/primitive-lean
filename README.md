@@ -72,14 +72,9 @@ theorem locallyMinimizing_pressure_curvature_phase
 
 ### 5. チェビシェフ型三倍角反復の実逆像の個数
 
-[`LinearInputBranchFibers.real_inverse_card_regular`](linear_input/lean_check/BranchFibers.inc)（端点の場合は `real_inverse_card_one`, `real_inverse_card_neg_one`）
+三倍角の式 $T(x)=4x^3-3x$ を $n$ 回反復したとき、方程式 $T^{\circ n}(x)=y$ の相異なる実数解は、$-1<y<1$ で $3^n$ 個、$y=\pm1$ で $(3^n+1)/2$ 個、$y<-1$ または $y>1$ でちょうど1個です。$n=0$ のときはどの $y$ でも解は $x=y$ です。
 
-三倍角の式 T(x) = 4x³ − 3x を n 回反復した写像 Tₙ について、−1 < y < 1 なら方程式 Tₙ(x) = y の実数解はちょうど 3ⁿ 個。y = ±1 のときは (3ⁿ+1)/2 個。
-
-```lean
-theorem real_inverse_card_regular (n : ℕ) (hy0 : -1 < y) (hy1 : y < 1) :
-    {x : ℝ | ternaryIterate n x = y}.ncard = 3 ^ n
-```
+区間の外側ではその唯一の解も明示でき、$x=\operatorname{sgn}(y)\cosh\!\bigl(\operatorname{arcosh}(|y|)/3^n\bigr)$ です。[全実数での個数と外側の解（`real_inverse_card`、`exterior_inverse_iff`）](linear_input/lean_check/BranchExteriorFibers.inc)・[区間内の枝と端点の個数](linear_input/lean_check/BranchFibers.inc)
 
 これら以外の追補（有限ベイズ更新、F0/F16 の有限モデル、ガロア・クンマー拡大、演算子の自己拡張、Orbit-trace 多項式など）は、本文の第8章以降と [検証と再実行.md](検証と再実行.md) に、宣言名と仮定の対応表があります。
 
