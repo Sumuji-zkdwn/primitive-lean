@@ -1,0 +1,956 @@
+{
+  "last_utc_day": "2026-12-10",
+  "receipts": [
+    {
+      "chain_sha256": "764b71a0bc7602d1387d5ec442e07ecabd04e5f87811b650dffda771c0623bce",
+      "day": "2026-11-23",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "d072dfe5955fde7ae9da25b5c4cafb90390a7316",
+      "id": "sf_43ed97b6ef1909a1",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "b759ba4e389e42679f79b1bfd8dda75c055bba11b7362266700bcc491ad86759",
+        "changed_inputs": 252,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          1,
+          4,
+          16,
+          64
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": null,
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recipe": [
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 25,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "fe7bc44502c67efe5aa188feed02616436e50b95aeb291db9952d2157819bce6",
+      "day": "2026-11-24",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "323aff1d058833b51a7388b74fbb32fc250fac89",
+      "id": "sf_65c5b7bfa2f6cad7",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "f01aac7c5425f5605dcb034aabf0cb7c5eaf50afae9c8c2d00127bcb497c70b9",
+        "changed_inputs": 252,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          1,
+          4,
+          16,
+          64
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "764b71a0bc7602d1387d5ec442e07ecabd04e5f87811b650dffda771c0623bce",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "e3b3e7092df12dd5d323e016198b208083918afa34858e170c9a00ee4a31acec",
+      "day": "2026-11-25",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_293c96aead268bc5",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "3962a0aab56d7a0fc187e024e07527238316edad5b5cb8eceb34890947632ee2",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          16,
+          4,
+          1
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "fe7bc44502c67efe5aa188feed02616436e50b95aeb291db9952d2157819bce6",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "reverse"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "b2775a86f8ddd82a34482a53efbcd6cfef3c0a90039ccea195c1c0176d840cc8",
+      "day": "2026-11-26",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_38b66a2c30305877",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "de07f67f483ec9b3417d153a4eb460a800dcb9593981c8c61b1da0645a813360",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          1,
+          4,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "e3b3e7092df12dd5d323e016198b208083918afa34858e170c9a00ee4a31acec",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "rotate_left"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "452c08c16b74ca4554e53d8a1aa36f6b2639fd5a46c5f1e323b6ab0edefc0fe0",
+      "day": "2026-11-27",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_e843228a3c69215e",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "de942b0752e47a9a1a657a0c286d7a67937d094d9138c0f697c0acec5e9d7964",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          4,
+          1,
+          64,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "b2775a86f8ddd82a34482a53efbcd6cfef3c0a90039ccea195c1c0176d840cc8",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "swap_pairs"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "883f64d3d4f40223114d5cdc5413157a2ab0906aaffe388f73c63f96b84b08ba",
+      "day": "2026-11-28",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_e1b93f7591d2cdcf",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "d00fdaa6f88f0adbbbe32118ca9fd624f0b26cb1e7288220e1aad999eccda7da",
+        "changed_inputs": 252,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 86,
+          "output_values": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          86,
+          89,
+          101,
+          149
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "452c08c16b74ca4554e53d8a1aa36f6b2639fd5a46c5f1e323b6ab0edefc0fe0",
+      "recipe": [
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        },
+        {
+          "kind": "existing",
+          "name": "add_one"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "83bc803557f9c225322b5eea7d7b4b02e9e3c417f2a2f2406e6f27e0a61d900f",
+      "day": "2026-11-29",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_8165a9d05c173b1e",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "d5921d474502993362f691a9b6fe976193e64c592616cbc540bf9b2e7752485f",
+        "changed_inputs": 255,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 65,
+          "output_values": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          65,
+          5,
+          20,
+          80
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "883f64d3d4f40223114d5cdc5413157a2ab0906aaffe388f73c63f96b84b08ba",
+      "recipe": [
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        },
+        {
+          "kind": "existing",
+          "name": "delta_xor"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "ed2fbcb31fca8969c5fa5941b0510df561e000e9dec490d21d16a9f27fd480c6",
+      "day": "2026-12-01",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_0661d4f9643c828a",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "69cecb17f9385afedb47abce2461ba343f0496605faa99fe71c42d53f3572ced",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 64,
+          "output_values": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          16,
+          4,
+          1
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "83bc803557f9c225322b5eea7d7b4b02e9e3c417f2a2f2406e6f27e0a61d900f",
+      "recipe": [
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        },
+        {
+          "kind": "existing",
+          "name": "reverse"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "de599c0e76630792be8f8a2a1d64c85df74a2bc1b601305e6da0b5c3c8b44b89",
+      "day": "2026-12-02",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_9d3c8539e244bfa8",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "1e5b2d54e9f82366289eee969123a6f5eaedf8f7af8535f7999280a4c4ed5928",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 64,
+          "output_values": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          1,
+          4,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_43ed97b6ef1909a1",
+      "previous_sha256": "ed2fbcb31fca8969c5fa5941b0510df561e000e9dec490d21d16a9f27fd480c6",
+      "recipe": [
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        },
+        {
+          "kind": "existing",
+          "name": "rotate_left"
+        }
+      ],
+      "score": 40,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "b2fd08cf003c51c29211682bd2b03b9516bb1b7bfe2f9cdca3bda8ed41f2265c",
+      "day": "2026-12-03",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_99ad74da30c35caa",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "8cea4ba4fee992a96b2770a63146d2de3a7efca24eff80966cb70afa882444ce",
+        "changed_inputs": 252,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          1,
+          4,
+          16,
+          64
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_65c5b7bfa2f6cad7",
+      "previous_sha256": "de599c0e76630792be8f8a2a1d64c85df74a2bc1b601305e6da0b5c3c8b44b89",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "9dd1ced2c150835570c092e6f5575ea48f270bf5b4446f7eb4a4b58e627582ca",
+      "day": "2026-12-04",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_daaa384157d7470d",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "c2570ebbf1b51823f13c46051f0f764dc2cd0c0670eeeabb0e7cf0cee481c1df",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          16,
+          4,
+          1
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_293c96aead268bc5",
+      "previous_sha256": "b2fd08cf003c51c29211682bd2b03b9516bb1b7bfe2f9cdca3bda8ed41f2265c",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "reverse"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "f261601d49a97ea57ceabbd6a386cb8b7223593b13faa918313a9734ced994bc",
+      "day": "2026-12-05",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_93ef48891f6c3259",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "f8d6d2bfeff6aa2d1ac945609623488854250adf4dc35251b372dbe721a28911",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          1,
+          4,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_38b66a2c30305877",
+      "previous_sha256": "9dd1ced2c150835570c092e6f5575ea48f270bf5b4446f7eb4a4b58e627582ca",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "rotate_left"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "40c841962adf192edcbb931559a87b93bf6207643ebbab483bb41c78ed632cf4",
+      "day": "2026-12-06",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_ab9e3331aa32cc06",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "4cdb2b40b86fa95ca886e32b1d645326f78a3c04d4c6889936d109d4f4bcca65",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          4,
+          1,
+          64,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_e843228a3c69215e",
+      "previous_sha256": "f261601d49a97ea57ceabbd6a386cb8b7223593b13faa918313a9734ced994bc",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "swap_pairs"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "3a72cab228f40c7bf123594519e0d6ab405ea0a0b191db10235ea87f8121aa30",
+      "day": "2026-12-08",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_8de9a2ca6353444e",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "c6716950e30ad52d451d3802e9b2ad6c2fe8ad50ce55b3d6be65a73232c6bc62",
+        "changed_inputs": 252,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 86,
+          "output_values": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          86,
+          89,
+          101,
+          149
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_e1b93f7591d2cdcf",
+      "previous_sha256": "40c841962adf192edcbb931559a87b93bf6207643ebbab483bb41c78ed632cf4",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        },
+        {
+          "kind": "existing",
+          "name": "add_one"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "0c30984aac47d7d8be7f28f71a5cb0b3e0c501fbd62d45f88f191c03f03cf8ec",
+      "day": "2026-12-10",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "eee650a56020ec586bbd8972f157f23bdde6c22d",
+      "id": "sf_7fd1d45f21abc5a8",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "ef90d723c2c153c806347e5ec855424e1fafa3c4f4e9d55ad4ac27373a6b6d60",
+        "changed_inputs": 255,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 65,
+          "output_values": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          65,
+          5,
+          20,
+          80
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_8165a9d05c173b1e",
+      "previous_sha256": "3a72cab228f40c7bf123594519e0d6ab405ea0a0b191db10235ea87f8121aa30",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        },
+        {
+          "kind": "existing",
+          "name": "delta_xor"
+        }
+      ],
+      "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    }
+  ],
+  "schema_version": 1
+}

@@ -115,6 +115,32 @@ maintenance limit and main-only append gate remain unchanged. PR regression
 checks the pinned four-generation sequence, both extension certificates,
 byte-identical regeneration and corrupted-witness rejection. No state file changes.
 
+## Singular rank after the reversible searches
+
+When the relation and group searches both exhaust their candidates, Evolution
+tries a one-way version of the certified reversible seed. The recipe
+`["orient_seed_even", "seed:reversible"]` applies the seed to even inputs and
+fixes odd inputs. Its two evaluators must agree on all 256 states. The search
+reports this attempt under `search.rank_extension`. The earlier counters retain
+their original scope.
+
+Let `r` be the largest image size among the current noninjective letters, or
+zero if every letter is a permutation. Every word is injective or factors
+through a set of at most `r` elements. A word containing a singular letter has at most
+`r` distinct outputs, and a composition of permutations stays a permutation. The new certificate checks each actual
+letter using an inverse or an explicit factorization through `Fin r`. A
+collision and `r+1` distinct candidate outputs then prove
+`ForgeEvolution.candidate_not_word` and `ForgeEvolution.candidate_not_macros`.
+The bound is recomputed on replay from the recorded semantic prefix and earlier
+evolution receipts.
+
+For [run 48478501670](https://github.com/Sumuji-zkdwn/primitive-lean/actions/runs/48478501670),
+the generation-seven comparison has 29 letters and `r = 175`. The oriented
+seed maps both 0 and 1 to 1. Its table has 192 outputs. After admission the
+bound becomes 192 and the same table is already present. The PR regression
+reconstructs the six original certificate sources and the rank extension
+from that run's pinned data.
+
 ## Manual bounded batch
 
 Select **Run workflow** on main and choose `generations` from 1 to 5

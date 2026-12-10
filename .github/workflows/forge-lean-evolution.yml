@@ -8,6 +8,8 @@ on:
       - 'tools/autonomy/forge_lean_evolution.py'
       - 'tools/autonomy/forge_lean_group.py'
       - 'tools/autonomy/forge_lean_group_test.py'
+      - 'tools/autonomy/forge_lean_rank.py'
+      - 'tools/autonomy/forge_lean_rank_test.py'
       - 'tools/autonomy/forge_lean_certificate.py'
       - 'tools/autonomy/forge_lean_feedback.py'
       - 'tools/autonomy/forge_lean_reentry.py'
@@ -16,12 +18,14 @@ on:
       - 'linear_input/lean_check/OperatorWordObservations.inc'
       - 'tests/fixtures/semantic_bridge_semantic.json'
       - 'tests/fixtures/forge_lean_evolution_empty.json'
+      - 'tests/fixtures/forge_lean_rank_48478501670/**'
   push:
     branches: [main]
     paths:
       - '.github/workflows/forge-lean-evolution.yml'
       - 'tools/autonomy/forge_lean_evolution.py'
       - 'tools/autonomy/forge_lean_group.py'
+      - 'tools/autonomy/forge_lean_rank.py'
   schedule:
     - cron: '51 14 * * *'
   workflow_dispatch:
@@ -231,6 +235,13 @@ jobs:
       - name: PR regression - affine and parity fallback certificates
         if: github.event_name == 'pull_request'
         run: python -B -m tools.autonomy.forge_lean_group_test --output verification/forge-evolution/group-test
+      - name: PR regression - rank gap after the six recorded generations
+        if: github.event_name == 'pull_request'
+        run: >-
+          python -B -m tools.autonomy.forge_lean_rank_test
+          --output verification/forge-evolution/rank-test
+          --checked-seeds verification/forge-evolution/first/seeds
+          --head "$(git rev-parse HEAD)"
       - name: Preserve exact input snapshots and all proof/search evidence
         if: always()
         uses: actions/upload-artifact@v6
