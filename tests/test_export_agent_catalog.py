@@ -18,6 +18,23 @@ def git(repo, *args):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_same_line_attributes(self):
+        code = (
+            '@[simp] theorem tagged : True := by trivial\n'
+            '@[simp, inline] def taggedDef : Nat := 1\n'
+            '  @[simp] @[inline] private def repeated : Nat := 2\n'
+            '-- @[simp] theorem fake : True := by trivial\n'
+            'attribute [simp] tagged\n'
+            'theorem plain : True := by trivial\n'
+            '@[simp] example : True := by trivial\n'
+            '@[attr [nested]] theorem unsupported : True := by trivial\n'
+        )
+        rows = mod.extract_declarations(code, 'lean/A.lean', 'f' * 40)
+        self.assertEqual([r['declared_name'] for r in rows],
+                         ['tagged', 'taggedDef', 'repeated', 'plain'])
+        self.assertEqual([r['line'] for r in rows], [1, 2, 3, 6])
+        self.assertTrue(all(r['verification_status'] == 'not_assessed' for r in rows))
+
     def test_comments_strings_and_nested_comments_do_not_create_fake_declarations(self):
         code = '''/- theorem fake1 : True := by trivial\n /- lemma fake2 : True := by trivial -/\n-/\n-- def fake3 := 1\ndef realThing : String := "theorem fake4"\nnamespace X\nlemma actual : True := by trivial\n'''
         records = mod.extract_declarations(code, 'lean/A.lean', 'f' * 40)
