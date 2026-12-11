@@ -1,0 +1,58 @@
+name: Forge capacity resume - pinned shadow replay
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/autonomy/generic_forge.py'
+      - 'tools/autonomy/meta_forge.py'
+      - 'tools/autonomy/forge_resume_probe.py'
+      - '.github/workflows/forge-capacity-resume.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: fb252bfd6329caea538c8d66793d028ab3fd3487
+          path: generic-data
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 63ff41847a63afad8c60d4de6aa182aea48e3034
+          path: meta-data
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Reconstruct one candidate each with the full old history and all checks
+        working-directory: control
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          test "$(git -C ../generic-data rev-parse HEAD)" = fb252bfd6329caea538c8d66793d028ab3fd3487
+          test "$(git -C ../meta-data rev-parse HEAD)" = 63ff41847a63afad8c60d4de6aa182aea48e3034
+          mkdir -p verification/forge-resume
+          python -B -m tools.autonomy.forge_resume_probe \
+            --generic ../generic-data/docs/autonomy/generic-forge-state.json \
+            --meta ../meta-data/docs/autonomy/meta-forge-state.json \
+            --head "$(git rev-parse HEAD)" | tee verification/forge-resume/replay.log
+          git -C ../generic-data diff --exit-code
+          git -C ../meta-data diff --exit-code
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: forge-resume-shadow-${{ github.run_id }}
+          path: control/verification/forge-resume/
+          if-no-files-found: warn
+          retention-days: 30
