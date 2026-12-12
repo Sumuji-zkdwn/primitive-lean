@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-11",
+  "last_utc_day": "2026-12-12",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -2616,6 +2616,166 @@
       "source_sha256": "464baa4b23a0b70943b51971f4e9150c5211d39aa0df50b70fc405322b380fe1",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "e990197cc20c22b3e7cbed1c8cea6572054cf5f4d27640d72a27b29b7d25b1ca"
+    },
+    {
+      "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
+      "base_model": {
+        "name": "fd_1f30ef3d048d1579",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "base_request_sha256": "7f5cf8606b0c64977f56490f76058ecf7b836543447a5733ad68f4fcd9b129dc",
+      "baseline": {
+        "kind": "DISTINGUISHABLE",
+        "reachable_pairs": 3,
+        "states_at_witness": [
+          2,
+          3
+        ],
+        "word": [
+          1,
+          1
+        ]
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "bae7a65bb970325d51669fde43861d8077ae925671515b0e2b0a3511a2bea1aa",
+      "criterion": {
+        "direction": "either",
+        "metric": "pair_flip"
+      },
+      "date": "2026-12-12",
+      "derived": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "reachable_pairs": 3
+      },
+      "derived_lean_sha256": "ac657f9bd6eaede2914c0bc5800f5a54e06ad6f148cdd0558dd94ca53b66c76d",
+      "derived_model": {
+        "name": "fd_c2ae5aa477c6b78f",
+        "observations": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "derived_request_sha256": "67140c6751bc17876d266639fa22606614572dfa68bfd1e72016ba28bf9568e9",
+      "expression": {
+        "left": {
+          "op": "read"
+        },
+        "op": "eq",
+        "right": {
+          "action": 1,
+          "arg": {
+            "op": "read"
+          },
+          "op": "after"
+        }
+      },
+      "finite_state_sha256": "9034d119c1df06f78d177585680d3a094809adbb38e71a8adb1d4752526bddfe",
+      "head_sha": "b8867a18d74e51f750e80e3dbf21f619cb14b9e9",
+      "id": "define_48e1c403e72c9207",
+      "metric": {
+        "baseline_kind": "DISTINGUISHABLE",
+        "baseline_word": [
+          1,
+          1
+        ],
+        "derived_kind": "EQUIVALENT",
+        "derived_word": null,
+        "direction": "either",
+        "metric": "pair_flip",
+        "score": 12,
+        "value": 1
+      },
+      "parent": null,
+      "previous_sha256": "348609f000bc6fc21a631855131d70ae2a23de6ebffab3c99195017647701e85",
+      "score": 12,
+      "semantics_sha256": "587494baad477f3ceb22d46209e1c82c17f893c138f145b23074dc08cf32bd27",
+      "source_id": "reviewed:laakso",
+      "source_sha256": "dcb1ac7d4080ffa93cc9ca699cd556f5e51173ad06d8fb65d4aa2df97bc7e5a0",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "0036b69c5a0675fc5381ad87508801a63fd4ba58e8c3718bbede0daa610dff41"
     }
   ],
   "schema_version": 1
