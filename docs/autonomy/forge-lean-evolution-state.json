@@ -339,6 +339,32 @@
         0,
         1
       ]
+    },
+    {
+      "behavior_sha256": "309967b99d9d86f843f4a89e83663771740f28a9e744f1ecbdc344bb7a4c07d4",
+      "certificate_sha256": "b29a8c45fc6cea2d636714ca738a77f6c6ea395827054d9926ef4635cf62058d",
+      "chain_sha256": "52e30d367ff9a3755c40b3c17080689a67c30264000c539cf10a61b5531fc259",
+      "day": "2026-12-13",
+      "generation": 8,
+      "invariant": {
+        "kind": "rank_gap",
+        "members": [
+          192
+        ]
+      },
+      "previous_sha256": "b60a0ed9584c4a8df645545ceb644c673c28a80f0838dde3b7461dc127ad9462",
+      "recipe": [
+        "orient_parent_even",
+        "e:8518173012edf0e77b393ecd"
+      ],
+      "semantic_count": 18,
+      "semantic_prefix_sha256": "96420429fdbee1cbca1ef77ef3dc26946a2564ba9b079407ce7d7eecb800bf78",
+      "source_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "theorem": "ForgeEvolution.candidate_not_word",
+      "witness": [
+        2,
+        3
+      ]
     }
   ],
   "schema_version": 1
