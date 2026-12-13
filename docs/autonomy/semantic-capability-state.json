@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-12",
+  "last_utc_day": "2026-12-13",
   "receipts": [
     {
       "chain_sha256": "764b71a0bc7602d1387d5ec442e07ecabd04e5f87811b650dffda771c0623bce",
@@ -1081,6 +1081,76 @@
         }
       ],
       "score": 39,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "96420429fdbee1cbca1ef77ef3dc26946a2564ba9b079407ce7d7eecb800bf78",
+      "day": "2026-12-13",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "b8867a18d74e51f750e80e3dbf21f619cb14b9e9",
+      "id": "sf_ac4d00e07caf21a9",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "d4490a4eaddef1863fc0b622d2f67f6bc27318f489833a413a13eb362fbe22a7",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          16,
+          4,
+          1
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_daaa384157d7470d",
+      "previous_sha256": "674d34547ed0989086484c6adcf694d7077474f5f1071934269e921bc95d8db2",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "reverse"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 38,
       "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
     }
   ],
