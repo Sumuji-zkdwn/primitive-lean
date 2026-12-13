@@ -18,7 +18,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATH = re.compile(r"^lean/.*\.lean$|^linear_input/lean_check/[^/]+\.(?:lean|inc)$")
 DECL = re.compile(
-    r"(?m)^[ \t]*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped)\s+)*"
+    r"(?m)^[ \t]*"
+    r"(?:@\[[^\[\]\r\n]+\][ \t]*)*"
+    r"(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped)\s+)*"
     r"(?P<kind>theorem|lemma|def|abbrev|structure|inductive|class)\s+"
     r"(?P<name>[^\s(:{]+)"
 )
