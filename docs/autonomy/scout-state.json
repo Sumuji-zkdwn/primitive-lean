@@ -1,7 +1,7 @@
 {
   "attempts": [],
   "last_ai_day": null,
-  "last_scanned_head": "b8867a18d74e51f750e80e3dbf21f619cb14b9e9",
+  "last_scanned_head": "0fa6917fec5a6821d37263d41175fd4e262cb708",
   "queue": [
     {
       "evidence": "具体的転送作用素の一般ジョルダン分解は引き続き Lean 未形式化。",
