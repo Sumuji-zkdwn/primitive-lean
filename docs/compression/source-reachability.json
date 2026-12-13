@@ -1,12 +1,12 @@
 {
   "counts": {
-    "all_source_edges": 1383,
+    "all_source_edges": 1385,
     "eligible_direct_edges": 428,
-    "nodes": 434,
+    "nodes": 435,
     "retained_pairs": 307,
     "transitive_pairs_removed": 114,
     "unique_eligible_pairs": 421,
-    "weak_edges_excluded": 955
+    "weak_edges_excluded": 957
   },
   "edges": [
     [
@@ -1416,6 +1416,7 @@
     "main:linear_input/lean_check/AutonomyCycle00001.inc",
     "main:linear_input/lean_check/AutonomyCycle00002.inc",
     "main:linear_input/lean_check/AutonomyCycle00003.inc",
+    "main:linear_input/lean_check/BranchExteriorFibers.inc",
     "main:linear_input/lean_check/BranchFibers.inc",
     "main:linear_input/lean_check/BranchForgetting.inc",
     "main:linear_input/lean_check/Calculus.lean",
@@ -1677,8 +1678,8 @@
   "schema_version": 1,
   "semantics": "strong lexical source reachability only; not Lean proof implication",
   "source": {
-    "graph_sha256": "8aa9cd4efa1cff4c8180e88dba788c9b18f4cf7088fe1af4d981fd873c95f1d2",
-    "main_commit": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+    "graph_sha256": "c2b5840c47ffb834c972fb9ebe57284f9235704a718cf84ae001eaf35e5edd04",
+    "main_commit": "1d825a5fd70a2e1428c4d2409011f1c49ca46f6d",
     "pr_snapshot": "2026-11-05"
   },
   "source_link_kinds": [

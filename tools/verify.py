@@ -186,6 +186,7 @@ def verify_lean(rebuild):
         'BranchForgetting': 'Chebyshev normalization of the actual stationary input and an explicit minimum-only forgetting criterion',
         'VariablePairObservations': 'Actual partial derivatives, explicit inverses, sign changes and transport of observation hierarchies in the primitive energy family',
         'BranchFibers': 'Cosine candidate equality, explicit critical fibers and retractions, and exhaustive counts of the real inverse images of the ternary iterate',
+        'BranchExteriorFibers': 'Explicit hyperbolic inverse for exterior targets and the number of distinct real preimages of the ternary iterate for every target and iteration count',
         'F0Retractions': 'Idempotent retractions, K-S-C composition, compatible-map counting by an explicit equivalence, finite orbit bounds, and bridges to the critical branch representatives',
         'F0Counting': 'Actual labelled idempotent maps counted by fixed-point rank, with exact seven- and eight-point totals',
         'F0MergeChains': 'Positive integer-partition merge chains and an explicit Fin 5 fiber-mass chain realized by sequential idempotent K-S-C steps, with mass preservation, strict rank decrease, acyclicity and exact-length paths to the singleton',

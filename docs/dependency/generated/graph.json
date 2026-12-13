@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "Sumuji-zkdwn/primitive-lean",
-  "main_commit": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+  "main_commit": "1d825a5fd70a2e1428c4d2409011f1c49ca46f6d",
   "pr_snapshot": "2026-11-05",
   "nodes": [
     {
@@ -4884,6 +4884,22 @@
       ],
       "imports": [],
       "sha256": "18affb992ba95bb0f833f273926791d57427a99f9b48ff0607454f7542347b3a"
+    },
+    {
+      "id": "main:linear_input/lean_check/BranchExteriorFibers.inc",
+      "scope": "main",
+      "path": "linear_input/lean_check/BranchExteriorFibers.inc",
+      "group": "F0 / Observation",
+      "namespace": "LinearInputBranchExteriorFibers",
+      "declarations": [
+        "ternaryIterate_cosh",
+        "one_lt_ternaryIterate_iff",
+        "positive_exterior_inverse_iff",
+        "exterior_inverse_iff",
+        "real_inverse_card"
+      ],
+      "imports": [],
+      "sha256": "e3e89a38fb0bd81d2ff0eba5bd55ff4c1b17f44c7ccedffd6f6b0616c3642dcd"
     },
     {
       "id": "main:linear_input/lean_check/BranchFibers.inc",
@@ -19048,6 +19064,27 @@
       ]
     },
     {
+      "from": "main:linear_input/lean_check/BranchExteriorFibers.inc",
+      "to": "main:linear_input/lean_check/BranchFibers.inc",
+      "kind": "unique_identifier_candidate",
+      "symbols": [
+        "real_inverse_card_neg_one",
+        "real_inverse_card_one",
+        "real_inverse_card_regular",
+        "ternaryIterate_gt_one",
+        "ternaryIterate_neg"
+      ]
+    },
+    {
+      "from": "main:linear_input/lean_check/BranchExteriorFibers.inc",
+      "to": "main:linear_input/lean_check/BranchForgetting.inc",
+      "kind": "unique_identifier_candidate",
+      "symbols": [
+        "chebyshevThree",
+        "ternaryIterate"
+      ]
+    },
+    {
       "from": "main:linear_input/lean_check/BranchFibers.inc",
       "to": "main:linear_input/lean_check/BranchForgetting.inc",
       "kind": "qualified_reference",
@@ -27226,6 +27263,7 @@
     "linear_input/lean_check/BranchForgetting.inc",
     "linear_input/lean_check/VariablePairObservations.inc",
     "linear_input/lean_check/BranchFibers.inc",
+    "linear_input/lean_check/BranchExteriorFibers.inc",
     "linear_input/lean_check/F0Retractions.inc",
     "linear_input/lean_check/F0Counting.inc",
     "linear_input/lean_check/F0MergeChains.inc",
@@ -27764,28 +27802,28 @@
     {
       "number": 72,
       "base_branch": "main",
-      "base_sha": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+      "base_sha": "1d825a5fd70a2e1428c4d2409011f1c49ca46f6d",
       "head_sha": "4c3a5940ba0617e288471f010a3dc0606475367b",
       "merge_base_sha": "9bffcf87bc103cccb0c3b003c8b1704338c56d17"
     },
     {
       "number": 75,
       "base_branch": "main",
-      "base_sha": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+      "base_sha": "1d825a5fd70a2e1428c4d2409011f1c49ca46f6d",
       "head_sha": "75220136e2c41b19cb4b7a586313647834c198e0",
       "merge_base_sha": "5e977cdae00f399abe8e373d49b9d4ff391fa8de"
     },
     {
       "number": 77,
       "base_branch": "main",
-      "base_sha": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+      "base_sha": "1d825a5fd70a2e1428c4d2409011f1c49ca46f6d",
       "head_sha": "7680f37031d2a5aed06d13765cddbd9712574902",
       "merge_base_sha": "7680f37031d2a5aed06d13765cddbd9712574902"
     },
     {
       "number": 78,
       "base_branch": "main",
-      "base_sha": "c79fd4f87c5cf8c9f58caa2269a2cf54e8783a88",
+      "base_sha": "1d825a5fd70a2e1428c4d2409011f1c49ca46f6d",
       "head_sha": "5b8a7e3597ea8f775f77e8759f1ef1be967f98dd",
       "merge_base_sha": "5b8a7e3597ea8f775f77e8759f1ef1be967f98dd"
     }

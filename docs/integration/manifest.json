@@ -6975,6 +6975,21 @@
         "integrated_from_commit": "eda3554a4bf74b29e433915b556c0cc4e6bca0d5",
         "sha256_at_pr_head": "3a72c95f239ac8ee7de488193e527eb6ff05dffe050f98bb2352892c974b6065"
       }
+    },
+    {
+      "path": "linear_input/lean_check/BranchExteriorFibers.inc",
+      "sha256": "e3e89a38fb0bd81d2ff0eba5bd55ff4c1b17f44c7ccedffd6f6b0616c3642dcd",
+      "original_sha256": "e3e89a38fb0bd81d2ff0eba5bd55ff4c1b17f44c7ccedffd6f6b0616c3642dcd",
+      "source_pr": null,
+      "source_commit": null,
+      "source_path": "linear_input/lean_check/BranchExteriorFibers.inc",
+      "role": "repository_native_proof",
+      "byte_identical": true,
+      "permitted_adaptations": [],
+      "provenance": {
+        "origin": "authored_in_primitive_lean",
+        "authored_on_parent_commit": "eee650a56020ec586bbd8972f157f23bdde6c22d"
+      }
     }
   ],
   "construction_errors": [],
@@ -7260,6 +7275,11 @@
       "source_commit": "2bf823823ab962e6f6c46bcb8c853b71cc90a24d",
       "source_pr": 133,
       "note": "Provenance of new native proof after the 2026-11-03 historical integration snapshot; standalone pinned Lean --trust=0 probe #43148729006 passed, full-tree source and axiom audit tracked separately."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "linear_input/lean_check/BranchExteriorFibers.inc",
+      "note": "Extends BranchForgetting.inc and BranchFibers.inc to exterior real targets and combines the three cases in a single fiber cardinality theorem."
     }
   ]
 }
