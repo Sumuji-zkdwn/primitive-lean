@@ -87,13 +87,37 @@ def regression(out, head, checked_seeds):
 
         evo.cycle(first / "next-state.json", semantic, "2026-12-11", head, restart)
         resumed = fb.read(restart / "report.json")
-        assert resumed["status"] == "BOUNDED_INVARIANT_OR_GRAMMAR_EXHAUSTED"
+        assert resumed["status"] == "NEW_KERNEL_VERIFIED_RECEIPT"
         assert resumed["previous_generations"] == 7
         assert resumed["production_symbols"][-1] == report["new_production_symbol"]
-        assert fb.read(restart / "next-state.json")["receipts"] == saved
+        extended = fb.read(restart / "next-state.json")["receipts"]
+        assert len(extended) == 8 and extended[:7] == saved
+        eighth = extended[-1]
+        assert eighth == resumed["receipt"] and eighth["generation"] == 8
+        assert eighth["recipe"] == ["orient_parent_even", "e:8518173012edf0e77b393ecd"]
+        # Independent reference for the oriented generation-six table.
+        oriented = [
+            x + 1 if x % 4 == 2 and all(x // 4**i % 4 < 3 for i in (1, 2, 3)) else x
+            for x in range(256)
+        ]
+        assert len(set(oriented)) == 229 and oriented[2] == oriented[3] == 3
+        assert all(oriented[y] == y for y in oriented)
+        assert eighth["behavior_sha256"] == evo.fingerprint(oriented)
+        assert eighth["witness"] == [2, 3] and eighth["invariant"] == {"kind": "rank_gap", "members": [192]}
+        assert eighth["previous_sha256"] == row["chain_sha256"]
+        assert fb.sha(restart / "new/Certificate.lean") == eighth["certificate_sha256"]
+        mapping = fb.read(restart / "new/mapping.json")
+        assert mapping["status"] == "KERNEL_AND_AXIOM_AUDIT_PASSED"
+        assert {"candidate_not_word", "candidate_not_macros"} <= set(mapping["theorems"])
         assert (restart / "history-7/Certificate.lean").read_bytes() == (first / "new/Certificate.lean").read_bytes()
         rank_stats = resumed["search"]["rank_extension"]
-        assert (rank_stats["rank_cap"], rank_stats["distinct"], rank_stats["separating"]) == (192, 0, 0)
+        assert (rank_stats["rank_cap"], rank_stats["candidate_rank"], rank_stats["separating"]) == (192, 229, 1)
+
+        limited = out / "limited"
+        evo.cycle(restart / "next-state.json", semantic, "2026-12-12", head, limited)
+        assert fb.read(limited / "report.json")["status"] == "MAINTENANCE_LIMIT"
+        assert fb.read(limited / "next-state.json")["receipts"] == extended
+        assert (limited / "history-8/Certificate.lean").read_bytes() == (restart / "new/Certificate.lean").read_bytes()
 
         # Recomputing the chain hash forces replay to examine the false
         # collision itself, rather than rejecting a broken checksum early.
@@ -109,7 +133,20 @@ def regression(out, head, checked_seeds):
             assert "collision" in str(exc), str(exc)
         else:
             raise AssertionError("accepted false collision in a rehashed receipt")
-    print("PASS six source hashes, rank-192 arbitrary-word and macro certificate, restart and tamper rejection")
+
+        tampered = fb.read(restart / "next-state.json")
+        bad = tampered["receipts"][-1]
+        bad["recipe"][1] = "e:" + saved[4]["chain_sha256"][:24]
+        bad["chain_sha256"] = evo.digest({k: v for k, v in bad.items() if k != "chain_sha256"})
+        bad_path = out / "wrong-parent.json"
+        fb.write(bad_path, tampered)
+        try:
+            evo.cycle(bad_path, semantic, "2026-12-12", head, out / "rejected-parent")
+        except ValueError as exc:
+            assert "unreviewed historical rank recipe" in str(exc), str(exc)
+        else:
+            raise AssertionError("accepted a substituted parent in a rehashed receipt")
+    print("PASS six source hashes, rank-192 and rank-229 certificates, replay at generation limit and tamper rejection")
 
 
 if __name__ == "__main__":

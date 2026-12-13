@@ -118,7 +118,7 @@ byte-identical regeneration and corrupted-witness rejection. No state file chang
 ## Singular rank after the reversible searches
 
 When the relation and group searches both exhaust their candidates, Evolution
-tries a one-way version of the certified reversible seed. The recipe
+first tries a one-way version of the certified reversible seed. The recipe
 `["orient_seed_even", "seed:reversible"]` applies the seed to even inputs and
 fixes odd inputs. Its two evaluators must agree on all 256 states. The search
 reports this attempt under `search.rank_extension`. The earlier counters retain
@@ -137,9 +137,21 @@ evolution receipts.
 For [run 48478501670](https://github.com/Sumuji-zkdwn/primitive-lean/actions/runs/48478501670),
 the generation-seven comparison has 29 letters and `r = 175`. The oriented
 seed maps both 0 and 1 to 1. Its table has 192 outputs. After admission the
-bound becomes 192 and the same table is already present. The PR regression
-reconstructs the six original certificate sources and the rank extension
-from that run's pinned data.
+bound becomes 192 and the same table is already present.
+
+Once an admitted evolution letter matches the oriented seed on all 256 inputs
+and the recorded generation-six parent is available, the rank search uses
+`["orient_parent_even", "e:8518173012edf0e77b393ecd"]` instead. It applies
+that parent to even inputs and fixes odd inputs. In base four, the output
+increases by one exactly when the last digit is 2 and none of the other
+three digits is 3. This merges 27 pairs, including 2 and 3 at output 3.
+The resulting rank is 229. Against the 33 letters available on 2026-12-13,
+the certificate uses the collision and 193 distinct outputs to exceed
+the singular bound of 192.
+
+The PR regression starts from the pinned six-generation history, checks both
+rank extensions, rejects a substituted parent and replays all eight receipts.
+The eight-generation maintenance limit still applies.
 
 ## Manual bounded batch
 
