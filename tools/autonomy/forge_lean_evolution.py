@@ -30,6 +30,7 @@ PARENTS = 4
 ZERO = "0" * 64
 OLD_SEED = "7f7362913e80569f688708a82fcda85dfb661fba6fd8126558214663a7a6099e"
 RANK_RECIPE = ("orient_seed_even", "seed:reversible")
+PARENT_RANK_RECIPE = ("orient_parent_even", "e:8518173012edf0e77b393ecd")
 
 CORE = r"""
 namespace ForgeEvolution
@@ -210,8 +211,8 @@ def productions(tables, all_parents=False):
 
 
 def evaluate(recipe, tables, independent=False):
-    if recipe == list(RANK_RECIPE):
-        require(recipe[1] in tables, "missing reversible seed for oriented production")
+    if type(recipe) is list and tuple(recipe) in (RANK_RECIPE, PARENT_RANK_RECIPE):
+        require(recipe[1] in tables, "missing parent for oriented production")
         parent = tables[recipe[1]]
         if independent:
             result = list(range(256))
@@ -286,6 +287,16 @@ def legacy_search(tables):
     return (recipe, values, invariant, pair), invariants, counts
 
 
+def rank_recipe(tables):
+    """Keep the seed rule until its oriented table is an admitted evolution letter."""
+    seed_recipe = list(RANK_RECIPE)
+    if RANK_RECIPE[1] in tables and PARENT_RANK_RECIPE[1] in tables:
+        seed = bytes(evaluate(seed_recipe, tables))
+        if any(bytes(v) == seed for name, v in tables.items() if name.startswith("e:")):
+            return list(PARENT_RANK_RECIPE)
+    return seed_recipe
+
+
 def search(tables):
     chosen, invariants, counts = legacy_search(tables)
     if chosen is not None:
@@ -294,7 +305,7 @@ def search(tables):
     if chosen is not None:
         return chosen, invariants, counts
 
-    recipe = list(RANK_RECIPE)
+    recipe = rank_recipe(tables)
     cap = rank.singular_rank_cap(tables)
     invariant = {"kind": "rank_gap", "members": [cap]}
     invariants = invariants + [invariant]
@@ -502,7 +513,7 @@ def replay(state, semantic, seeds, out):
         tables.update(accepted)
         kind = row["invariant"]["kind"]
         if kind == "rank_gap":
-            require(row["recipe"] == list(RANK_RECIPE), "unreviewed historical rank recipe")
+            require(row["recipe"] == rank_recipe(tables), "unreviewed historical rank recipe")
         else:
             require(row["recipe"] in productions(tables, all_parents=kind in group.KINDS),
                     "unreviewed historical recipe")
