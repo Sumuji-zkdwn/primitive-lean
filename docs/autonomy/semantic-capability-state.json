@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-13",
+  "last_utc_day": "2026-12-14",
   "receipts": [
     {
       "chain_sha256": "764b71a0bc7602d1387d5ec442e07ecabd04e5f87811b650dffda771c0623bce",
@@ -1142,6 +1142,76 @@
         {
           "kind": "existing",
           "name": "reverse"
+        },
+        {
+          "kind": "peak",
+          "level": 1,
+          "order": "max",
+          "tie": "first"
+        }
+      ],
+      "score": 38,
+      "status": "EXHAUSTIVE_FINITE_SEMANTIC_SEPARATION"
+    },
+    {
+      "chain_sha256": "b2e4e82c5ca2e4fb1bdfc27f5bb52c692fb90475a648ef7ef0b2fad69a98d65c",
+      "day": "2026-12-14",
+      "evaluator": "semantic-foundry-v1-two-executors-and-closure-invariant",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "sf_f4d461ebf67c4a76",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "observation": {
+        "behavior_sha256": "79e33be614a1e08fb0cfca33224df24e370a6fae9fca83d2b559b5da254b5526",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_single_peak_outputs": [
+          64,
+          1,
+          4,
+          16
+        ],
+        "independent_implementations": 2,
+        "nonfixed_position_response": true,
+        "number_of_violating_constant_inputs": 4
+      },
+      "parent": "sf_93ef48891f6c3259",
+      "previous_sha256": "96420429fdbee1cbca1ef77ef3dc26946a2564ba9b079407ce7d7eecb800bf78",
+      "recipe": [
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "add_one"
+        },
+        {
+          "kind": "existing",
+          "name": "rotate_left"
         },
         {
           "kind": "peak",
