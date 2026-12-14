@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-13",
+  "last_utc_day": "2026-12-14",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -1121,6 +1121,70 @@
       "seed": "observer",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": null
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "0f98a2c69c17243db405bf4774b5fc607083007ce941a3309a745e41aae85109",
+      "comparison": "FINITE_SHORTEST_DEPTH_CHANGED",
+      "day": "2026-12-14",
+      "depth": 1,
+      "fingerprint": "b25be88997a5f6989eed0322c029a8bc341d0851c7b6f85878b85900000b05ee",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "lean_sha256": "5bfd38082e9ed711f81a2693cd10c59a92790a1b21f51d4f2683b308be28b6b9",
+      "model": {
+        "name": "fd_b25be88997a5f698",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5,
+          4
+        ],
+        "pair": [
+          4,
+          8
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3,
+            8
+          ]
+        ]
+      },
+      "mutation": "adjoin_absorbing_state",
+      "name": "fd_b25be88997a5f698",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_1f30ef3d048d1579",
+      "previous_sha256": "c587cd5bd0ec13ef223d2e6442b90eb6db8a560dbb6950ed2b5cf806d632adfb",
+      "request_sha256": "880c43d61e5703b7dc036f90f3fc24656e4e6208abdbc87f80b892ff8082759a",
+      "seed": "laakso",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": [
+        1
+      ]
     }
   ],
   "schema_version": 1
