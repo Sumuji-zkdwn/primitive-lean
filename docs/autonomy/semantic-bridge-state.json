@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-13",
+  "last_utc_day": "2026-12-14",
   "receipts": [
     {
       "behavior": {
@@ -1356,6 +1356,77 @@
       "score": 14,
       "source_generic": "bcda52fce1eb2500c983445fe824b5d66007f2390cd5dfbccf273f33539a6b52",
       "source_semantic": "96420429fdbee1cbca1ef77ef3dc26946a2564ba9b079407ce7d7eecb800bf78",
+      "status": "VERIFIED_HYBRID_FINITE_SIGNAL_OPERATOR"
+    },
+    {
+      "behavior": {
+        "behavior_sha256": "c2570ebbf1b51823f13c46051f0f764dc2cd0c0670eeeabb0e7cf0cee481c1df",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_position_outputs": [
+          64,
+          16,
+          4,
+          1
+        ],
+        "independent_implementations": 2,
+        "old_primitive_closure_excluded": true
+      },
+      "chain_sha256": "11904042fa48995caf89a17a475712a6b8aeca92648b7582eb8ede49a9a87adb",
+      "day": "2026-12-14",
+      "evaluator": "semantic-bridge-v1-dual-exhaustive-composition",
+      "flattened": [
+        {
+          "id": "gf_3ea0ae0d3af2c7b0",
+          "kind": "generic"
+        },
+        {
+          "id": "sf_ac4d00e07caf21a9",
+          "kind": "semantic"
+        }
+      ],
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "sb_83a8e66f09685c0c",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "parent": null,
+      "previous_sha256": "b4237e72753bde4617f2a2bfd7a3d556d39450ceae8d6f9ca6becea6196de42f",
+      "recipe": [
+        {
+          "id": "gf_3ea0ae0d3af2c7b0",
+          "kind": "generic"
+        },
+        {
+          "id": "sf_ac4d00e07caf21a9",
+          "kind": "semantic"
+        }
+      ],
+      "score": 14,
+      "source_generic": "bcda52fce1eb2500c983445fe824b5d66007f2390cd5dfbccf273f33539a6b52",
+      "source_semantic": "b2e4e82c5ca2e4fb1bdfc27f5bb52c692fb90475a648ef7ef0b2fad69a98d65c",
       "status": "VERIFIED_HYBRID_FINITE_SIGNAL_OPERATOR"
     }
   ],
