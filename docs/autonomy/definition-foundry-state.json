@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-16",
+  "last_utc_day": "2026-12-17",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -3212,6 +3212,174 @@
       "source_sha256": "f445d42fa4fbcb93dcf433bcec516a8c456f821915156a49a85e7b6cb98c8f06",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "80ce5eb1eaf8d48cf1859b70d88e02e6c83f81db01e90dc860b76fad80ac5259"
+    },
+    {
+      "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
+      "base_model": {
+        "name": "fd_1f30ef3d048d1579",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "base_request_sha256": "7f5cf8606b0c64977f56490f76058ecf7b836543447a5733ad68f4fcd9b129dc",
+      "baseline": {
+        "kind": "DISTINGUISHABLE",
+        "reachable_pairs": 3,
+        "states_at_witness": [
+          2,
+          3
+        ],
+        "word": [
+          1,
+          1
+        ]
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "1da587b68bfc3a238256fcc194ada8e9c50f79669ae1f018532d344478a7499d",
+      "criterion": {
+        "direction": "either",
+        "metric": "pair_flip"
+      },
+      "date": "2026-12-17",
+      "derived": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "reachable_pairs": 3
+      },
+      "derived_lean_sha256": "f81a67eb95faee84ca3aa27b96356fe238a0f4a71f773637f02f9663142d5dee",
+      "derived_model": {
+        "name": "fd_12a72129c8e2380b",
+        "observations": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "derived_request_sha256": "ec492935d5211788bf16c64037e3502435eec913c7912f65b4e10b6c870c7080",
+      "expression": {
+        "left": {
+          "arg": {
+            "op": "read"
+          },
+          "label": 0,
+          "op": "bit"
+        },
+        "op": "xor",
+        "right": {
+          "arg": {
+            "action": 0,
+            "arg": {
+              "op": "read"
+            },
+            "op": "after"
+          },
+          "label": 0,
+          "op": "bit"
+        }
+      },
+      "finite_state_sha256": "582c518e60ba0a9e4c74ea5032451bb88bfa6fcf37e5ff29aa9e133ba998bbd3",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "define_2fac94d4d3fa677b",
+      "metric": {
+        "baseline_kind": "DISTINGUISHABLE",
+        "baseline_word": [
+          1,
+          1
+        ],
+        "derived_kind": "EQUIVALENT",
+        "derived_word": null,
+        "direction": "either",
+        "metric": "pair_flip",
+        "score": 12,
+        "value": 1
+      },
+      "parent": null,
+      "previous_sha256": "6de3522e7c3ae9dbd7df9ef350564c024f4b6a4b2a6905c256ad997a96387814",
+      "score": 12,
+      "semantics_sha256": "006466a3c8a2a3030f51635017a80ba302764be72a0a3241dedb35c66fef666b",
+      "source_id": "reviewed:laakso",
+      "source_sha256": "dcb1ac7d4080ffa93cc9ca699cd556f5e51173ad06d8fb65d4aa2df97bc7e5a0",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "7aa0525b7e010d764d05e05a6f8ff2b5f1e6f7ef5e46d53f2ee97e0e46a49f53"
     }
   ],
   "schema_version": 1
