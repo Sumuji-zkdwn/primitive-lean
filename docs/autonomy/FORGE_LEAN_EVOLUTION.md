@@ -153,6 +153,66 @@ The PR regression starts from the pinned six-generation history, checks both
 rank extensions, rejects a substituted parent and replays all eight receipts.
 The eight-generation maintenance limit still applies.
 
+## Read-only rank-255 preview
+
+Use snapshots of the eight-receipt Evolution ledger and the complete
+Semantic Foundry ledger. From a checkout with the pinned Lean environment,
+select a fresh output directory and run
+
+```sh
+python -B -m tools.autonomy.forge_lean_evolution --preview-rank255 \
+  --state /path/to/forge-lean-evolution-state.json \
+  --semantic /path/to/semantic-capability-state.json \
+  --day "$(date -u +%F)" --head "$(git rev-parse HEAD)" \
+  --output verification/rank255-preview
+```
+
+The preview replays the seeds and history, checks the full generation-eight
+chain digest and runs the ordinary search against every current letter.
+The typed recipe `["restrict_upper_three_zero", "e:52e30d367ff9a3755c40b3c1"]`
+retains the eighth operator when the three high base-four digits are zero
+and fixes all other inputs. Restricting zero through three high digits in
+turn gives idempotents of ranks 229, 247, 253 and 255. The intermediate
+tables are diagnostics. Only the last table, changing 2 to 3, is compared
+against the original alphabet. The rank-gap certificate uses a collision
+and 230 distinct outputs when the singular cap is 229.
+
+The directory `candidate-9/` contains the byte table, Lean source, mapping
+and audit log. The preview writes `report.json` with status `RANK255_PREVIEW`
+only after the kernel check, axiom audit and finite checks succeed. It
+creates no receipt and no `next-state.json`. Manual batch flags are
+incompatible with this mode. Both production entry points stop at eight.
+The PR regression reconstructs both snapshots from the six-generation
+fixture and checks their exact hashes. With 23 semantic receipts the
+alphabet has 39 letters and the rank certificate has 48 axiom checks.
+
+### What changes if the candidate is admitted
+
+The field `hypothetical_saturation_finite_checks` records Python evidence.
+The Lean certificate covers separation from old words and expanded macros.
+The following consequences use finite computations and mathematical arguments.
+
+* Before admission, a word of maximal singular rank has the fiber sizes of
+  its first singular letter. The prefix permutes inputs, and the suffix must
+  be injective on its image. At rank 229 the observed profile has 27 pairs
+  and 202 singleton fibers. Mapping 1 through 27 to 0 has one 28-element
+  fiber and 228 singletons, so this equal-rank example is excluded.
+* A four-letter permutation has cycle lengths 1, 2 and 253. Its 253rd power
+  swaps 119 and 221. The pair orbit covers all 65,280 ordered distinct pairs.
+  Inverses of finite permutations are positive powers, so conjugation gives
+  every transposition and hence the symmetric group.
+* With the additional collapse, conjugation also gives every directed
+  elementary merge. Collapse each fiber onto one representative and then
+  permute representatives to the desired outputs. This realizes every map
+  on 256 states. The singular cap reaches 255 and unrestricted separation ends.
+* The next metric is minimum expanded word length, counting each old letter
+  and the hypothetical candidate once per use. A target of rank 255 can
+  safely discard letters and prefixes of lower rank. Breadth-first search
+  over full tables reaches 22 elementary merges through length five. One
+  more step excludes the merge of 84 into 87 through length six. The report
+  includes a seven-letter realization, so a unit-cost macro for it would
+  save six letters per use before charging for the definition.
+
 ## Manual bounded batch
 
 Select **Run workflow** on main and choose `generations` from 1 to 5
