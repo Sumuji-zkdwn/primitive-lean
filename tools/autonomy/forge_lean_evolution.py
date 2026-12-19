@@ -31,6 +31,8 @@ ZERO = "0" * 64
 OLD_SEED = "7f7362913e80569f688708a82fcda85dfb661fba6fd8126558214663a7a6099e"
 RANK_RECIPE = ("orient_seed_even", "seed:reversible")
 PARENT_RANK_RECIPE = ("orient_parent_even", "e:8518173012edf0e77b393ecd")
+EIGHTH_CHAIN = "52e30d367ff9a3755c40b3c17080689a67c30264000c539cf10a61b5531fc259"
+RESTRICT_RANK_RECIPE = ("restrict_upper_three_zero", "e:" + EIGHTH_CHAIN[:24])
 
 CORE = r"""
 namespace ForgeEvolution
@@ -211,6 +213,15 @@ def productions(tables, all_parents=False):
 
 
 def evaluate(recipe, tables, independent=False):
+    if type(recipe) is list and tuple(recipe) == RESTRICT_RANK_RECIPE:
+        require(recipe[1] in tables, "missing generation-eight parent")
+        parent = tables[recipe[1]]
+        require(fingerprint(parent) == "309967b99d9d86f843f4a89e83663771740f28a9e744f1ecbdc344bb7a4c07d4",
+                "generation-eight table drift")
+        if independent:
+            # The only base-four input 0002 has successor 0003.
+            return [3 if x == 2 else x for x in range(256)]
+        return [parent[x] if x < 4 else x for x in range(256)]
     if type(recipe) is list and tuple(recipe) in (RANK_RECIPE, PARENT_RANK_RECIPE):
         require(recipe[1] in tables, "missing parent for oriented production")
         parent = tables[recipe[1]]
@@ -288,7 +299,9 @@ def legacy_search(tables):
 
 
 def rank_recipe(tables):
-    """Keep the seed rule until its oriented table is an admitted evolution letter."""
+    """The restriction becomes available only after the reviewed eighth letter."""
+    if RESTRICT_RANK_RECIPE[1] in tables:
+        return list(RESTRICT_RANK_RECIPE)
     seed_recipe = list(RANK_RECIPE)
     if RANK_RECIPE[1] in tables and PARENT_RANK_RECIPE[1] in tables:
         seed = bytes(evaluate(seed_recipe, tables))
@@ -547,6 +560,61 @@ def prepare_cycle(state_path, semantic_path, day, head, out):
     return state, semantic, tables, len(accepted)
 
 
+def rank255_candidate(tables, stage):
+    """Reproduce the restriction family, then certify only its last member."""
+    chosen, _, counts = search(tables)
+    require(chosen is not None and chosen[0] == list(RESTRICT_RANK_RECIPE),
+            "generation-nine restriction did not separate this alphabet")
+    recipe, values, invariant, pair = chosen
+    parent = tables[recipe[1]]
+    family = []
+    for k in range(4):
+        restricted = [parent[x] if x < 4 ** (4 - k) else x for x in range(256)]
+        # Independent digit predicate, including the unrestricted parent at k = 0.
+        reference = [
+            x + 1 if x % 4 == 2 and all(x // 4**i % 4 < (1 if i >= 4 - k else 3)
+                                         for i in (1, 2, 3)) else x
+            for x in range(256)
+        ]
+        size = len(set(restricted))
+        require(restricted == reference and all(restricted[y] == y for y in restricted)
+                and size == 256 - 3 ** (3 - k), "rank restriction family drift")
+        family.append({"fixed_upper_digits": k, "rank": size,
+                       "behavior_sha256": fingerprint(restricted)})
+    require(values == restricted and pair == [2, 3], "wrong elementary collapse")
+    sha = certificate(tables, values, invariant, pair, stage)
+    (stage / "candidate.bin").write_bytes(bytes(values))
+    return values, {"recipe": recipe, "rank_family": family, "search": counts,
+                    "invariant": invariant, "witness": pair, "certificate_sha256": sha,
+                    "behavior_sha256": fingerprint(values)}
+
+
+def preview_rank255(state_path, semantic_path, day, head, out):
+    """One read-only experiment. Never emit a receipt or a persistence input."""
+    from tools.autonomy import forge_lean_saturation as saturation
+
+    # Refuse stale reports, logs, symlinks and next-state files.
+    out.mkdir(parents=True, exist_ok=False)
+    state, semantic, tables, n = prepare_cycle(state_path, semantic_path, day, head, out)
+    require(n == 8 and state["receipts"][-1]["chain_sha256"] == EIGHTH_CHAIN,
+            "preview requires the reviewed generation-eight history")
+    stage = out / "candidate-9"
+    values, report = rank255_candidate(tables, stage)
+    check_lean(stage)
+    mapping = fb.read(stage / "mapping.json")
+    require(mapping["status"] == "KERNEL_AND_AXIOM_AUDIT_PASSED"
+            and mapping["certificate_sha256"] == report["certificate_sha256"] == fb.sha(stage / "Certificate.lean"),
+            "missing rank preview audit")
+    report.update(status="RANK255_PREVIEW", previous_generations=n, generation_limit=LIMIT,
+                  source_sha=head, previous_sha256=EIGHTH_CHAIN,
+                  semantic_count=len(semantic["receipts"]),
+                  semantic_prefix_sha256=semantic["receipts"][-1]["chain_sha256"],
+                  alphabet_size=len(tables), rank_certificate_status=mapping["status"],
+                  hypothetical_saturation_finite_checks=saturation.analyze(tables, values))
+    fb.write(out / "report.json", report)
+    print(json.dumps(report, sort_keys=True))
+
+
 def cycle(state_path, semantic_path, day, head, out):
     state, semantic, tables, previous_count = prepare_cycle(state_path, semantic_path, day, head, out)
     report = {"previous_generations": previous_count,
@@ -644,8 +712,14 @@ def main():
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--manual-run-id")
     p.add_argument("--manual-generations", type=int)
+    p.add_argument("--preview-rank255", action="store_true",
+                   help="inspect the ninth candidate in a fresh directory without a ledger output")
     a = p.parse_args()
-    if a.manual_run_id is None and a.manual_generations is None:
+    if a.preview_rank255:
+        if a.manual_run_id is not None or a.manual_generations is not None:
+            p.error("--preview-rank255 cannot be combined with manual batch options")
+        preview_rank255(a.state, a.semantic, a.day, a.head, a.output)
+    elif a.manual_run_id is None and a.manual_generations is None:
         cycle(a.state, a.semantic, a.day, a.head, a.output)
     else:
         manual_batch(a.state, a.semantic, a.day, a.head, a.output,

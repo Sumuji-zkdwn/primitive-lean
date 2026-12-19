@@ -6,11 +6,14 @@ digests are checked below. Output is confined to the supplied directory.
 """
 import argparse
 from pathlib import Path
+from unittest import TestCase
 from unittest.mock import patch
 
 from tools.autonomy import forge_lean_certificate as cert
 from tools.autonomy import forge_lean_evolution as evo
 from tools.autonomy import forge_lean_feedback as fb
+from tools.autonomy import forge_lean_saturation as saturation
+from tools.autonomy import semantic_forge as sf
 
 
 FIXTURE = evo.ROOT / "tests/fixtures/forge_lean_rank_48478501670"
@@ -43,6 +46,84 @@ def audited_replay(checked_seeds):
             logs[source] = log.read_bytes()
 
     return patch.object(evo, "check_lean", check)
+
+
+def preview_regression(out, head):
+    """Regenerate the two December snapshots locally, without fetching either ledger."""
+    dec10 = "b8867a18d74e51f750e80e3dbf21f619cb14b9e9"
+    dec13 = "0fa6917fec5a6821d37263d41175fd4e262cb708"
+    semantic = FIXTURE / "semantic.json"
+    evo.cycle(FIXTURE / "state.json", semantic, "2026-12-10", dec10, out / "seventh")
+    for day in range(11, 19):
+        folder = out / f"semantic-{day}"
+        source = dec10 if day <= 13 else dec13
+        sf.prepare(semantic, f"2026-12-{day}", source, folder)
+        sf.receipt(semantic, source, folder, folder / "semantic.json")
+        semantic = folder / "semantic.json"
+        if day == 13:
+            evo.cycle(out / "seventh/next-state.json", semantic, "2026-12-13", dec13, out / "eighth")
+    state = out / "eighth/next-state.json"
+    hashes = fb.sha(state), fb.sha(semantic)
+    assert hashes == ("45dad992a265e70e98522d4165be505bdb0b0affd460e6fac56429374d5ac64c",
+                      "d0452e015da00f396756bf53bb640a5a15eb34f9e1f4fe4f37ab9eb17171a758")
+    day = "2026-12-19"
+    preview = out / "preview"
+    evo.preview_rank255(state, semantic, day, head, preview)
+    report = fb.read(preview / "report.json")
+    assert report["status"] == "RANK255_PREVIEW" and report["generation_limit"] == 8
+    assert "receipt" not in report and not (preview / "next-state.json").exists()
+    assert report["recipe"] == ["restrict_upper_three_zero", "e:52e30d367ff9a3755c40b3c1"]
+    assert [r["rank"] for r in report["rank_family"]] == [229, 247, 253, 255]
+    assert report["invariant"] == {"kind": "rank_gap", "members": [229]}
+    assert report["witness"] == [2, 3] and report["alphabet_size"] == 39
+    stage = preview / "candidate-9"
+    mapping = fb.read(stage / "mapping.json")
+    assert mapping["status"] == "KERNEL_AND_AXIOM_AUDIT_PASSED"
+    assert mapping["theorem_count"] == 48 and len(mapping["alphabet"]) == 39
+    assert {"candidate_not_word", "candidate_not_macros"} <= set(mapping["theorems"])
+    expected = bytes(3 if x == 2 else x for x in range(256))
+    assert (stage / "candidate.bin").read_bytes() == expected
+    assert len(set(mapping["probe_outputs"])) == 230
+    assert [expected[i] for i in mapping["probe_inputs"]] == mapping["probe_outputs"]
+    assert fb.sha(stage / "Certificate.lean") == "c17f243e61ad2e17fde4fca2d1bf4257dfe7448e5fb03f66a6101b9d2997b0f3"
+
+    finite = report["hypothetical_saturation_finite_checks"]
+    assert finite["pre_admission_kernel_profiles"]["alternative_excluded"]
+    assert finite["post_admission_singular_cap"] == 255
+    assert finite["group"]["pair_orbit"] == 65280
+    assert finite["group"]["transposition"] == [119, 221]
+    assert finite["elementary_collapses_reached_le_5"] == 22
+    assert finite["example"]["exact_minimum_length"] == 7
+    assert finite["example"]["word"] == ["p:add_one"] * 3 + [
+        "seed:reversible", saturation.CANDIDATE, "seed:reversible", "p:add_one"]
+
+    # Replay the inputs with the same audited sources. Reject a substituted
+    # parent, a false collision, and re-admission against the extended alphabet.
+    _, _, tables, _ = evo.prepare_cycle(state, semantic, day, head, out / "recheck")
+    check = TestCase()
+    parent = report["recipe"][1]
+    with check.assertRaisesRegex(ValueError, "generation-eight table drift"):
+        evo.evaluate(report["recipe"], {**tables, parent: tables["seed:rank"]})
+    with check.assertRaisesRegex(ValueError, "collision"):
+        evo.certificate(tables, expected, report["invariant"], [0, 1], out / "bad-pair")
+    extended = {**tables, saturation.CANDIDATE: expected}
+    assert evo.search(extended)[0] is None
+    with check.assertRaisesRegex(ValueError, "does not separate"):
+        evo.certificate(extended, expected, {"kind": "rank_gap", "members": [255]},
+                        [2, 3], out / "duplicate")
+    with check.assertRaisesRegex(ValueError, "missing saturation witness"):
+        saturation.analyze({k: v for k, v in tables.items() if k != "p:rotate_left"}, expected)
+    with check.assertRaises(FileExistsError):
+        evo.preview_rank255(state, semantic, day, head, preview)
+
+    # Same history, same day, both production entry points still stop at eight.
+    evo.cycle(state, semantic, day, head, out / "auto")
+    evo.manual_batch(state, semantic, day, head, out / "manual", "12345", 5)
+    for mode in ("auto", "manual"):
+        assert fb.read(out / mode / "report.json")["status"] == "MAINTENANCE_LIMIT"
+        assert fb.sha(out / mode / "next-state.json") == hashes[0]
+    assert (fb.sha(state), fb.sha(semantic)) == hashes
+    print("PASS rank-255 preview, 39-letter kernel certificate, finite saturation, length 7 and both limits")
 
 
 def regression(out, head, checked_seeds):
@@ -146,6 +227,7 @@ def regression(out, head, checked_seeds):
             assert "unreviewed historical rank recipe" in str(exc), str(exc)
         else:
             raise AssertionError("accepted a substituted parent in a rehashed receipt")
+        preview_regression(out / "december", head)
     print("PASS six source hashes, rank-192 and rank-229 certificates, replay at generation limit and tamper rejection")
 
 
