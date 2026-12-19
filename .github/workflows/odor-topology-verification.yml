@@ -1,0 +1,66 @@
+name: Odor topology verification
+
+on:
+  pull_request:
+    paths:
+      - 'lean/Research/OdorTopology.lean'
+      - 'docs/research/2026-12-02-odor-topology.md'
+      - '.github/workflows/odor-topology-verification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Compile and audit new module
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          src = Path('Research/OdorTopology.lean').read_text(encoding='utf8')
+          names = re.findall(r'(?m)^(?:theorem|(?:noncomputable )?def|abbrev)\s+([A-Za-z][A-Za-z0-9_]*)', src)
+          assert 'threadHomeo' in names and 'cubeThreadHomeo' in names
+          Path('Research/OdorTopologyAudit.lean').write_text(
+              src + '\n' + '\n'.join('#print axioms OdorTopology.' + name for name in names) + '\n',
+              encoding='utf8')
+          PY
+          lake env lean --trust=0 Research/OdorTopologyAudit.lean > ../odor-topology.log 2>&1 || { cat ../odor-topology.log; exit 1; }
+          cat ../odor-topology.log
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          src = Path('Research/OdorTopology.lean').read_text(encoding='utf8')
+          names = re.findall(r'(?m)^(?:theorem|(?:noncomputable )?def|abbrev)\s+([A-Za-z][A-Za-z0-9_]*)', src)
+          log = Path('../odor-topology.log').read_text(encoding='utf8')
+          assert 'sorryAx' not in log and 'error:' not in log
+          allowed = {'propext', 'Quot.sound', 'Classical.choice'}
+          seen = []
+          for line in log.splitlines():
+              match = re.fullmatch(r"'OdorTopology\.([A-Za-z0-9_]+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)", line)
+              if match:
+                  seen.append(match.group(1))
+                  assert {a.strip() for a in (match.group(2) or '').split(',') if a.strip()} <= allowed, line
+          assert seen == names, (seen, names)
+          print(f'PASS: {len(names)} declarations audited')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: odor-topology-lean-log
+          path: odor-topology.log
+          if-no-files-found: warn
