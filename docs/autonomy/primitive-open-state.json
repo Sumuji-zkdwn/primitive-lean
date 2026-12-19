@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-18",
+  "last_utc_day": "2026-12-19",
   "receipts": [
     {
       "chain_sha256": "418aea158b7fd9bfaff075e9955cf4debe27b771d474c3f7b8fd29e6ed6f383b",
@@ -2044,6 +2044,89 @@
       "word": [
         2
       ]
+    },
+    {
+      "chain_sha256": "91ac358ecbd38adb820dafa37fc21e4319c7bba3ce8c6e9720a8375004e8922e",
+      "day": "2026-12-19",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "po_39b14d4bc430eaaac24c",
+      "lean_sha256": "88df83dfd15e38035dae65bf0213acd4633364b49f9560aa414659a49b4b6b47",
+      "model": {
+        "name": "fd_d5f8333343d1c07b",
+        "observations": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "objective": "DISTINGUISHABILITY_CHANGED",
+      "outcome": "EQUIVALENT",
+      "parameters": {
+        "label": 0,
+        "state": 3
+      },
+      "parent": "v2:547cc0ade04c4bf13272130de61b0c738a8bb11a79ceaf83df79dd85a1ed6a27",
+      "previous_sha256": "216e75f1cc54142fc627a97d21224225e2d9637d237a2a37d212da4540843b48",
+      "request_sha256": "50f6072d1b15af1cca7cc9f53d24a7a80abbd0f83d8353c203d400946b6ce68b",
+      "root_kind": "DISTINGUISHABLE",
+      "root_lean_sha256": "ba9ceb61cdedf3c4ce8ddc8243812b9c3e043c4a531a3d7293af1b1006dc2c19",
+      "root_model": {
+        "name": "fd_4d2e4c501c49be42",
+        "observations": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "root_request_sha256": "fc24c23a456650d42cd17d3b4cc07bcd11bf17bf32489995eaae51e922522a8a",
+      "root_word": [
+        1
+      ],
+      "rule": "change_readout",
+      "score": 14,
+      "status": "LEAN_VERIFIED_FINITE_MUTATION_ONLY",
+      "upstream_head": "97cd18ef341212c8d8ee439cd8d6e89de31bd9c676eedf15e8d39ebe373eb3ea",
+      "word": null
     }
   ],
   "schema_version": 1
