@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-18",
+  "last_utc_day": "2026-12-19",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -1354,6 +1354,68 @@
       "word": [
         0
       ]
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "e15d493b03e8fb240b0b5e790fd7298c514941e6ab3a10b90a66824bfaaebc7d",
+      "comparison": "FINITE_PAIR_BEHAVIOR_PRESERVED",
+      "day": "2026-12-19",
+      "depth": 1,
+      "fingerprint": "f5b5b31505122969e4b289c7bf5147b05903a1bda2a38a0a4090070dad0b7162",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "lean_sha256": "821b400d885b29e90cf7ab7cb1c85984696d723ebbcdb15575fed71a3257c3b0",
+      "model": {
+        "name": "fd_f5b5b31505122969",
+        "observations": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair": [
+          0,
+          8
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7,
+            8
+          ]
+        ]
+      },
+      "mutation": "adjoin_absorbing_state",
+      "name": "fd_f5b5b31505122969",
+      "outcome": "EQUIVALENT",
+      "parent": "fd_683fbde138063470",
+      "previous_sha256": "45a8a112222cbf034788b00df7ea597b80855bad033920769dde32ffce130160",
+      "request_sha256": "4c81ee1c841bfa2b984bd0f967856e4d3581c8f240b556427011d860ce74e630",
+      "seed": "observer_hidden",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": null
     }
   ],
   "schema_version": 1
