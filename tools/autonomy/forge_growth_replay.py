@@ -7,7 +7,7 @@ import urllib.request
 
 from tools.autonomy import generic_forge as gf
 from tools.autonomy import forge_growth as growth
-from tools.autonomy import forge_probes as probes
+from tools.autonomy import forge_probes as probes, forge_growth_screen as screen
 from tools.autonomy import forge_recombination as rc
 from tools.autonomy import forge_residual as residual
 
@@ -24,10 +24,13 @@ FILES = {
 }
 
 
-def fetch(cache):
+def fetch(cache, city=False):
     gf.require(not cache.exists() and not cache.is_symlink(), "use a new cache directory")
     blobs = {}
-    for name, (prefix, expected) in FILES.items():
+    files = dict(FILES)
+    if city:
+        files["weather.csv"] = (VEGA, screen.CITY_HASH)
+    for name, (prefix, expected) in files.items():
         url = "https://raw.githubusercontent.com/" + prefix + name
         with urllib.request.urlopen(url, timeout=40) as response:
             body = response.read(500001)
@@ -71,10 +74,36 @@ def continuation(lib, rules, tip, tasks):
                      for t in items}
         legacy, _ = rc.legacy(d)
         proposal = growth.grow_one(d, train_dev, lib[d], legacy, rules[d], set())
-        record = growth.step(d, proposal, lib[d], legacy, rules[d], set(), 7)
+        record = growth.step(d, proposal, lib[d].copy(), legacy, rules[d].copy(), set(), 7)
+        if "id" in record:
+            t = next(t for t in items if t.name == record["task"])
+            record["screen"] = screen.check(record, lib[d], *t.splits[:2])
         decisions.append(record)
-    return {"parent": tip, "algorithm": rc.CODE, "tasks": [t.name for t in tasks],
+    return {"parent": tip, "screen": "support-v1", "algorithm": rc.CODE, "tasks": [t.name for t in tasks],
             "train_dev":gf.digest([t.splits[:2] for t in tasks]), "decisions":decisions}
+
+
+def propose(lib, rules, tip, new):
+    record = continuation(lib, rules, tip, new)
+    evaluation = []
+    for row in record["decisions"]:
+        if "id" not in row:
+            continue
+        t = next(t for t in new if t.name == row["task"])
+        scores = screen.scores(t.splits[0], t.splits[2], gf.DOMAIN_SIZE[t.domain])
+        scores["candidate"] = residual.correct(row["verification"]["table"], t.splits[2])
+        scores["parent_pool"] = residual.correct(
+            rc.unpack(lib[t.domain][row["old"]], gf.DOMAIN_SIZE[t.domain]), t.splits[2])
+        evaluation.append({"task":t.name, "test_sha256":gf.digest(t.splits[2]),
+                           "n":len(t.splits[2]), "exact":scores})
+    return {"proposal": record, "digest": gf.digest(record), "results": evaluation}
+
+
+def city_report(cache, lib, rules, tip):
+    streams = screen.city_splits(cache)
+    result = propose(lib, rules, tip, screen.city_tasks(streams))
+    result["transfer"] = screen.transfer(cache, streams, lib["signal4"])
+    return result
 
 
 def main():
@@ -85,9 +114,11 @@ def main():
     p.add_argument("--value", type=int)
     p.add_argument("--extra", type=Path)
     p.add_argument("--out", type=Path)
+    p.add_argument("--with-city", action="store_true", help="include New York replication")
     args = p.parse_args()
+    gf.require(not args.with_city or args.action in ("fetch", "verify"), "invalid city action")
     if args.action == "fetch":
-        fetch(args.cache)
+        fetch(args.cache, args.with_city)
         return
     if args.action == "probe":
         gf.require(args.extra and args.out and not args.out.exists() and not args.out.is_symlink(),
@@ -103,22 +134,13 @@ def main():
     elif args.action == "probe":
         original = probes.tasks(args.cache)
         new = probes.tasks(args.cache, args.extra)[len(original):]
-        record = continuation(lib, rules, tip, new)
-        evaluation = []
-        for row in record["decisions"]:
-            if "id" not in row:
-                continue
-            t = next(t for t in new if t.name == row["task"])
-            scores = probes.baselines(t.splits[0], t.splits[2])
-            scores["candidate"] = residual.correct(row["verification"]["table"], t.splits[2])
-            scores["parent_pool"] = residual.correct(
-                rc.unpack(lib[t.domain][row["old"]], gf.DOMAIN_SIZE[t.domain]), t.splits[2])
-            evaluation.append({"task":t.name, "test_sha256":gf.digest(t.splits[2]),
-                               "n":len(t.splits[2]), "exact":scores})
+        result = propose(lib, rules, tip, new)
         with args.out.open("x") as f:
-            json.dump({"proposal":record, "digest":gf.digest(record), "results":evaluation},
-                      f, sort_keys=True, indent=2)
+            json.dump(result, f, sort_keys=True, indent=2)
     else:
+        if args.with_city:
+            growth.compare(city_report(args.cache, lib, rules, tip),
+                           growth.read_state(FIXTURES / "v3/transfer.json"))
         print(json.dumps({"verified":tip, "library":{d:len(v) for d, v in lib.items()},
                           "reusable_rules":{d:len(v) for d, v in rules.items()}}))
 

@@ -199,5 +199,60 @@ class TestResidual(unittest.TestCase):
         self.assertIn("id", result["decisions"][0])
 
 
+class TestSupportScreen(unittest.TestCase):
+    def test_joint_mode_preserves_visible_sites(self):
+        from tools.autonomy import forge_growth_screen as screen
+        mask, val, table = screen.fixed_fill([(1, 5), (2, 10), (3, 15), (1, 5)], 256)
+        self.assertEqual((mask, val), (12, 4))
+        self.assertEqual(table, [(x & ~12) | 4 for x in range(256)])
+        self.assertEqual(screen.fixed_fill([(1, 5), (2, 10)], 256)[1], 4)
+        self.assertEqual(screen.fixed_fill([(1, 1)], 256)[2], list(range(256)))
+
+    def test_signal_with_real_parent_effect(self):
+        from tools.autonomy import forge_growth_screen as screen
+        d = "signal4"
+        a = "new/signal4/01"
+        vals = [x ^ 15 for x in range(256)]
+        lib = {"identity": r.execute(d, ()), a: r.columns(vals, 8)}
+        row = {"domain": d, "verification": {"table": vals}, "old": "identity",
+               "parents": [a, "identity"], "rule": [12]*8}
+        train = [(x, vals[x]) for x in range(16)]
+        dev = [(x, vals[x]) for x in range(16, 32)]
+        chk = screen.check(row, lib, train, dev)
+        self.assertEqual(chk["status"], "review")
+        self.assertEqual(chk["ablation"][a], {"all": 256, "support": 32, "dev_exact": 0})
+
+    def test_replay_on_masked_inputs(self):
+        from tools.autonomy import forge_growth_screen as screen
+        report = g.read_state(BASE.parent/"v3/transfer.json")
+        row = report["proposal"]["decisions"][0]
+        table = row["verification"]["table"]
+        self.assertEqual(table[:16], [x | 240 for x in range(16)])
+        self.assertEqual(row["screen"]["status"], "hold")
+        self.assertIn("FIXED_FILL_ON_SUPPORT", row["screen"]["reasons"])
+        self.assertIn("NO_LEARNED_PARENT_EFFECT_ON_SUPPORT", row["screen"]["reasons"])
+        for result in row["screen"]["ablation"].values():
+            self.assertGreater(result["all"], 0)
+            self.assertEqual(result["support"], 0)
+        self.assertEqual(gf.digest(report["proposal"]), report["digest"])
+        self.assertEqual(report["results"][0]["exact"]["fixed_fill"], 169)
+        with TemporaryDirectory() as td:
+            (Path(td)/"weather.csv").write_text("wrong")
+            with self.assertRaises(ValueError):
+                screen.city_splits(Path(td))
+
+    def test_probe_keeps_ancestry_unchanged(self):
+        from tools.autonomy import forge_growth_replay as runner
+        d = "signal4"
+        lib = {d: {"identity":r.execute(d, ()), "residual/toy":r.execute(d, ("swap_pairs",))}}
+        rules = {d: {}}
+        snapshot = deepcopy((lib, rules))
+        examples = [(x & 63, (x & 63) | ((x & 48)<<2)) for x in range(128)]
+        task = probes.Task("test", d, (examples, examples, examples))
+        result = runner.propose(lib, rules, "tip", [task])
+        self.assertIn("residual/toy", result["proposal"]["decisions"][0]["screen"]["ablation"])
+        self.assertEqual(snapshot, (lib, rules))
+
+
 if __name__ == "__main__":
     unittest.main()

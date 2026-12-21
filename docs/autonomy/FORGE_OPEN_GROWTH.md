@@ -8,15 +8,15 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 
 ```sh
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
-python3 -m tools.autonomy.forge_growth_replay fetch --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay fetch --with-city --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
 ```
 
-The fetch step retrieves five immutable data files and checks each SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. No token, API key, database, or paid model is used. Replay verifies every receipt and both output snapshots, including the independent transfer measurement. The comparative audit is a separate command.
+The fetch step retrieves five immutable data files plus a sixth when using --with-city and checks each SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. No token, API key, database, or paid model is used. Replay verifies every receipt and both output snapshots, including the independent transfer measurement. The comparative audit is a separate command.
 
 ## Roots and experimental boundary
 
@@ -60,6 +60,16 @@ The first comparison motivated a correction rule. It selects at most four input 
 Swapping the learned parent of the wind restoration for identity while retaining the same patch rule drops its exact matches from 140 to 90. The two-step wind prediction lost six matches and should be held back. The corrected glyph rule was also applied unchanged to 92 additional glyphs from the same font family after excluding duplicate and basic bitmaps. It obtained 2,494 of 3,312 exact patches against 2,466 for lookup and 2,402 for neighbour copy. This small difference calls for independent replication on other sources. These tests demonstrate no market demand or income.
 
 [Second layer](../../tests/fixtures/forge_growth/v2/operators.json) · [Transfer record](../../tests/fixtures/forge_growth/v2/transfer.json)
+
+## Testing whether the parents matter on real inputs
+
+We tested a frozen Seattle operator on [Vega New York wind data](https://github.com/vega/vega-datasets/blob/26a83be04c055de257b9807d189a8ee409a14935/data/weather.csv). The four wind categories still use the Seattle training thresholds 2.1, 2.9 and 4.0, with strict comparisons. In 2015 the operator recovered the second symbol in 222 of 362 windows. Copying the previous symbol scored 201 and Seattle lookup scored 189. Taking the larger adjacent symbol reached 232. Always inserting the most common New York training category scored 235. The local mode has access to 2012–13 New York labels. These additional comparisons were motivated by inspecting results, so this cohort is now exploratory.
+
+We then let the next generation search all six two-site erasures in New York. The winning proposal fills the last two sites. On 2015 data it improved from 101 to 169 matches against the selected parent pool. A constant pair learned from training reaches exactly 169. Indeed, for **all 16 possible masked inputs**, the proposed function is simply `x | 240`. Replacing either learned parent separately with identity changes 220 or 112 of 256 table entries, but zero of the 16 applicable ones. The proposal is held and contributes no new map to the library.
+
+The probe now checks the distinct inputs seen in train and development before scoring test examples. Its fill reference preserves all bits that never change in training, then sets the other bits to their most frequent joint training value, breaking ties by smallest value. The check holds a candidate if it reproduces that reference on this support, if all its learned parents have zero individual effect there, or if the development gain over the strongest available reference is below two examples or one percentage point. Review status has no automatic effect on admission. A parent can affect a prediction without improving its accuracy.
+
+[Transfer scores, masked inputs and held proposal](../../tests/fixtures/forge_growth/v3/transfer.json)
 
 ## Continue on this branch
 
