@@ -107,8 +107,8 @@ minutes after Generic Forge's :07/:37 schedule. Both engines round the
 current UTC clock to a 30-minute slot before proposing, preserving
 one verified receipt per slot. GitHub may delay or drop scheduled runs.
 Each job has an 18-minute time limit; at most **88 rule proposals**
-are considered per cycle, up to 64 verified receipts are retained, and
-meta-rule length is at most four edit steps. After 64 verified receipts,
+are considered per cycle, up to 96 verified receipts are retained, and
+meta-rule length is at most four edit steps. After 96 verified receipts,
 new cycles stop adding records until a separately reviewed retention
 strategy exists. These are safety/resource ceilings, not fixed candidates.
 

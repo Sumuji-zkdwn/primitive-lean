@@ -122,7 +122,7 @@ No external paid model call, external software execution, unrestricted
 self-modification, auto PR merge or write to main is possible in the
 research loop. At most 1,000 pairs of generation tokens are considered
 per run, programs have at most eight primitive steps, and the generation
-has a 96-receipt maintenance ceiling. At the limit, runs continue to
+has a 128-receipt maintenance ceiling (formerly 96). At the limit, runs continue to
 report no new candidate without mutating the state branch; raising or
 archiving the limit requires a separate reviewed change. These are bounded
 resource conditions, not a pre-listed fixed set of candidate outputs.

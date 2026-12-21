@@ -31,7 +31,7 @@ DOMAINS = {
 DOMAIN_SIZE = {"grid3": 512, "signal4": 256}
 MAX_PROGRAM = 8
 MAX_PARENTS_PER_DOMAIN = 10
-MAX_RECORDS = 96
+MAX_RECORDS = 128
 # The permanent MAX_RECORDS bound remains authoritative; there is no trial-only limit.
 MAX_PROPOSALS = 1000
 STATE_KEYS = {"schema_version", "last_utc_day", "receipts"}
