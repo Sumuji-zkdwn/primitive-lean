@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-20",
+  "last_utc_day": "2026-12-21",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -1463,6 +1463,68 @@
       "seed": "observer",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": null
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "72e8fd05a0acad1de40f170ea5b5e672e80ff6af17b4ac7deda47bd1a410004c",
+      "comparison": "FINITE_PAIR_BEHAVIOR_PRESERVED",
+      "day": "2026-12-21",
+      "depth": 2,
+      "fingerprint": "d5ca1230f84134fe00e4e9337f28a117216af5cae68b5aea2ebc14a7655d6982",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "lean_sha256": "eb49aeb105f93eaa9a77f520070a2e26b13a0a23c0fab9f4a3de58d26b7fd912",
+      "model": {
+        "name": "fd_d5ca1230f84134fe",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "mutation": "forget_last_observation",
+      "name": "fd_d5ca1230f84134fe",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_11342b922002ab25",
+      "previous_sha256": "3384e6c2ed567bfe38f948010a538c6e93139665c006615ff6d264d6392765e7",
+      "request_sha256": "c45ac5ced01563ac24d7e070033931afcda13fbecb5549babe3023762c4e0691",
+      "seed": "laakso",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": [
+        1,
+        1
+      ]
     }
   ],
   "schema_version": 1
