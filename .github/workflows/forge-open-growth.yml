@@ -1,0 +1,52 @@
+name: Forge open growth replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/forge-open-growth.yml'
+      - 'tools/autonomy/forge_growth*.py'
+      - 'tools/autonomy/forge_recombination.py'
+      - 'tools/autonomy/forge_probes.py'
+      - 'tools/autonomy/forge_residual.py'
+      - 'tools/autonomy/generic_forge.py'
+      - 'tools/autonomy/meta_forge.py'
+      - 'tools/autonomy/forge_bridge.py'
+      - 'tools/autonomy/forge_promotion.py'
+      - 'tests/fixtures/forge_growth/**'
+      - 'tests/test_forge_growth.py'
+      - 'docs/autonomy/FORGE_OPEN_GROWTH.md'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Prepare fixed inputs and audit dependency
+        run: |
+          set -eu
+          export FORGE_GROWTH_CACHE="$RUNNER_TEMP/forge-open-inputs"
+          echo "FORGE_GROWTH_CACHE=$FORGE_GROWTH_CACHE" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          python -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          python -m tools.autonomy.forge_growth_replay fetch --cache "$FORGE_GROWTH_CACHE"
+      - name: Test fused operators, learned rules, and transfer checks
+        run: python -m unittest discover -s tests -p test_forge_growth.py -v
+      - name: Regenerate both layers from the pinned parents
+        run: python -m tools.autonomy.forge_growth_replay verify --cache "$FORGE_GROWTH_CACHE"
+      - name: Replay the exhaustive legacy and simple-reference comparisons
+        run: |
+          set -eu
+          python -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
+          git diff --exit-code

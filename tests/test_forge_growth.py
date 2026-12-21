@@ -1,0 +1,203 @@
+from copy import deepcopy
+from itertools import product
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from tools.autonomy import generic_forge as gf
+from tools.autonomy import forge_probes as probes, forge_recombination as r, forge_growth as g
+
+BASE = Path("tests/fixtures/forge_growth/v1")
+CACHE = Path(os.environ.get("FORGE_GROWTH_CACHE", ".forge-growth-cache"))
+needs_data = unittest.skipUnless((CACHE / "generic-forge-state.json").is_file(), "run with pinned data cache")
+
+
+class TestForgeGrowth(unittest.TestCase):
+    def test_root_primitives(self):
+        for d in gf.DOMAINS:
+            r.verify_primitives(d)
+
+    def test_reference_random_compositions(self):
+        import random
+        rng = random.Random(18921)
+        for d in gf.DOMAINS:
+            for n in (0, 1, 2, 3, 4, 5, 6, 7, 8):
+                word = tuple(rng.choices(gf.DOMAINS[d], k=n))
+                actual = r.unpack(r.execute(d, word), gf.DOMAIN_SIZE[d])
+                ref = [gf.apply_program(d, word, i, gf.independent_primitive)
+                     for i in range(gf.DOMAIN_SIZE[d])]
+                self.assertEqual(actual, ref)
+
+    def test_luts(self):
+        for t, x, y in product(range(16), range(2), range(2)):
+            self.assertEqual(r.apply([t], (x,), (y,), 1), ((t>>(2*x+y))&1,))
+
+    def test_empirical_optimality(self):
+        for a, b, c in product(range(8), repeat=3):
+            rule = r.learn([a], [b], [c], 7)
+            loss = lambda m:(c^r.apply(m, [a], [b], 7)[0]).bit_count()
+            self.assertEqual(loss(rule), min(loss([v]) for v in range(16)))
+
+    def test_reject_malformed(self):
+        for bad in ([16], [-1], [True], [0, 0], ["0"]):
+            with self.assertRaises(ValueError):
+                r.apply(bad, [0], [0], 1)
+        for bad in (-1, True, 256, "0"):
+            with self.assertRaises(ValueError):
+                probes.validate(probes.Task("t", "signal4", ([ [bad, 0] ]*8,)*3))
+
+    @needs_data
+    def test_scalar_and_packed_scores(self):
+        for t in probes.tasks(CACHE):
+            ex = r.Examples(t.domain, t.splits[0])
+            for op in gf.DOMAINS[t.domain]:
+                packed = r.execute(t.domain, (op,))
+                values = r.unpack(packed, gf.DOMAIN_SIZE[t.domain])
+                exact = sum(values[x] == y for x, y in t.splits[0])
+                self.assertEqual(ex.score(ex.expand(packed))[0], exact)
+
+    @needs_data
+    def test_source_integrity(self):
+        with TemporaryDirectory() as td:
+            for p in CACHE.iterdir():
+                if p.name in probes.HASHES:
+                    (Path(td)/p.name).write_bytes(p.read_bytes()+b" ")
+            with self.assertRaises(ValueError):
+                probes.tasks(Path(td))
+
+    def test_checkpoints(self):
+        with TemporaryDirectory() as td:
+            p = Path(td)/"bad.json"
+            p.write_text('{"history":[],"history":[1]}')
+            with self.assertRaises(ValueError):
+                g.read_state(p)
+            q = Path(td)/"link"
+            q.symlink_to(p)
+            with self.assertRaises(ValueError):
+                g.read_state(q)
+        for x in (0, False, g.BUDGET+1):
+            with self.assertRaises(ValueError):
+                g.experiment(None, None, None, [], x)
+
+    @needs_data
+    def test_chain_and_all_derived_operators(self):
+        state = g.read_state(BASE/"state.json")
+        gs = gf.read(CACHE/"generic-forge-state.json")
+        ms = gf.read(CACHE/"meta-forge-state.json")
+        by_id = {q["id"]:q for q in gs["receipts"]}
+        by_rule = {q["id"]:q for q in ms["rules"]}
+        known = {}
+        def values(d, k):
+            if (d, k) in known:
+                return known[d, k]
+            if k == "identity":
+                word = []
+            elif k.startswith("p:"):
+                word = [k[2:]]
+            elif "/" in k:
+                rid, seed = k.split("/")
+                word = r.bridge.checked_rewrite(d, by_rule[rid]["steps"], by_id[seed]["program"])
+            else:
+                word = by_id[k]["program"]
+            return [gf.apply_program(d, word, i, gf.reference_primitive)
+                    for i in range(gf.DOMAIN_SIZE[d])]
+        tip = gf.digest([state["header"], state["reach"]])
+        height = 0
+        for event in state["history"]:
+            self.assertEqual(tip, event["previous"])
+            tip = gf.digest({k:v for k, v in event.items() if k != "digest"})
+            self.assertEqual(tip, event["digest"])
+            for item in event["rows"]:
+                if "stop" in item:
+                    continue
+                d = item["domain"]
+                a, b = [values(d, k) for k in item["parents"]]
+                predicted = [sum(1<<j for j, rule in enumerate(item["rule"])
+                               if rule & (1<<(2*((x>>j)&1)+((y>>j)&1))))
+                           for x, y in zip(a, b)]
+                self.assertEqual(predicted, item["verification"]["table"])
+                self.assertNotIn(predicted, known.values())
+                known[d, item["id"]] = predicted
+                height += any(item["replace_parent_by_identity"].values())
+        self.assertGreater(height, 0)
+        self.assertEqual(tip, g.read_state(BASE/"report.json")["history_tip"])
+        bad = deepcopy(state)
+        bad["history"][0]["rows"][0]["rule"][0] = True
+        with self.assertRaises(ValueError):
+            g.compare(bad, state)
+
+    def test_halfturn(self):
+        swap = lambda x: (x>>4)+((x%16)<<4)
+        for op in gf.DOMAINS["signal4"]:
+            p = lambda x: gf.reference_primitive("signal4", op, x)
+            self.assertTrue(all(p(swap(i)) == swap(p(i)) for i in range(256)))
+        for event in g.read_state(BASE/"state.json")["history"]:
+            for item in event["rows"]:
+                if "stop" in item or item["domain"] != "signal4":
+                    continue
+                cert = item["verification"]
+                w = cert["half_turn_witness"]
+                if w is not None:
+                    a = cert["table"]
+                    self.assertNotEqual(a[swap(w["x"])], swap(a[w["x"]]))
+
+    @needs_data
+    def test_replay_excludes_test_targets(self):
+        t = probes.tasks(CACHE)[0]
+        t2 = probes.Task(t.name, t.domain, (*t.splits[:2], [(1, 0)]*8))
+        self.assertEqual(g.header({"receipts":[]}, {"rules":[]}, [], [t]),
+                         g.header({"receipts":[]}, {"rules":[]}, [], [t2]))
+
+    def test_identity_target_has_no_improvement(self):
+        d = "signal4"
+        samples = r.Examples(d, [(x, x) for x in range(20)])
+        self.assertEqual(r.proposals(d, samples, samples, {"identity":r.execute(d, ())}, set(), {}),
+                         (None, 0))
+
+
+class TestResidual(unittest.TestCase):
+    def test_residual_roundtrip(self):
+        from tools.autonomy import forge_residual as rr
+        source = list(range(256))
+        patches = [(0, 3), (1, 8)]
+        corrected = rr.apply(source, 3, patches)
+        rr.check_rule(source, 3, patches, corrected)
+        corrected[25] ^= 1
+        with self.assertRaises(ValueError):
+            rr.check_rule(source, 3, patches, corrected)
+        for mask, mapping in [(1, [(0, 1), (0, 1)]), (256, [(0, 1)]), (31, [(0, 1)]),
+                              (1, [(True, 1)]), (1, [(2, 1)]), (1, [(0, 0)])]:
+            with self.assertRaises(ValueError):
+                rr.apply(source, mask, mapping)
+
+    def test_follow_up_uses_previous_layers(self):
+        from tools.autonomy import forge_residual as rr
+        after = g.read_state(BASE.parent/"v2/operators.json")
+        prior = g.read_state(BASE/"state.json")
+        library = {d:{} for d in gf.DOMAINS}
+        for event in prior["history"]:
+            for row in event["rows"]:
+                if "id" in row:
+                    d = row["domain"]
+                    library[d][row["id"]] = r.columns(row["verification"]["table"], r.WIDTH[d])
+        rr.install(after, library)
+        self.assertEqual(sum(len(v) for v in library.values()), 15)
+        with self.assertRaises(ValueError):
+            rr.install(after, library)
+
+    def test_blind_probe_does_not_select_on_test(self):
+        from tools.autonomy import forge_growth_replay as runner
+        def choose(label):
+            d = "signal4"
+            op = r.execute(d, ())
+            lib = {d:{"identity":op, "p:swap_pairs":r.execute(d, ("swap_pairs",))}}
+            examples = [(x & 63, (x & 63) | ((x & 48)<<2)) for x in range(128)]
+            task = probes.Task("probe", d, (examples, examples, [(0, label)]*20))
+            return runner.continuation(lib, {d:{}}, "verified-test-tip", [task])
+        result = choose(0)
+        self.assertEqual(result, choose(255))
+        self.assertIn("id", result["decisions"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()
