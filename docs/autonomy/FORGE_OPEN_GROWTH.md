@@ -8,15 +8,15 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 
 ```sh
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
-python3 -m tools.autonomy.forge_growth_replay fetch --with-city --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
 ```
 
-The fetch step retrieves five immutable data files plus a sixth when using --with-city and checks each SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. No token, API key, database, or paid model is used. Replay verifies every receipt and both output snapshots, including the independent transfer measurement. The comparative audit is a separate command.
+The fetch step retrieves five immutable data files, plus New York data with `--with-city` and an independently authored bitmap with `--with-retro`, and checks each SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
 
 ## Roots and experimental boundary
 
@@ -71,9 +71,31 @@ The probe now checks the distinct inputs seen in train and development before sc
 
 [Transfer scores, masked inputs and held proposal](../../tests/fixtures/forge_growth/v3/transfer.json)
 
+## Persistent generation and an independent font
+
+The next probe starts from all 15 two-stage experimental operators and the ten reusable binary rules. Its source is [Thomas Singer's `8x8.png` at commit `632d6bc`](https://github.com/tmssngr/8x8-bitmap-font/blob/632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3/8x8.png), [licensed OFL-1.1](https://github.com/tmssngr/8x8-bitmap-font/blob/632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3/LICENSE.md) and pinned by SHA-256. The 96 source glyphs are exact maps rather than screenshots. Twenty maps equal a glyph already exposed in the two earlier font inputs and are removed. The remaining 76 are frozen by glyph, not patch, into 44 training, 16 development and 16 test glyphs. This produces 11 recovery or shift tasks; overlapping patches within a glyph remain descriptive.
+
+The winning search proposal tried 12,257 parent/rule combinations and restored the first missing pixel. Its learned parent matters on the applicable data: replacing `new/grid3/03` by identity changes 64 of all 512 outputs, including 43 of the 179 train/development inputs, and lowers development accuracy from 379 to 349 of 576. The candidate is also distinct from every inherited full truth table. It nevertheless loses decisively to a free empirical lookup selected on training data, so the generation is sealed with no admission.
+
+| Exact patches | Inherited parent | New candidate | Copy/fixed fill | Empirical lookup |
+| --- | ---: | ---: | ---: | ---: |
+| Development, 576 | 349 | 379 | 349 | **485** |
+| Test, 576 | 353 | 380 | 356 | **492** |
+
+[Sealed generation](../../tests/fixtures/forge_growth/v4/generation.json)
+
+A generation records its source identity, parent digest, complete proposal, test digest, admission list and its own digest. Re-entry independently evaluates the candidate on every domain input, rejects a full-table duplicate, verifies learned-parent ablations and refuses a changed table even if the envelope digest is recomputed. Held candidates are never installed. An explicitly admitted `review` candidate can extend both the operator and rule vocabularies; no command here admits one automatically. A later probe can inherit a checked generation, including a negative generation whose empty admission prevents this cohort from being presented as fresh evidence:
+
+```sh
+python3 -m tools.autonomy.forge_growth_replay probe \
+  --cache "$FORGE_GROWTH_CACHE" \
+  --generation tests/fixtures/forge_growth/v4/generation.json \
+  --extra next-independent-probes.json --out candidate.json
+```
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The independent font generation admits nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe --cache "$FORGE_GROWTH_CACHE" --extra new-probes.json --out candidate.json

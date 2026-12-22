@@ -6,12 +6,16 @@ from functools import reduce
 import hashlib
 from itertools import combinations
 from operator import or_
+import struct
+import zlib
 
 from tools.autonomy import generic_forge as gf
 from tools.autonomy import forge_probes as probes, forge_recombination as rc, forge_residual as residual
 
 
 CITY_HASH = "27219f1ca8dbd94c9b6f4b9f4f52ab2f1eb33dfdcf719cd9fc6481ed50b74549"
+RETRO_HASH = "0ad090228c25af5ea07258a6ad79783f0601870097ccc77bfef11d3bdf12def7"
+RETRO_COMMIT = "632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3"
 
 
 def fixed_fill(train, n):
@@ -103,3 +107,69 @@ def transfer(cache, streams, library):
     models["adjacent_max"] = [x | (max(x & 3, (x >> 4) & 3) << 2) for x in range(256)]
     return [{"n": len(split), "exact": {k: residual.correct(v, split) for k, v in models.items()}}
             for split in local]
+
+
+def _retro_glyphs(path):
+    """Decode the pinned 2-bit indexed PNG without an image dependency."""
+    gf.require(path.is_file() and not path.is_symlink() and path.stat().st_size < 10000,
+               "retro font path")
+    raw = path.read_bytes()
+    gf.require(hashlib.sha256(raw).hexdigest() == RETRO_HASH and raw[:8] == b"\x89PNG\r\n\x1a\n",
+               "retro font drift")
+    chunks = {}
+    compressed = bytearray()
+    offset = 8
+    while offset < len(raw):
+        gf.require(offset + 12 <= len(raw), "truncated PNG")
+        size = struct.unpack(">I", raw[offset:offset+4])[0]
+        kind = raw[offset+4:offset+8]
+        data = raw[offset+8:offset+8+size]
+        crc = raw[offset+8+size:offset+12+size]
+        gf.require(len(data) == size and len(crc) == 4 and
+                   zlib.crc32(kind+data) & 0xffffffff == struct.unpack(">I", crc)[0],
+                   "PNG chunk")
+        if kind == b"IDAT":
+            compressed.extend(data)
+        else:
+            chunks[kind] = data
+        offset += 12+size
+    gf.require(offset == len(raw) and chunks.get(b"IHDR") ==
+               struct.pack(">IIBBBBB", 128, 48, 2, 3, 0, 0, 0), "retro PNG format")
+    palette = chunks.get(b"PLTE", b"")
+    gf.require([tuple(palette[i:i+3]) for i in range(0, len(palette), 3)] ==
+               [(255, 255, 255), (214, 219, 255), (0, 0, 0)], "retro palette")
+    scan = zlib.decompress(bytes(compressed))
+    gf.require(len(scan) == 48*33 and all(scan[y*33] == 0 for y in range(48)),
+               "retro PNG scanlines")
+    pixels = []
+    for y in range(48):
+        line = scan[y*33+1:(y+1)*33]
+        pixels.append([line[x//4] >> (6-2*(x % 4)) & 3 for x in range(128)])
+    return [tuple(sum((pixels[8*(c//16)+y][8*(c%16)+x] == 2) << x for x in range(8))
+                  for y in range(8)) for c in range(96)]
+
+
+def retro_tasks(cache):
+    """Make glyph-disjoint tasks from a font that was not used by either earlier layer."""
+    prior = set(residual.bitmap_rows(cache/"font8x8_basic.h"))
+    prior.update(residual.bitmap_rows(cache/"font8x8_ext_latin.h"))
+    groups = [[], [], []]
+    kept = []
+    seen = set(prior)
+    for code, glyph in enumerate(_retro_glyphs(cache/"tmssngr-8x8.png")):
+        if glyph in seen:
+            continue
+        seen.add(glyph)
+        kept.append(code)
+        split = (0, 0, 0, 1, 2)[code % 5]
+        groups[split].extend([[sum(((glyph[y+dy] >> (x+dx)) & 1) << (3*dy+dx)
+                                   for dx in range(3) for dy in range(3))
+                               for x in range(6)] for y in range(6)])
+    gf.require(len(kept) == 76 and list(map(len, groups)) == [264, 96, 96],
+               "retro cohort drift")
+    tasks = [probes.validate(t) for t in probes.derive("tmssngr8x8", "grid3", groups)]
+    source = {"repository": "tmssngr/8x8-bitmap-font", "commit": RETRO_COMMIT,
+              "path": "8x8.png", "sha256": RETRO_HASH, "license": "OFL-1.1",
+              "raw_glyphs": 96, "excluded_prior": 20,
+              "split_glyphs": [44, 16, 16], "tasks": len(tasks)}
+    return tasks, source
