@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-21",
+  "last_utc_day": "2026-12-22",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -3982,6 +3982,145 @@
       "source_sha256": "b7421c3ed00a71bedf851885a11c061444b21fc2ef815a50ee2048b93492c35c",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "a876d3c06afb6761699aa406103a23585f3ef8d38ce94903c8a4b4548de5ab15"
+    },
+    {
+      "base_lean_sha256": "3716bccddf5d61442c102a42278e07f609b015d8c32bced97b9ae7ecdde2be5b",
+      "base_model": {
+        "name": "fd_27ed854f30854f85",
+        "observations": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair": [
+          0,
+          11
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            8,
+            6,
+            1,
+            2,
+            5,
+            4,
+            7,
+            3,
+            9,
+            10,
+            11
+          ]
+        ]
+      },
+      "base_request_sha256": "e3c1883ed65f8ee62993ea64335291cd24301eca5e1183638ea961c8a4b0a522",
+      "baseline": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            0,
+            11
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "a425414322415af660633185fd5c6d299264db272a29be15714317022a5eb743",
+      "criterion": {
+        "direction": "decrease",
+        "metric": "global_distinctions"
+      },
+      "date": "2026-12-22",
+      "derived": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            0,
+            11
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "derived_lean_sha256": "e4111d8b63b2de8378e751b1fe43991019b7b6bfe24a3580130e7d90590c3222",
+      "derived_model": {
+        "name": "fd_a37d0c4d3b8c3d11",
+        "observations": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pair": [
+          0,
+          11
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            8,
+            6,
+            1,
+            2,
+            5,
+            4,
+            7,
+            3,
+            9,
+            10,
+            11
+          ]
+        ]
+      },
+      "derived_request_sha256": "afeda265355f6cb946ac3adef430334a2d4b1fb3e2e2e3bb3e3b9926f8c23678",
+      "expression": {
+        "left": {
+          "op": "read"
+        },
+        "op": "eq",
+        "right": {
+          "op": "read"
+        }
+      },
+      "finite_state_sha256": "91a78504b1c347f76e7daed8237a0f7549e28849477454fcc6fde6f361aeca60",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "define_6249526ed5a9643d",
+      "metric": {
+        "baseline_kind": "EQUIVALENT",
+        "baseline_word": null,
+        "derived_kind": "EQUIVALENT",
+        "derived_word": null,
+        "direction": "decrease",
+        "metric": "global_distinctions",
+        "score": 12,
+        "value": -53
+      },
+      "parent": "define_951dd95f8a7e6c84",
+      "previous_sha256": "b42c74dfa7a08314dac0b1de4ef27437dd6ea3b680e92b1ff75ddb98a14c3b56",
+      "score": 12,
+      "semantics_sha256": "030497fa28d1e06ba5afb22168144fd2ab45a5b9a998dfaf7eb7d89dd96abc8d",
+      "source_id": "foundry:define_951dd95f8a7e6c84",
+      "source_sha256": "b42c74dfa7a08314dac0b1de4ef27437dd6ea3b680e92b1ff75ddb98a14c3b56",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "026894fc00ed55a52c859a7ad5b1b6f582286ffbc01896124bc04b9e20ed8a7c"
     }
   ],
   "schema_version": 1
