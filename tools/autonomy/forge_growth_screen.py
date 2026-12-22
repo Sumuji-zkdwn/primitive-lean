@@ -19,6 +19,9 @@ RETRO_COMMIT = "632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3"
 GENOME_HASH = "0891c00cc2d503f58e0c600ce5ee64e9c64b939525c70d5486bc46cbc7cb073e"
 GENOME_SEQUENCE_HASH = "7d5621cd3b3e498d0c27fcca9d3d3c5168c7f3d3f9776f3005c7011bd90068ca"
 GENOME_ACCESSION = "NC_045512.2"
+ECA_RULES = (30, 110)
+ECA_WIDTH = 256
+ECA_STEPS = 24
 
 
 def fixed_fill(train, n):
@@ -96,6 +99,53 @@ def genome_tasks(cache):
               "split_ranges": [[start, start+8195] for start in starts],
               "tasks": len(tasks), "reuse": "NCBI places no restrictions on molecular data; "
               "original submitter rights may still apply"}
+    return tasks, source
+
+
+def _eca_seed(tag):
+    """Expand a deterministic integer tag into a fixed 256-bit initial condition."""
+    x = 0x9e3779b97f4a7c15 ^ (tag * 0x5851f42d4c957f2d)
+    value = 0
+    for block in range(4):
+        x = (x * 6364136223846793005 + 1442695040888963407) & ((1 << 64) - 1)
+        value |= x << (64 * block)
+    return value
+
+
+def _eca_rows(rule, initial):
+    """Run an elementary cellular automaton and pack adjacent cells as symbols 0..3."""
+    mask = (1 << ECA_WIDTH) - 1
+    state = initial & mask
+    rows = []
+    for _ in range(ECA_STEPS):
+        bits = [(state >> i) & 1 for i in range(ECA_WIDTH)]
+        symbols = [bits[2*i] | (bits[2*i+1] << 1) for i in range(ECA_WIDTH // 2)]
+        rows.append([sum(symbols[(j+k) % len(symbols)] << (2*k) for k in range(4))
+                     for j in range(len(symbols))])
+        left = ((state << 1) & mask) | (state >> (ECA_WIDTH - 1))
+        right = (state >> 1) | ((state & 1) << (ECA_WIDTH - 1))
+        following = 0
+        for i in range(ECA_WIDTH):
+            code = (((left >> i) & 1) << 2) | (((state >> i) & 1) << 1) | ((right >> i) & 1)
+            following |= ((rule >> code) & 1) << i
+        state = following
+    return rows
+
+
+def eca_tasks():
+    """Independent, generated splits from the public Rule 30 and Rule 110 definitions."""
+    groups = [[row for rule in ECA_RULES
+               for row in _eca_rows(rule, _eca_seed(10*split + rule))]
+              for split in range(3)]
+    tasks = [probes.validate(t) for t in probes.derive("eca30-110", "signal4", groups)]
+    source = {"family": "elementary cellular automata", "rules": list(ECA_RULES),
+              "local_rule": "(rule >> (4*left + 2*center + right)) & 1",
+              "boundary": "cyclic", "width": ECA_WIDTH, "steps_per_rule": ECA_STEPS,
+              "split_seed_tags": [[10*split + rule for rule in ECA_RULES]
+                                  for split in range(3)],
+              "seed_expansion": "four 64-bit LCG blocks from a tagged constant",
+              "packing": "adjacent cell pairs, then cyclic four-symbol windows",
+              "downloaded_data": False, "tasks": len(tasks)}
     return tasks, source
 
 

@@ -76,7 +76,7 @@ def restore(cache, generation=None):
     return lib, rules, tip
 
 
-def continuation(lib, rules, tip, tasks, ablate_all=False):
+def continuation(lib, rules, tip, tasks, ablate_all=False, remove_parents=False):
     """One further round on new relations. Parent and rule vocabularies both persist."""
     decisions = []
     for d in rc.WIDTH:
@@ -91,13 +91,30 @@ def continuation(lib, rules, tip, tasks, ablate_all=False):
         if "id" in record:
             t = next(t for t in items if t.name == record["task"])
             record["screen"] = screen.check(record, lib[d], *t.splits[:2], ablate_all)
+            if remove_parents:
+                comparisons = {}
+                for parent in dict.fromkeys(record["parents"]):
+                    reduced = {name: table for name, table in lib[d].items() if name != parent}
+                    alternative = growth.grow_one(d, train_dev, reduced, legacy, rules[d], set())
+                    alternative = growth.step(d, alternative, reduced.copy(), legacy,
+                                              rules[d].copy(), set(), 7)
+                    if "id" not in alternative:
+                        comparisons[parent] = {"stop": alternative["stop"],
+                                               "evaluations": alternative["evaluations"]}
+                    else:
+                        comparisons[parent] = {
+                            "task": alternative["task"], "parents": alternative["parents"],
+                            "dev": alternative["dev"], "evaluations": alternative["evaluations"],
+                            "same_full_table": (alternative["verification"]["table"] ==
+                                                record["verification"]["table"])}
+                record["search_without_parent"] = comparisons
         decisions.append(record)
     return {"parent": tip, "screen": "support-v1", "algorithm": rc.CODE, "tasks": [t.name for t in tasks],
             "train_dev":gf.digest([t.splits[:2] for t in tasks]), "decisions":decisions}
 
 
-def propose(lib, rules, tip, new, ablate_all=False):
-    record = continuation(lib, rules, tip, new, ablate_all)
+def propose(lib, rules, tip, new, ablate_all=False, remove_parents=False):
+    record = continuation(lib, rules, tip, new, ablate_all, remove_parents)
     evaluation = []
     for row in record["decisions"]:
         if "id" not in row:
@@ -181,6 +198,15 @@ def genome_generation(cache, lib, rules, tip):
     return seal_generation(propose(lib, rules, tip, tasks, ablate_all=True), source)
 
 
+def eca_generation(lib, rules, tip):
+    tasks, source = screen.eca_tasks()
+    source["ablation"] = "all_parents"
+    source["reentry"] = {"parent": tip, "library": {d: len(v) for d, v in lib.items()},
+                         "reusable_rules": {d: len(v) for d, v in rules.items()}}
+    return seal_generation(propose(lib, rules, tip, tasks, ablate_all=True,
+                                   remove_parents=True), source)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["fetch", "verify", "apply", "probe"])
@@ -192,12 +218,15 @@ def main():
     p.add_argument("--with-city", action="store_true", help="include New York replication")
     p.add_argument("--with-retro", action="store_true", help="include the independent retro font")
     p.add_argument("--with-genome", action="store_true", help="include the pinned NCBI sequence")
+    p.add_argument("--with-eca", action="store_true", help="include generated Rule 30/110 probes")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
-    gf.require(not (args.with_city or args.with_retro or args.with_genome)
+    gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca)
                or args.action in ("fetch", "verify"),
                "invalid external action")
+    gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
+               "ECA replay requires the two preceding generations")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -234,6 +263,11 @@ def main():
         if args.with_genome:
             generation = genome_generation(args.cache, lib, rules, tip)
             growth.compare(generation, growth.read_state(FIXTURES / "v5/generation.json"))
+            tip = install_generation(generation, lib, rules, tip)
+            generations.append(generation)
+        if args.with_eca:
+            generation = eca_generation(lib, rules, tip)
+            growth.compare(generation, growth.read_state(FIXTURES / "v6/generation.json"))
             tip = install_generation(generation, lib, rules, tip)
             generations.append(generation)
         print(json.dumps({"verified":tip, "library":{d:len(v) for d, v in lib.items()},

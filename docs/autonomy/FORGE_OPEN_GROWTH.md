@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -108,6 +108,23 @@ The candidate improves the inherited parent by 332 development and 104 test wind
 
 [Second sealed generation](../../tests/fixtures/forge_growth/v5/generation.json)
 
+## Generated check on two elementary cellular automata
+
+The next generation re-enters both sealed generations, all 15 two-stage operators and all ten reusable rules. It uses the public finite definitions of elementary cellular automata Rule 30 and Rule 110 rather than downloading another dataset. Each rule runs for 24 steps on a cyclic row of 256 cells. A fixed integer tag is expanded into a distinct 256-bit initial condition for each train, development and test split. Adjacent cells are packed into a four-symbol alphabet and then into cyclic four-symbol windows. The generator, seed expansion, split tags and packing are part of the replay record.
+
+The search evaluated 5,650 parent/rule combinations. Its only development-eligible proposal restores the second symbol using two previously learned operators, `residual/signal4/01` and `new/signal4/03`. It is distinct from every inherited truth table on the full 256-input domain. Replacing the first parent by identity changes 236 domain outputs and 44 of the 64 observed train/development inputs; development accuracy falls from 1,851 to 1,626 of 6,144. Replacing the second changes 112 domain outputs but only four observed inputs; development accuracy falls to 1,841.
+
+The generator also repeats the complete search after removing each selected parent. Without `residual/signal4/01`, the best remaining proposal reaches 1,841 development matches. Without `new/signal4/03`, another full truth table still reaches 1,851. Therefore the first parent has a ten-case search-level contribution, while the second affects the fixed proposal but is not indispensable to the best development score. This distinction is recorded rather than treating a syntactic reference as reusable evidence.
+
+| Exact four-symbol windows | Inherited parent | New candidate | Fixed fill | Empirical lookup |
+| --- | ---: | ---: | ---: | ---: |
+| Development, 6,144 | 1,529 | 1,851 | 1,841 | **2,095** |
+| Test, 6,144 | 1,562 | 1,833 | 1,828 | **2,025** |
+
+The candidate improves the inherited parent by 322 development and 271 test windows, but its five-case test advantage over fixed fill is small and it loses to the training-only lookup by 192. It is therefore held. The generation admits no map or rule and preserves the 336 grid / 163 signal library. Windows overlap within a cellular-automaton row, so the counts are descriptive rather than independent trials. This is a generated finite benchmark, not evidence of a cellular-automaton application, outside demand or revenue.
+
+[Third sealed generation](../../tests/fixtures/forge_growth/v6/generation.json)
+
 ## Continue on this branch
 
 The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The independent font and genome generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
@@ -117,9 +134,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --cache "$FORGE_GROWTH_CACHE" \
   --generation tests/fixtures/forge_growth/v4/generation.json \
   --generation tests/fixtures/forge_growth/v5/generation.json \
+  --generation tests/fixtures/forge_growth/v6/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The two font/genome cohorts and the cellular-automaton cohort are exposed regression data and must not be reused as fresh evidence. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

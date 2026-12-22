@@ -316,6 +316,48 @@ class TestSupportScreen(unittest.TestCase):
         self.assertEqual(restored_tip, fixture["digest"])
         self.assertEqual(first["digest"], fixture["parent"])
 
+    @needs_data
+    def test_third_generation_on_generated_cellular_automata(self):
+        from tools.autonomy import forge_growth_replay as runner, forge_growth_screen as screen
+        second = g.read_state(BASE.parent/"v5/generation.json")
+        fixture = g.read_state(BASE.parent/"v6/generation.json")
+        tasks, source = screen.eca_tasks()
+        self.assertEqual([len(split) for split in tasks[0].splits], [6144, 6144, 6144])
+        self.assertEqual([len(split) for split in tasks[-1].splits], [6048, 6048, 6048])
+        self.assertEqual(source["rules"], [30, 110])
+        ancestry = [BASE.parent/"v4/generation.json", BASE.parent/"v5/generation.json"]
+        lib, rules, tip = runner.restore(CACHE, ancestry)
+        actual = runner.eca_generation(lib, rules, tip)
+        g.compare(actual, fixture)
+        counts = ({d:len(v) for d, v in lib.items()}, {d:len(v) for d, v in rules.items()})
+        self.assertEqual(runner.install_generation(fixture, lib, rules, tip), fixture["digest"])
+        self.assertEqual(counts, ({d:len(v) for d, v in lib.items()},
+                                  {d:len(v) for d, v in rules.items()}))
+        self.assertEqual(fixture["admitted"], [])
+        row = fixture["probe"]["proposal"]["decisions"][0]
+        self.assertEqual(row["screen"]["status"], "hold")
+        self.assertEqual(set(row["screen"]["ablation"]),
+                         {"residual/signal4/01", "new/signal4/03"})
+        removed = row["search_without_parent"]
+        self.assertEqual(removed["residual/signal4/01"]["dev"], [1578, 1841, 6144])
+        self.assertEqual(removed["new/signal4/03"]["dev"], [1529, 1851, 6144])
+        self.assertFalse(any(result["same_full_table"] for result in removed.values()))
+        self.assertIn("NO_DEV_MARGIN", row["screen"]["reasons"])
+        self.assertGreater(row["screen"]["references"]["empirical_lookup"],
+                           row["screen"]["dev_exact"])
+        scores = fixture["probe"]["results"][0]["exact"]
+        self.assertEqual((scores["candidate"], scores["fixed_fill"], scores["empirical_lookup"]),
+                         (1833, 1828, 2025))
+        bad = deepcopy(fixture)
+        bad["probe"]["proposal"]["decisions"][0]["verification"]["table"][0] ^= 1
+        bad["digest"] = gf.digest({k:bad[k] for k in bad if k != "digest"})
+        lib, rules, tip = runner.restore(CACHE, ancestry)
+        with self.assertRaises(ValueError):
+            runner.install_generation(bad, lib, rules, tip)
+        _, _, restored_tip = runner.restore(CACHE, ancestry+[BASE.parent/"v6/generation.json"])
+        self.assertEqual(restored_tip, fixture["digest"])
+        self.assertEqual(second["digest"], fixture["parent"])
+
 
 if __name__ == "__main__":
     unittest.main()
