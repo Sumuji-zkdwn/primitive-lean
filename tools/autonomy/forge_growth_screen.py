@@ -16,6 +16,9 @@ from tools.autonomy import forge_probes as probes, forge_recombination as rc, fo
 CITY_HASH = "27219f1ca8dbd94c9b6f4b9f4f52ab2f1eb33dfdcf719cd9fc6481ed50b74549"
 RETRO_HASH = "0ad090228c25af5ea07258a6ad79783f0601870097ccc77bfef11d3bdf12def7"
 RETRO_COMMIT = "632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3"
+GENOME_HASH = "0891c00cc2d503f58e0c600ce5ee64e9c64b939525c70d5486bc46cbc7cb073e"
+GENOME_SEQUENCE_HASH = "7d5621cd3b3e498d0c27fcca9d3d3c5168c7f3d3f9776f3005c7011bd90068ca"
+GENOME_ACCESSION = "NC_045512.2"
 
 
 def fixed_fill(train, n):
@@ -32,7 +35,7 @@ def scores(train, data, n):
     return refs
 
 
-def check(row, lib, train, dev):
+def check(row, lib, train, dev, ablate_all=False):
     """Hold weak proposals before opening the test labels. Do not update either vocabulary."""
     n = gf.DOMAIN_SIZE[row["domain"]]
     support = {x for split in (train, dev) for x, _ in split}
@@ -43,8 +46,8 @@ def check(row, lib, train, dev):
     correct = residual.correct(table, dev)
     changes = {}
     a, b = row["parents"]
-    for name in (a, b):
-        if not name.startswith(("new/", "residual/")):
+    for name in dict.fromkeys((a, b)):
+        if not ablate_all and not name.startswith(("new/", "residual/")):
             continue
         alt = rc.apply(row["rule"], lib["identity" if a == name else a],
                        lib["identity" if b == name else b], (1 << n) - 1)
@@ -62,6 +65,38 @@ def check(row, lib, train, dev):
     return {"status": "hold" if reasons else "review", "reasons": reasons,
             "inputs": len(support), "mask": mask, "fill": value,
             "ablation": changes, "dev_exact": correct, "references": baseline}
+
+
+def genome_tasks(cache):
+    """Use three separated regions of one pinned RefSeq as four-symbol streams."""
+    path = cache / f"{GENOME_ACCESSION}.fasta"
+    gf.require(path.is_file() and not path.is_symlink() and path.stat().st_size < 40000,
+               "genome path")
+    raw = path.read_bytes()
+    gf.require(hashlib.sha256(raw).hexdigest() == GENOME_HASH, "genome snapshot drift")
+    lines = raw.decode("ascii").splitlines()
+    gf.require(lines and lines[0].startswith(">NC_045512.2 "), "genome accession")
+    sequence = "".join(lines[1:])
+    gf.require(len(sequence) == 29903 and set(sequence) == set("ACGT") and
+               hashlib.sha256(sequence.encode()).hexdigest() == GENOME_SEQUENCE_HASH,
+               "genome sequence drift")
+    encode = {base: value for value, base in enumerate("ACGT")}
+    starts = (0, 10000, 20000)
+    groups = []
+    for start in starts:
+        symbols = [encode[base] for base in sequence[start:start+8195]]
+        windows = [sum(value << (2*j) for j, value in enumerate(symbols[i:i+4]))
+                   for i in range(len(symbols)-3)]
+        groups.append([windows])
+    tasks = [probes.validate(t) for t in
+             probes.derive(f"ncbi/{GENOME_ACCESSION}", "signal4", groups)]
+    source = {"repository": "NCBI RefSeq", "accession": GENOME_ACCESSION,
+              "sha256": GENOME_HASH, "sequence_sha256": GENOME_SEQUENCE_HASH,
+              "sequence_length": len(sequence), "alphabet": "A=0,C=1,G=2,T=3",
+              "split_ranges": [[start, start+8195] for start in starts],
+              "tasks": len(tasks), "reuse": "NCBI places no restrictions on molecular data; "
+              "original submitter rights may still apply"}
+    return tasks, source
 
 
 def city_splits(cache):

@@ -11,6 +11,8 @@ BASE = Path("tests/fixtures/forge_growth/v1")
 CACHE = Path(os.environ.get("FORGE_GROWTH_CACHE", ".forge-growth-cache"))
 needs_data = unittest.skipUnless((CACHE / "generic-forge-state.json").is_file(), "run with pinned data cache")
 needs_retro = unittest.skipUnless((CACHE / "tmssngr-8x8.png").is_file(), "fetch the retro cohort")
+needs_genome = unittest.skipUnless((CACHE / "NC_045512.2.fasta").is_file(),
+                                   "fetch the genome cohort")
 
 
 class TestForgeGrowth(unittest.TestCase):
@@ -280,6 +282,39 @@ class TestSupportScreen(unittest.TestCase):
             runner.install_generation(bad, lib, rules, tip)
         _, _, restored_tip = runner.restore(CACHE, BASE.parent/"v4/generation.json")
         self.assertEqual(restored_tip, fixture["digest"])
+
+    @needs_data
+    @needs_genome
+    def test_second_persistent_generation_chain_and_refusal(self):
+        from tools.autonomy import forge_growth_replay as runner, forge_growth_screen as screen
+        first = g.read_state(BASE.parent/"v4/generation.json")
+        fixture = g.read_state(BASE.parent/"v5/generation.json")
+        tasks, source = screen.genome_tasks(CACHE)
+        self.assertEqual([len(split) for split in tasks[0].splits], [8192, 8192, 8192])
+        self.assertEqual([len(split) for split in tasks[-1].splits], [8190, 8190, 8190])
+        self.assertEqual(source["split_ranges"], [[0, 8195], [10000, 18195], [20000, 28195]])
+        lib, rules, tip = runner.restore(CACHE, BASE.parent/"v4/generation.json")
+        actual = runner.genome_generation(CACHE, lib, rules, tip)
+        g.compare(actual, fixture)
+        counts = ({d:len(v) for d, v in lib.items()}, {d:len(v) for d, v in rules.items()})
+        self.assertEqual(runner.install_generation(fixture, lib, rules, tip), fixture["digest"])
+        self.assertEqual(counts, ({d:len(v) for d, v in lib.items()},
+                                  {d:len(v) for d, v in rules.items()}))
+        row = fixture["probe"]["proposal"]["decisions"][0]
+        self.assertEqual(row["screen"]["status"], "hold")
+        self.assertEqual(set(row["screen"]["ablation"]), {"p:rotate_left", "p:reverse"})
+        self.assertGreater(row["screen"]["references"]["empirical_lookup"],
+                           row["screen"]["dev_exact"])
+        bad = deepcopy(fixture)
+        bad["probe"]["proposal"]["decisions"][0]["verification"]["table"][0] ^= 1
+        bad["digest"] = gf.digest({k:bad[k] for k in bad if k != "digest"})
+        lib, rules, tip = runner.restore(CACHE, BASE.parent/"v4/generation.json")
+        with self.assertRaises(ValueError):
+            runner.install_generation(bad, lib, rules, tip)
+        _, _, restored_tip = runner.restore(
+            CACHE, [BASE.parent/"v4/generation.json", BASE.parent/"v5/generation.json"])
+        self.assertEqual(restored_tip, fixture["digest"])
+        self.assertEqual(first["digest"], fixture["parent"])
 
 
 if __name__ == "__main__":

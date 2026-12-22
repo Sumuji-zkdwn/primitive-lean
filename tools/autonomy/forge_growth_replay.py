@@ -23,9 +23,11 @@ FILES = {
     "font8x8_ext_latin.h": (FONT, "font8x8_ext_latin.h", residual.EXT_HASH),
     "seattle-weather.csv": (VEGA, "seattle-weather.csv", probes.HASHES["seattle-weather.csv"]),
 }
+GENOME_URL = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
+              "db=nuccore&id=NC_045512.2&rettype=fasta&retmode=text")
 
 
-def fetch(cache, city=False, retro=False):
+def fetch(cache, city=False, retro=False, genome=False):
     gf.require(not cache.exists() and not cache.is_symlink(), "use a new cache directory")
     blobs = {}
     files = dict(FILES)
@@ -34,8 +36,10 @@ def fetch(cache, city=False, retro=False):
     if retro:
         prefix = f"tmssngr/8x8-bitmap-font/{screen.RETRO_COMMIT}/"
         files["tmssngr-8x8.png"] = (prefix, "8x8.png", screen.RETRO_HASH)
+    if genome:
+        files[f"{screen.GENOME_ACCESSION}.fasta"] = (None, GENOME_URL, screen.GENOME_HASH)
     for name, (prefix, remote, expected) in files.items():
-        url = "https://raw.githubusercontent.com/" + prefix + remote
+        url = remote if prefix is None else "https://raw.githubusercontent.com/" + prefix + remote
         with urllib.request.urlopen(url, timeout=40) as response:
             body = response.read(500001)
         gf.require(hashlib.sha256(body).hexdigest() == expected, "snapshot mismatch: " + name)
@@ -65,12 +69,14 @@ def restore(cache, generation=None):
             if "id" in row:
                 rules[row["domain"]].setdefault(tuple(row["rule"]), row["id"])
     tip = gf.digest(layer)
-    if generation is not None:
-        tip = install_generation(growth.read_state(generation), lib, rules, tip)
+    generations = [] if generation is None else ([generation] if isinstance(generation, Path)
+                                                   else generation)
+    for checkpoint in generations:
+        tip = install_generation(growth.read_state(checkpoint), lib, rules, tip)
     return lib, rules, tip
 
 
-def continuation(lib, rules, tip, tasks):
+def continuation(lib, rules, tip, tasks, ablate_all=False):
     """One further round on new relations. Parent and rule vocabularies both persist."""
     decisions = []
     for d in rc.WIDTH:
@@ -84,14 +90,14 @@ def continuation(lib, rules, tip, tasks):
         record = growth.step(d, proposal, lib[d].copy(), legacy, rules[d].copy(), set(), 7)
         if "id" in record:
             t = next(t for t in items if t.name == record["task"])
-            record["screen"] = screen.check(record, lib[d], *t.splits[:2])
+            record["screen"] = screen.check(record, lib[d], *t.splits[:2], ablate_all)
         decisions.append(record)
     return {"parent": tip, "screen": "support-v1", "algorithm": rc.CODE, "tasks": [t.name for t in tasks],
             "train_dev":gf.digest([t.splits[:2] for t in tasks]), "decisions":decisions}
 
 
-def propose(lib, rules, tip, new):
-    record = continuation(lib, rules, tip, new)
+def propose(lib, rules, tip, new, ablate_all=False):
+    record = continuation(lib, rules, tip, new, ablate_all)
     evaluation = []
     for row in record["decisions"]:
         if "id" not in row:
@@ -147,7 +153,9 @@ def install_generation(record, lib, rules, tip):
                    "generation behaviour")
         known[d].add(packed)
         learned = {p for p in row["parents"] if p.startswith(("new/", "residual/"))}
-        gf.require(set(row["screen"]["ablation"]) == learned, "generation ablation")
+        expected_ablation = (set(row["parents"]) if record["source"].get("ablation") == "all_parents"
+                             else learned)
+        gf.require(set(row["screen"]["ablation"]) == expected_ablation, "generation ablation")
         rows[row["id"]] = (row, packed)
     gf.require(len(record["admitted"]) == len(set(record["admitted"])) and
                all(i in rows for i in record["admitted"]), "generation admission")
@@ -165,6 +173,14 @@ def retro_generation(cache, lib, rules, tip):
     return seal_generation(propose(lib, rules, tip, tasks), source)
 
 
+def genome_generation(cache, lib, rules, tip):
+    tasks, source = screen.genome_tasks(cache)
+    source["ablation"] = "all_parents"
+    source["reentry"] = {"parent": tip, "library": {d: len(v) for d, v in lib.items()},
+                         "reusable_rules": {d: len(v) for d, v in rules.items()}}
+    return seal_generation(propose(lib, rules, tip, tasks, ablate_all=True), source)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["fetch", "verify", "apply", "probe"])
@@ -175,15 +191,18 @@ def main():
     p.add_argument("--out", type=Path)
     p.add_argument("--with-city", action="store_true", help="include New York replication")
     p.add_argument("--with-retro", action="store_true", help="include the independent retro font")
-    p.add_argument("--generation", type=Path, help="verified prior generation to re-enter")
+    p.add_argument("--with-genome", action="store_true", help="include the pinned NCBI sequence")
+    p.add_argument("--generation", type=Path, action="append", default=[],
+                   help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
-    gf.require(not (args.with_city or args.with_retro) or args.action in ("fetch", "verify"),
+    gf.require(not (args.with_city or args.with_retro or args.with_genome)
+               or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
-        gf.require(args.generation is None, "fetch has no generation")
-        fetch(args.cache, args.with_city, args.with_retro)
+        gf.require(not args.generation, "fetch has no generation")
+        fetch(args.cache, args.with_city, args.with_retro, args.with_genome)
         return
     if args.action == "probe":
         gf.require(args.extra and args.out and not args.out.exists() and not args.out.is_symlink(),
@@ -206,14 +225,20 @@ def main():
         if args.with_city:
             growth.compare(city_report(args.cache, lib, rules, tip),
                            growth.read_state(FIXTURES / "v3/transfer.json"))
-        generation = None
+        generations = []
         if args.with_retro:
             generation = retro_generation(args.cache, lib, rules, tip)
             growth.compare(generation, growth.read_state(FIXTURES / "v4/generation.json"))
             tip = install_generation(generation, lib, rules, tip)
+            generations.append(generation)
+        if args.with_genome:
+            generation = genome_generation(args.cache, lib, rules, tip)
+            growth.compare(generation, growth.read_state(FIXTURES / "v5/generation.json"))
+            tip = install_generation(generation, lib, rules, tip)
+            generations.append(generation)
         print(json.dumps({"verified":tip, "library":{d:len(v) for d, v in lib.items()},
                           "reusable_rules":{d:len(v) for d, v in rules.items()},
-                          "generation_admitted": None if generation is None else generation["admitted"]}))
+                          "generation_admitted": [g["admitted"] for g in generations]}))
 
 
 if __name__ == "__main__":

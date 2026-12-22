@@ -8,15 +8,15 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 
 ```sh
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
-python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
 ```
 
-The fetch step retrieves five immutable data files, plus New York data with `--with-city` and an independently authored bitmap with `--with-retro`, and checks each SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
+The fetch step retrieves five immutable data files, plus New York data with `--with-city`, an independently authored bitmap with `--with-retro`, and one versioned NCBI RefSeq with `--with-genome`. It checks every SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. The FASTA parser requires accession NC_045512.2, exactly 29,903 A/C/G/T symbols and a second sequence-only digest. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
 
 ## Roots and experimental boundary
 
@@ -93,12 +93,31 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --extra next-independent-probes.json --out candidate.json
 ```
 
+## Re-entry on a four-symbol genome stream
+
+We re-entered the sealed negative font generation, all 15 two-stage experimental operators and all ten reusable rules on a different kind of source: the versioned NCBI RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2). [NCBI's molecular-data policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) says that NCBI places no restrictions on use or distribution, while warning that original submitters may still assert rights. The repository stores no sequence copy. Fetch uses the official endpoint, pins the response and sequence digests, and records the accession. This is a finite symbol-stream test, not a biological or medical model.
+
+A/C/G/T map to 0/1/2/3. Three non-overlapping 8,195-symbol regions beginning at offsets 0, 10,000 and 20,000 are frozen as training, development and test. The gaps prevent a four-symbol window from crossing a split boundary. The probe tries four erasures and one- and two-step advances. It considered the inherited library and rules in 5,881 parent/rule evaluations. The only development-eligible map predicted a one-step advance. It is globally distinct from every inherited 256-input table. Replacing `p:rotate_left` or `p:reverse` by identity changes 252 or 192 of all inputs, so the proposal is not a syntactic parent reference.
+
+| Exact 4-symbol windows | Inherited parent | New candidate | Empirical input lookup |
+| --- | ---: | ---: | ---: |
+| Development, 8,191 | 2,088 | 2,420 | **2,651** |
+| Test, 8,191 | 2,302 | 2,406 | **2,682** |
+
+The candidate improves the inherited parent by 332 development and 104 test windows, but loses to the training-only lookup by 231 and 276. It is held and changes neither vocabulary. Rows overlap within each region, so these counts are descriptive. This exposed RefSeq is now regression data, not fresh future evidence. The result shows reusable search machinery, not sequence-analysis utility, outside demand or revenue.
+
+[Second sealed generation](../../tests/fixtures/forge_growth/v5/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The independent font generation admits nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The independent font and genome generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
-python3 -m tools.autonomy.forge_growth_replay probe --cache "$FORGE_GROWTH_CACHE" --extra new-probes.json --out candidate.json
+python3 -m tools.autonomy.forge_growth_replay probe \
+  --cache "$FORGE_GROWTH_CACHE" \
+  --generation tests/fixtures/forge_growth/v4/generation.json \
+  --generation tests/fixtures/forge_growth/v5/generation.json \
+  --extra new-probes.json --out candidate.json
 ```
 
 The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
