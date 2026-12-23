@@ -44,7 +44,7 @@ jobs:
       - name: Test fused operators, learned rules, and transfer checks
         run: python -m unittest discover -s tests -p test_forge_growth.py -v
       - name: Regenerate both layers and replay the held generations
-        run: python -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --cache "$FORGE_GROWTH_CACHE"
+        run: python -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --cache "$FORGE_GROWTH_CACHE"
       - name: Replay the exhaustive legacy and simple-reference comparisons
         run: |
           set -eu

@@ -22,6 +22,7 @@ GENOME_ACCESSION = "NC_045512.2"
 ECA_RULES = (30, 110)
 ECA_WIDTH = 256
 ECA_STEPS = 24
+FINITE_ALGORITHM_SPLIT = (96, 80, 80)
 
 
 def fixed_fill(train, n):
@@ -146,6 +147,32 @@ def eca_tasks():
               "seed_expansion": "four 64-bit LCG blocks from a tagged constant",
               "packing": "adjacent cell pairs, then cyclic four-symbol windows",
               "downloaded_data": False, "tasks": len(tasks)}
+    return tasks, source
+
+
+def finite_algorithm_tasks():
+    """Use disjoint inputs from three public, exactly computable finite maps."""
+    order = [(73*i + 19) % 256 for i in range(256)]
+    cuts = (0, FINITE_ALGORITHM_SPLIT[0], sum(FINITE_ALGORITHM_SPLIT[:2]), 256)
+    groups = [order[cuts[i]:cuts[i+1]] for i in range(3)]
+    relations = (
+        ("collatz-mod256", lambda x: x//2 if x % 2 == 0 else (3*x+1) % 256,
+         "x/2 if even, otherwise (3x+1) mod 256"),
+        ("gray-code", lambda x: x ^ (x >> 1), "x xor (x >> 1)"),
+        ("affine-5x-plus-1", lambda x: (5*x+1) % 256, "(5x+1) mod 256"),
+    )
+    tasks = [probes.validate(probes.Task(
+        "finite-algorithm/"+name, "signal4",
+        tuple([(x, function(x)) for x in split] for split in groups)))
+        for name, function, _ in relations]
+    gf.require(len(set(order)) == 256 and [len(g) for g in groups] == [96, 80, 80],
+               "finite algorithm split")
+    source = {"family": "public finite algorithms", "domain": "integers modulo 256",
+              "relations": {name: formula for name, _, formula in relations},
+              "split_permutation": "(73*i+19) mod 256 for i=0..255",
+              "split_sizes": list(FINITE_ALGORITHM_SPLIT), "downloaded_data": False,
+              "tasks": len(tasks), "rights": "formula-generated; no copied dataset",
+              "simple_reference": "evaluate the stated closed form directly"}
     return tasks, source
 
 

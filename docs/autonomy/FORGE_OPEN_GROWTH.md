@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -125,6 +125,36 @@ The candidate improves the inherited parent by 322 development and 271 test wind
 
 [Third sealed generation](../../tests/fixtures/forge_growth/v6/generation.json)
 
+## Public finite algorithms and the cost of learning a known formula
+
+The fourth persistent probe re-enters all three preceding generations and compares the inherited
+grammar on three exact maps of the integers modulo 256: one Collatz step, binary Gray encoding and
+`x -> 5x+1`. The affine permutation `(73*i+19) mod 256` assigns every input exactly once to 96
+training, 80 development and 80 test rows. The split was fixed before search. These are generated
+formula values, so no copied dataset or uncertain license is involved.
+
+Search considered all three relations together and evaluated 3,920 parent/rule combinations. It
+selected the affine map. The proposal improves the inherited parent from 4 to 14 exact development
+rows and from 6 to 11 exact test rows. Removing either chosen parent and repeating the complete
+search reduces the best development result from 14 to 11, so both parents have a three-row
+search-level contribution. This is stronger reuse evidence than fixed-candidate ablation alone.
+
+| Exact affine-map rows | Inherited parent | New candidate | Direct formula |
+| --- | ---: | ---: | ---: |
+| Training, 96 | 3 | 19 | **96** |
+| Development, 80 | 4 | 14 | **80** |
+| Test, 80 | 6 | 11 | **80** |
+
+The direct formula needs no fitted examples or stored truth table; the candidate's materialized
+8-bit table needs 256 bytes before parent and rule storage. The support screen marks the candidate
+`review` because it is genuinely distinct and both parents matter, but the exact one-line baseline
+strictly dominates it in accuracy, storage and search cost. The generation therefore admits no map
+or rule. It is a reusable negative result: Forge can recombine parents toward an arithmetic relation,
+but this representation offers no practical reason to replace the known algorithm. There is no
+outside use, demand or revenue evidence.
+
+[Fourth sealed generation](../../tests/fixtures/forge_growth/v7/generation.json)
+
 ## Continue on this branch
 
 The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The independent font and genome generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
@@ -135,9 +165,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v4/generation.json \
   --generation tests/fixtures/forge_growth/v5/generation.json \
   --generation tests/fixtures/forge_growth/v6/generation.json \
+  --generation tests/fixtures/forge_growth/v7/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The two font/genome cohorts and the cellular-automaton cohort are exposed regression data and must not be reused as fresh evidence. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The two font/genome cohorts, the cellular-automaton cohort and the finite-algorithm cohort are exposed regression data and must not be reused as fresh evidence. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

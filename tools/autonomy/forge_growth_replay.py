@@ -207,6 +207,24 @@ def eca_generation(lib, rules, tip):
                                    remove_parents=True), source)
 
 
+def finite_algorithm_generation(lib, rules, tip):
+    tasks, source = screen.finite_algorithm_tasks()
+    source["ablation"] = "all_parents"
+    source["reentry"] = {"parent": tip, "library": {d: len(v) for d, v in lib.items()},
+                         "reusable_rules": {d: len(v) for d, v in rules.items()}}
+    source["resource_baseline"] = {
+        "training_examples": 0, "test_exact": "all", "stored_truth_table_bytes": 0,
+        "method": "one direct integer formula per task"}
+    probe = propose(lib, rules, tip, tasks, ablate_all=True, remove_parents=True)
+    by_name = {t.name: t for t in tasks}
+    for result in probe["results"]:
+        result["exact"]["closed_form"] = len(by_name[result["task"]].splits[2])
+        result["candidate_table_bytes_uint8"] = 256
+    # The exact formula is available before the split and strictly dominates any learned table
+    # that misses a row, so this generation is comparison evidence, never an admission request.
+    return seal_generation(probe, source)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["fetch", "verify", "apply", "probe"])
@@ -219,14 +237,19 @@ def main():
     p.add_argument("--with-retro", action="store_true", help="include the independent retro font")
     p.add_argument("--with-genome", action="store_true", help="include the pinned NCBI sequence")
     p.add_argument("--with-eca", action="store_true", help="include generated Rule 30/110 probes")
+    p.add_argument("--with-algorithms", action="store_true",
+                   help="include disjoint public finite-algorithm probes")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
-    gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca)
+    gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
+                    or args.with_algorithms)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
                "ECA replay requires the two preceding generations")
+    gf.require(not args.with_algorithms or (args.action == "verify" and args.with_eca),
+               "finite-algorithm replay requires the preceding generations")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -268,6 +291,11 @@ def main():
         if args.with_eca:
             generation = eca_generation(lib, rules, tip)
             growth.compare(generation, growth.read_state(FIXTURES / "v6/generation.json"))
+            tip = install_generation(generation, lib, rules, tip)
+            generations.append(generation)
+        if args.with_algorithms:
+            generation = finite_algorithm_generation(lib, rules, tip)
+            growth.compare(generation, growth.read_state(FIXTURES / "v7/generation.json"))
             tip = install_generation(generation, lib, rules, tip)
             generations.append(generation)
         print(json.dumps({"verified":tip, "library":{d:len(v) for d, v in lib.items()},

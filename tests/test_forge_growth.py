@@ -358,6 +358,40 @@ class TestSupportScreen(unittest.TestCase):
         self.assertEqual(restored_tip, fixture["digest"])
         self.assertEqual(second["digest"], fixture["parent"])
 
+    @needs_data
+    def test_fourth_generation_on_public_finite_algorithms(self):
+        from tools.autonomy import forge_growth_replay as runner, forge_growth_screen as screen
+        previous = g.read_state(BASE.parent/"v6/generation.json")
+        fixture = g.read_state(BASE.parent/"v7/generation.json")
+        tasks, source = screen.finite_algorithm_tasks()
+        self.assertEqual([len(split) for split in tasks[0].splits], [96, 80, 80])
+        self.assertEqual(sum((list(split) for split in tasks[0].splits), []),
+                         [(x, (x//2 if x % 2 == 0 else (3*x+1) % 256))
+                          for x in [(73*i+19) % 256 for i in range(256)]])
+        self.assertEqual(source["rights"], "formula-generated; no copied dataset")
+        ancestry = [BASE.parent/f"v{i}/generation.json" for i in (4, 5, 6)]
+        lib, rules, tip = runner.restore(CACHE, ancestry)
+        actual = runner.finite_algorithm_generation(lib, rules, tip)
+        g.compare(actual, fixture)
+        counts = ({d:len(v) for d, v in lib.items()}, {d:len(v) for d, v in rules.items()})
+        self.assertEqual(runner.install_generation(fixture, lib, rules, tip), fixture["digest"])
+        self.assertEqual(counts, ({d:len(v) for d, v in lib.items()},
+                                  {d:len(v) for d, v in rules.items()}))
+        self.assertEqual(fixture["admitted"], [])
+        row = fixture["probe"]["proposal"]["decisions"][0]
+        self.assertEqual(row["task"], "finite-algorithm/affine-5x-plus-1")
+        self.assertEqual(row["screen"]["status"], "review")
+        self.assertEqual(set(row["screen"]["ablation"]), set(row["parents"]))
+        self.assertTrue(all(result["dev"][1] < row["dev"][1]
+                            for result in row["search_without_parent"].values()))
+        scores = fixture["probe"]["results"][0]
+        self.assertEqual((scores["exact"]["parent_pool"], scores["exact"]["candidate"],
+                          scores["exact"]["closed_form"]), (6, 11, 80))
+        self.assertEqual(scores["candidate_table_bytes_uint8"], 256)
+        _, _, restored_tip = runner.restore(CACHE, ancestry+[BASE.parent/"v7/generation.json"])
+        self.assertEqual(restored_tip, fixture["digest"])
+        self.assertEqual(previous["digest"], fixture["parent"])
+
 
 if __name__ == "__main__":
     unittest.main()
