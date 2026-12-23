@@ -1,5 +1,6 @@
 from copy import deepcopy
 from itertools import product
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -391,6 +392,44 @@ class TestSupportScreen(unittest.TestCase):
         _, _, restored_tip = runner.restore(CACHE, ancestry+[BASE.parent/"v7/generation.json"])
         self.assertEqual(restored_tip, fixture["digest"])
         self.assertEqual(previous["digest"], fixture["parent"])
+
+        # The arithmetic cohort's development screen permits review, but its exact
+        # baseline and recorded test result still have to be replayed before re-entry.
+        bad = deepcopy(fixture)
+        bad["probe"]["results"][0]["exact"]["candidate"] = 80
+        bad["admitted"] = [row["id"]]
+        bad["digest"] = gf.digest({k: bad[k] for k in bad if k != "digest"})
+        before = deepcopy((lib, rules))
+        with TemporaryDirectory() as td:
+            path = Path(td) / "generation.json"
+            path.write_text(json.dumps(bad))
+            with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                runner.replay_generation(CACHE, path, lib, rules, tip, 3)
+        self.assertEqual((lib, rules), before)
+
+    @needs_retro
+    @unittest.skipUnless((CACHE / "optdigits.tra").is_file() and (CACHE / "optdigits.tes").is_file(),
+                         "fetch the UCI optical digits cohort")
+    def test_digit_generation_test_counts(self):
+        from collections import Counter
+        from tools.autonomy import forge_growth_screen as screen
+        fixture = g.read_state(BASE.parent/"v8/generation.json")
+        tasks, source = screen.digit_tasks(CACHE)
+        row = fixture["probe"]["proposal"]["decisions"][0]
+        self.assertEqual(source["distinct_after_deduplication"], [2972, 740, 1686])
+        self.assertEqual(len(tasks), 9)
+        self.assertEqual(fixture["admitted"], [])
+        self.assertEqual(row["screen"]["ablation"]["new/grid3/06"]["support"], 0)
+        task = next(t for t in tasks if t.name == row["task"])
+        train, _, test = task.splits
+        self.assertEqual([len(split) for split in task.splits], [6912]*3)
+        bit_counts = Counter(x for x, y in train if x != y)
+        totals = Counter(x for x, _ in train)
+        mask = 1 << 8
+        lookup = sum((x | (mask if 2*bit_counts[x] > totals[x] else 0)) == y for x, y in test)
+        table = row["verification"]["table"]
+        candidate = sum(table[x] == y for x, y in test)
+        self.assertEqual((candidate, lookup), (4363, 5225))
 
 
 if __name__ == "__main__":

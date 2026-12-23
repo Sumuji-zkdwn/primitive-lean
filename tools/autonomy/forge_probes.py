@@ -29,11 +29,14 @@ def fonts(path):
             continue
         seen.add(rows)
         split = (0, 0, 0, 1, 2)[(i-33) % 5]
-        for y in range(6):
-            strip = [sum(((rows[y+dy] >> (x+dx)) & 1) << (3*dy+dx)
-                         for dx in range(3) for dy in range(3)) for x in range(6)]
-            groups[split].append(strip)
+        groups[split].extend(bitmap_strips([rows]))
     return groups
+
+
+def bitmap_strips(bitmaps):
+    return [[sum(((rows[y+dy] >> (x+dx)) & 1) << (3*dy+dx)
+                 for dx in range(3) for dy in range(3)) for x in range(6)]
+            for rows in bitmaps for y in range(6)]
 
 
 def weather(path, field):

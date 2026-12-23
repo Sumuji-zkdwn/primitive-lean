@@ -27,7 +27,7 @@ GENOME_URL = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
               "db=nuccore&id=NC_045512.2&rettype=fasta&retmode=text")
 
 
-def fetch(cache, city=False, retro=False, genome=False):
+def fetch(cache, city=False, retro=False, genome=False, digits=False):
     gf.require(not cache.exists() and not cache.is_symlink(), "use a new cache directory")
     blobs = {}
     files = dict(FILES)
@@ -38,10 +38,14 @@ def fetch(cache, city=False, retro=False, genome=False):
         files["tmssngr-8x8.png"] = (prefix, "8x8.png", screen.RETRO_HASH)
     if genome:
         files[f"{screen.GENOME_ACCESSION}.fasta"] = (None, GENOME_URL, screen.GENOME_HASH)
+    if digits:
+        for name, (_, digest) in screen.DIGITS_FILES.items():
+            files[name] = (None, screen.DIGITS_URL + name, digest)
     for name, (prefix, remote, expected) in files.items():
         url = remote if prefix is None else "https://raw.githubusercontent.com/" + prefix + remote
+        limit = screen.DIGITS_FILES.get(name, (500000, None))[0]
         with urllib.request.urlopen(url, timeout=40) as response:
-            body = response.read(500001)
+            body = response.read(limit + 1)
         gf.require(hashlib.sha256(body).hexdigest() == expected, "snapshot mismatch: " + name)
         blobs[name] = body
     cache.mkdir(parents=True)
@@ -71,12 +75,33 @@ def restore(cache, generation=None):
     tip = gf.digest(layer)
     generations = [] if generation is None else ([generation] if isinstance(generation, Path)
                                                    else generation)
-    for checkpoint in generations:
-        tip = install_generation(growth.read_state(checkpoint), lib, rules, tip)
+    for index, checkpoint in enumerate(generations):
+        tip, _ = replay_generation(cache, checkpoint, lib, rules, tip, index)
     return lib, rules, tip
 
 
-def continuation(lib, rules, tip, tasks, ablate_all=False, remove_parents=False):
+def search_removing(d, train_dev, lib, legacy, rules, proposal):
+    """Repeat selection with each participating map absent from the search pool."""
+    comparisons = {}
+    for parent in dict.fromkeys(proposal["parents"]):
+        reduced = {name: table for name, table in lib.items() if name != parent}
+        alternative = growth.grow_one(d, train_dev, reduced, legacy, rules, set())
+        alternative = growth.step(d, alternative, reduced, legacy, rules.copy(), set(), 7)
+        if "stop" in alternative:
+            comparisons[parent] = {"stop": alternative["stop"],
+                                   "evaluations": alternative["evaluations"]}
+        else:
+            comparisons[parent] = {
+                "task": alternative["task"], "parents": alternative["parents"],
+                "dev": alternative["dev"], "evaluations": alternative["evaluations"],
+                "same_full_table": (alternative["verification"]["table"] ==
+                                    proposal["verification"]["table"]),
+            }
+    return comparisons
+
+
+def continuation(lib, rules, tip, tasks, ablate_all=False, remove_parents=False,
+                 fixed_task_ablation=False):
     """One further round on new relations. Parent and rule vocabularies both persist."""
     decisions = []
     for d in rc.WIDTH:
@@ -92,29 +117,19 @@ def continuation(lib, rules, tip, tasks, ablate_all=False, remove_parents=False)
             t = next(t for t in items if t.name == record["task"])
             record["screen"] = screen.check(record, lib[d], *t.splits[:2], ablate_all)
             if remove_parents:
-                comparisons = {}
-                for parent in dict.fromkeys(record["parents"]):
-                    reduced = {name: table for name, table in lib[d].items() if name != parent}
-                    alternative = growth.grow_one(d, train_dev, reduced, legacy, rules[d], set())
-                    alternative = growth.step(d, alternative, reduced.copy(), legacy,
-                                              rules[d].copy(), set(), 7)
-                    if "id" not in alternative:
-                        comparisons[parent] = {"stop": alternative["stop"],
-                                               "evaluations": alternative["evaluations"]}
-                    else:
-                        comparisons[parent] = {
-                            "task": alternative["task"], "parents": alternative["parents"],
-                            "dev": alternative["dev"], "evaluations": alternative["evaluations"],
-                            "same_full_table": (alternative["verification"]["table"] ==
-                                                record["verification"]["table"])}
-                record["search_without_parent"] = comparisons
+                record["search_without_parent"] = search_removing(
+                    d, train_dev, lib[d], legacy, rules[d], record)
+            if fixed_task_ablation:
+                record["same_task_without_parent"] = search_removing(
+                    d, {t.name: train_dev[t.name]}, lib[d], legacy, rules[d], record)
         decisions.append(record)
     return {"parent": tip, "screen": "support-v1", "algorithm": rc.CODE, "tasks": [t.name for t in tasks],
             "train_dev":gf.digest([t.splits[:2] for t in tasks]), "decisions":decisions}
 
 
-def propose(lib, rules, tip, new, ablate_all=False, remove_parents=False):
-    record = continuation(lib, rules, tip, new, ablate_all, remove_parents)
+def propose(lib, rules, tip, new, ablate_all=False, remove_parents=False,
+            fixed_task_ablation=False):
+    record = continuation(lib, rules, tip, new, ablate_all, remove_parents, fixed_task_ablation)
     evaluation = []
     for row in record["decisions"]:
         if "id" not in row:
@@ -225,6 +240,36 @@ def finite_algorithm_generation(lib, rules, tip):
     return seal_generation(probe, source)
 
 
+def digit_generation(cache, lib, rules, tip):
+    tasks, source = screen.digit_tasks(cache)
+    source["ablation"] = "all_parents"
+    source["reentry"] = {"parent": tip, "library": {d: len(v) for d, v in lib.items()},
+                         "reusable_rules": {d: len(v) for d, v in rules.items()}}
+    probe = propose(lib, rules, tip, tasks, ablate_all=True, remove_parents=True,
+                    fixed_task_ablation=True)
+    for result in probe["results"]:
+        result["candidate_table_bytes_uint16"] = 2 * gf.DOMAIN_SIZE["grid3"]
+    return seal_generation(probe, source)
+
+
+GENERATION_RECIPES = (
+    retro_generation,
+    genome_generation,
+    lambda cache, lib, rules, tip: eca_generation(lib, rules, tip),
+    lambda cache, lib, rules, tip: finite_algorithm_generation(lib, rules, tip),
+    digit_generation,
+)
+
+
+def replay_generation(cache, checkpoint, lib, rules, tip, index):
+    """Recompute evidence with the reviewed recipe for this position in the chain."""
+    gf.require(0 <= index < len(GENERATION_RECIPES), "no reviewed generation recipe")
+    recorded = growth.read_state(checkpoint)
+    expected = GENERATION_RECIPES[index](cache, lib, rules, tip)
+    growth.compare(expected, recorded)
+    return install_generation(expected, lib, rules, tip), expected
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["fetch", "verify", "apply", "probe"])
@@ -239,22 +284,25 @@ def main():
     p.add_argument("--with-eca", action="store_true", help="include generated Rule 30/110 probes")
     p.add_argument("--with-algorithms", action="store_true",
                    help="include disjoint public finite-algorithm probes")
+    p.add_argument("--with-digits", action="store_true", help="include UCI handwritten digits")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
     gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
-                    or args.with_algorithms)
+                    or args.with_algorithms or args.with_digits)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
                "ECA replay requires the two preceding generations")
     gf.require(not args.with_algorithms or (args.action == "verify" and args.with_eca),
                "finite-algorithm replay requires the preceding generations")
+    gf.require(not args.with_digits or args.action == "fetch" or args.with_algorithms,
+               "digit replay requires the preceding generations")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
         gf.require(not args.generation, "fetch has no generation")
-        fetch(args.cache, args.with_city, args.with_retro, args.with_genome)
+        fetch(args.cache, args.with_city, args.with_retro, args.with_genome, args.with_digits)
         return
     if args.action == "probe":
         gf.require(args.extra and args.out and not args.out.exists() and not args.out.is_symlink(),
@@ -278,26 +326,14 @@ def main():
             growth.compare(city_report(args.cache, lib, rules, tip),
                            growth.read_state(FIXTURES / "v3/transfer.json"))
         generations = []
-        if args.with_retro:
-            generation = retro_generation(args.cache, lib, rules, tip)
-            growth.compare(generation, growth.read_state(FIXTURES / "v4/generation.json"))
-            tip = install_generation(generation, lib, rules, tip)
-            generations.append(generation)
-        if args.with_genome:
-            generation = genome_generation(args.cache, lib, rules, tip)
-            growth.compare(generation, growth.read_state(FIXTURES / "v5/generation.json"))
-            tip = install_generation(generation, lib, rules, tip)
-            generations.append(generation)
-        if args.with_eca:
-            generation = eca_generation(lib, rules, tip)
-            growth.compare(generation, growth.read_state(FIXTURES / "v6/generation.json"))
-            tip = install_generation(generation, lib, rules, tip)
-            generations.append(generation)
-        if args.with_algorithms:
-            generation = finite_algorithm_generation(lib, rules, tip)
-            growth.compare(generation, growth.read_state(FIXTURES / "v7/generation.json"))
-            tip = install_generation(generation, lib, rules, tip)
-            generations.append(generation)
+        selected = (args.with_retro, args.with_genome, args.with_eca, args.with_algorithms,
+                    args.with_digits)
+        for index, include in enumerate(selected):
+            if not include:
+                continue
+            path = FIXTURES / f"v{index + 4}/generation.json"
+            tip, record = replay_generation(args.cache, path, lib, rules, tip, index)
+            generations.append(record)
         print(json.dumps({"verified":tip, "library":{d:len(v) for d, v in lib.items()},
                           "reusable_rules":{d:len(v) for d, v in rules.items()},
                           "generation_admitted": [g["admitted"] for g in generations]}))

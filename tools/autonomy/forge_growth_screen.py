@@ -23,6 +23,13 @@ ECA_RULES = (30, 110)
 ECA_WIDTH = 256
 ECA_STEPS = 24
 FINITE_ALGORITHM_SPLIT = (96, 80, 80)
+DIGITS_URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/"
+DIGITS_FILES = {
+    "optdigits.tra": (563639, "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"),
+    "optdigits.tes": (264712, "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"),
+}
+DIGITS_PER_SPLIT = 192
+DIGITS_THRESHOLD = 8
 
 
 def fixed_fill(train, n):
@@ -173,6 +180,50 @@ def finite_algorithm_tasks():
               "split_sizes": list(FINITE_ALGORITHM_SPLIT), "downloaded_data": False,
               "tasks": len(tasks), "rights": "formula-generated; no copied dataset",
               "simple_reference": "evaluate the stated closed form directly"}
+    return tasks, source
+
+
+def _digit_bitmaps(path):
+    size, digest = DIGITS_FILES[path.name]
+    gf.require(path.is_file() and not path.is_symlink() and path.stat().st_size == size,
+               "digit data size")
+    data = path.read_bytes()
+    gf.require(hashlib.sha256(data).hexdigest() == digest, "digit data drift")
+    for line in data.splitlines():
+        cells = [int(x) for x in line.split(b",")]
+        gf.require(len(cells) == 65 and all(0 <= x <= 16 for x in cells[:64])
+                   and 0 <= cells[64] <= 9, "digit data format")
+        yield bytes(sum((cells[8*y+x] >= DIGITS_THRESHOLD) << x for x in range(8))
+                    for y in range(8))
+
+
+def digit_tasks(cache):
+    """Hide individual pixels using UCI's writer-disjoint outer split."""
+    original_train, original_test = (list(_digit_bitmaps(cache/name)) for name in DIGITS_FILES)
+    dev = original_train[::5]
+    train = [bitmap for i, bitmap in enumerate(original_train) if i % 5]
+    # Drop exact binary duplicates across cohorts before selecting images.
+    seen = set(map(bytes, residual.bitmap_rows(cache/"font8x8_basic.h")))
+    seen.update(map(bytes, residual.bitmap_rows(cache/"font8x8_ext_latin.h")))
+    seen.update(map(bytes, _retro_glyphs(cache/"tmssngr-8x8.png")))
+    groups, distinct = [], []
+    for images in (train, dev, original_test):
+        fresh = set(images) - seen
+        seen.update(fresh)
+        distinct.append(len(fresh))
+        selected = sorted(fresh, key=lambda bitmap: (hashlib.sha256(bitmap).digest(), bitmap))
+        gf.require(len(selected) >= DIGITS_PER_SPLIT, "digit cohort too small")
+        groups.append(probes.bitmap_strips(selected[:DIGITS_PER_SPLIT]))
+    tasks = [probes.validate(t) for t in probes.derive("uci-optdigits", "grid3", groups)
+             if "/recover-" in t.name]
+    source = {
+        "family": "UCI optical handwritten digits",
+        "citation": "Alpaydin & Kaynak (1998), https://doi.org/10.24432/C50P49",
+        "license": "CC BY 4.0", "files": {name: digest for name, (_, digest) in DIGITS_FILES.items()},
+        "threshold": DIGITS_THRESHOLD, "development": "every fifth official training row from row 0",
+        "test": "official test writers", "distinct_after_deduplication": distinct,
+        "images_per_split": DIGITS_PER_SPLIT, "patches_per_image": 36, "tasks": len(tasks),
+    }
     return tasks, source
 
 

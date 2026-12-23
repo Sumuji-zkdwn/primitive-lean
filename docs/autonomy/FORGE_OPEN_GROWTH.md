@@ -8,15 +8,15 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 
 ```sh
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
-python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
 ```
 
-The fetch step retrieves five immutable data files, plus New York data with `--with-city`, an independently authored bitmap with `--with-retro`, and one versioned NCBI RefSeq with `--with-genome`. It checks every SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. The FASTA parser requires accession NC_045512.2, exactly 29,903 A/C/G/T symbols and a second sequence-only digest. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
+The fetch step retrieves five immutable data files, plus New York data with `--with-city`, an independently authored bitmap with `--with-retro`, one versioned NCBI RefSeq with `--with-genome`, and the official UCI digit splits with `--with-digits`. It checks every SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. The FASTA parser requires accession NC_045512.2, exactly 29,903 A/C/G/T symbols and a second sequence-only digest. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
 
 ## Roots and experimental boundary
 
@@ -84,7 +84,7 @@ The winning search proposal tried 12,257 parent/rule combinations and restored t
 
 [Sealed generation](../../tests/fixtures/forge_growth/v4/generation.json)
 
-A generation records its source identity, parent digest, complete proposal, test digest, admission list and its own digest. Re-entry independently evaluates the candidate on every domain input, rejects a full-table duplicate, verifies learned-parent ablations and refuses a changed table even if the envelope digest is recomputed. Held candidates are never installed. An explicitly admitted `review` candidate can extend both the operator and rule vocabularies; no command here admits one automatically. A later probe can inherit a checked generation, including a negative generation whose empty admission prevents this cohort from being presented as fresh evidence:
+A generation records its source identity, parent digest, complete proposal, test digest, admission list and its own digest. Re-entry independently evaluates the candidate on every domain input, rejects a full-table duplicate, verifies learned-parent ablations and refuses a changed table even if the envelope digest is recomputed. Held candidates are never installed. A reviewed recipe can explicitly admit a candidate and extend both vocabularies. A later probe can replay and inherit a checked generation, including one with an empty admission:
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -155,9 +155,52 @@ outside use, demand or revenue evidence.
 
 [Fourth sealed generation](../../tests/fixtures/forge_growth/v7/generation.json)
 
+## Re-entry with full evidence replay and handwriting from separate writers
+
+Explicit `--generation` re-entry now reruns the reviewed recipe for each checkpoint in chain
+order. It compares the entire record, including source identity, development gate, parent
+interventions, test scores and admission list, before installing anything for that generation.
+Review and admission decisions follow repository code. A JSON checkpoint cannot choose its own
+recipe or admission policy. The regression test changes an evaluation count and the admission
+list, recomputes the envelope digest, and verifies that replay rejects the change without altering
+the library. Existing generations reproduce byte-for-byte after canonical serialization.
+
+The fifth persistent probe tests erasure recovery on [UCI Optical Recognition of Handwritten
+Digits](https://doi.org/10.24432/C50P49), E. Alpaydin and C. Kaynak (1998), CC BY 4.0. Binarize the
+8×8 cell counts at 8, reserve every fifth official training row for development, and keep the
+official test writers separate. Exclude exact binary duplicates within and across splits and
+against the three earlier bitmap-font inputs. In each split, choose the 192 images with the
+smallest SHA-256 values of their binary bitmaps and take all 36 overlapping 3×3 patches. The
+repository stores data hashes, aggregate scores, and a derived rule and table. The official
+digit classes are unused.
+
+The inherited 15 operators and ten rules enter the search over nine erasure sites. After 8,444
+parent/rule evaluations the selected proposal restores the bottom-right pixel. It is distinct
+from the existing library and legacy frontier on all 512 possible inputs taken together.
+Swapping the learned parent for identity changes 128 outputs across the full domain and
+zero of 229 observed inputs. Removing it from the search produces a different full table with
+the same development score on the same task. Removing the other parent changes 112 observed
+outputs under identity substitution and leaves no qualifying proposal for the same task when
+the search is repeated. The whole-deck ablations can select a different missing site, so their
+scores describe selection across tasks.
+
+| Exact 3×3 patches | Inherited parent / fixed fill | New candidate | Empirical lookup |
+| --- | ---: | ---: | ---: |
+| Development, 6,912 | 4,106 | 4,355 | **5,315** |
+| Test, 6,912 | 4,083 | 4,363 | **5,225** |
+
+The candidate's 512-entry table takes 1,024 bytes as unsigned 16-bit values, before parent and
+rule storage. For this task a direct empirical majority lookup can store 256 prediction bits
+for the visible contexts in 32 bytes, with the same zero fallback for unseen contexts. It scores
+862 more held-out patches and needs no parent search. The proposal is held. The patch counts
+overlap within each image, and the cohort is now exposed. This benchmark supplies no evidence
+of outside adoption, demand or revenue.
+
+[Fifth sealed generation](../../tests/fixtures/forge_growth/v8/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The independent font and genome generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The five sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -166,9 +209,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v5/generation.json \
   --generation tests/fixtures/forge_growth/v6/generation.json \
   --generation tests/fixtures/forge_growth/v7/generation.json \
+  --generation tests/fixtures/forge_growth/v8/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The two font/genome cohorts, the cellular-automaton cohort and the finite-algorithm cohort are exposed regression data and must not be reused as fresh evidence. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm and digit cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.
