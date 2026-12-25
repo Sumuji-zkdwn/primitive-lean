@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-24",
+  "last_utc_day": "2026-12-25",
   "receipts": [
     {
       "chain_sha256": "418aea158b7fd9bfaff075e9955cf4debe27b771d474c3f7b8fd29e6ed6f383b",
@@ -2561,6 +2561,90 @@
       "word": [
         1
       ]
+    },
+    {
+      "chain_sha256": "1beaf15a3c87ba51f52890a54667e0d2b5a84685a769df716fedf88573dd7208",
+      "day": "2026-12-25",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "po_fb4e7cf217dd0354c104",
+      "lean_sha256": "ec81632cda8454b0c4add06d7be447e8d3058699a857611bbd877b231b31e8bd",
+      "model": {
+        "name": "fd_372e41e0a2ca04e3",
+        "observations": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "objective": "DISTINGUISHABILITY_CHANGED",
+      "outcome": "EQUIVALENT",
+      "parameters": {
+        "action": 1,
+        "dest": 0,
+        "state": 0
+      },
+      "parent": "v3:po_2b30841a836ee3110380",
+      "previous_sha256": "e8de83527a14ae49ba2499e94248450100c4a617b5566c31b3ee44e27f7c28b4",
+      "request_sha256": "cb669fc54c4a6e7b9adb99491105f0674fd73043a1d4bd9f1bd1ef207b07bad3",
+      "root_kind": "DISTINGUISHABLE",
+      "root_lean_sha256": "49a95fe9ca98a8b6dec9bb43fb9d84a1efb05aa78f6539a7336bb0c3c0cd31d0",
+      "root_model": {
+        "name": "fd_b88c5ccf81bdfc21",
+        "observations": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "root_request_sha256": "5c047f53106b3313cf2429145cab8211fa8d364f3fe95cbcb3e8e0be9feeb137",
+      "root_word": [
+        1
+      ],
+      "rule": "redirect_edge",
+      "score": 14,
+      "status": "LEAN_VERIFIED_FINITE_MUTATION_ONLY",
+      "upstream_head": "2f15977483e4886f50bb27ee00295b80c5547b7ab3ffa4cbb5210d15425eac76",
+      "word": null
     }
   ],
   "schema_version": 1
