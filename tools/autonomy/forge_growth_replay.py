@@ -6,7 +6,7 @@ from pathlib import Path
 import urllib.request
 
 from tools.autonomy import generic_forge as gf
-from tools.autonomy import forge_growth as growth
+from tools.autonomy import forge_growth as growth, forge_growth_matching as matching
 from tools.autonomy import forge_probes as probes, forge_growth_screen as screen
 from tools.autonomy import forge_recombination as rc
 from tools.autonomy import forge_residual as residual
@@ -252,12 +252,21 @@ def digit_generation(cache, lib, rules, tip):
     return seal_generation(probe, source)
 
 
+def matching_generation(lib, rules, tip):
+    result = matching.experiment(lib, rules)
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "matching": result}
+    # A classification probe does not install a binary rewrite in the operator grammar.
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
     retro_generation,
     genome_generation,
     lambda cache, lib, rules, tip: eca_generation(lib, rules, tip),
     lambda cache, lib, rules, tip: finite_algorithm_generation(lib, rules, tip),
     digit_generation,
+    lambda cache, lib, rules, tip: matching_generation(lib, rules, tip),
 )
 
 
@@ -285,11 +294,12 @@ def main():
     p.add_argument("--with-algorithms", action="store_true",
                    help="include disjoint public finite-algorithm probes")
     p.add_argument("--with-digits", action="store_true", help="include UCI handwritten digits")
+    p.add_argument("--with-matching", action="store_true", help="include graph matching classes")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
     gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
-                    or args.with_algorithms or args.with_digits)
+                    or args.with_algorithms or args.with_digits or args.with_matching)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -298,6 +308,8 @@ def main():
                "finite-algorithm replay requires the preceding generations")
     gf.require(not args.with_digits or args.action == "fetch" or args.with_algorithms,
                "digit replay requires the preceding generations")
+    gf.require(not args.with_matching or (args.action == "verify" and args.with_digits),
+               "matching replay requires the preceding generations")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -327,7 +339,7 @@ def main():
                            growth.read_state(FIXTURES / "v3/transfer.json"))
         generations = []
         selected = (args.with_retro, args.with_genome, args.with_eca, args.with_algorithms,
-                    args.with_digits)
+                    args.with_digits, args.with_matching)
         for index, include in enumerate(selected):
             if not include:
                 continue

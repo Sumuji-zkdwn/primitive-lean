@@ -1,0 +1,126 @@
+{
+  "admitted": [],
+  "digest": "46162d1abd7f37ceb21b66b863c2a70ad6eb9b2f55b94a53a37143e4c537ac20",
+  "parent": "b8b157569dba3933790ff77db9103fbce960f74caf1518c6b77ab72f2b33ac02",
+  "probe": {
+    "matching": {
+      "constructions": 378,
+      "distinct_tables": 62,
+      "feature": "minimum and maximum output popcount across graph relabelings",
+      "references": {
+        "degree_profile": {
+          "dev": 7,
+          "full_domain": 401,
+          "same_full_table_as_winner": false,
+          "test": 4
+        },
+        "edge_count": {
+          "dev": 8,
+          "full_domain": 347,
+          "same_full_table_as_winner": false,
+          "test": 4
+        },
+        "exact_lookup": {
+          "dev": 7,
+          "full_domain": 273,
+          "same_full_table_as_winner": false,
+          "test": 4
+        },
+        "exact_matching": {
+          "dev": 9,
+          "full_domain": 512,
+          "same_full_table_as_winner": false,
+          "test": 9
+        },
+        "majority": {
+          "dev": 7,
+          "full_domain": 265,
+          "same_full_table_as_winner": false,
+          "test": 4
+        },
+        "no_isolated_vertex": {
+          "dev": 8,
+          "full_domain": 494,
+          "same_full_table_as_winner": false,
+          "test": 9
+        }
+      },
+      "resources": {
+        "candidate_table_bytes": 64,
+        "exact_baseline_permutations_per_input_at_most": 6,
+        "exact_baseline_table_bytes": 0
+      },
+      "roots_only": {
+        "dev": 8,
+        "distinct_tables": 52,
+        "learned_rule": null,
+        "parent": "gf_160d1f9644bc02fe",
+        "table_sha256": "42ce11fceb802e21b66a2f15f3c0c20b8ba8da89184e9f25f8a0d234322a504e",
+        "test": 4
+      },
+      "winner": {
+        "dev": 9,
+        "learned_rule": "new/grid3/01",
+        "matches_inherited_table": false,
+        "matches_legacy_table": false,
+        "output_bits_hex": "fefefefefefefe00fee8f6a8dea8a800fef6e8c8bec8c800fea8c880e0808000fedebee0e8e0e000fea8c880e0808000fea8c880e08080000000000000000000",
+        "parent": "new/grid3/01",
+        "table_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621",
+        "test": 5
+      },
+      "without": {
+        "parent": {
+          "changed_outputs": 120,
+          "dev": 8,
+          "distinct_tables": 57,
+          "learned_rule": null,
+          "parent": "gf_160d1f9644bc02fe",
+          "table_sha256": "42ce11fceb802e21b66a2f15f3c0c20b8ba8da89184e9f25f8a0d234322a504e",
+          "test": 4
+        },
+        "parent_and_rule": {
+          "changed_outputs": 120,
+          "dev": 8,
+          "distinct_tables": 53,
+          "learned_rule": null,
+          "parent": "gf_160d1f9644bc02fe",
+          "table_sha256": "42ce11fceb802e21b66a2f15f3c0c20b8ba8da89184e9f25f8a0d234322a504e",
+          "test": 4
+        },
+        "rule": {
+          "changed_outputs": 87,
+          "dev": 9,
+          "distinct_tables": 57,
+          "learned_rule": "new/grid3/02",
+          "parent": "new/grid3/01",
+          "table_sha256": "144fe409c4b1c86c5042271a14303cbdee0fef76ebc75d2bda722f6ede225b7b",
+          "test": 6
+        }
+      }
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "b8b157569dba3933790ff77db9103fbce960f74caf1518c6b77ab72f2b33ac02"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "class_counts": [
+      18,
+      9,
+      9
+    ],
+    "family": "perfect matching in 3-by-3 bipartite graphs",
+    "graph_encoding": "bit 3*r+c denotes edge (r,c)",
+    "independent_exact_check": "six permutations agree with seven Hall subset checks",
+    "matrices": 512,
+    "positive_class_counts": [
+      8,
+      2,
+      5
+    ],
+    "reference": "https://math.mit.edu/~goemans/18433S15/matching-notes.pdf",
+    "split": "least integer per row/column relabeling class, SHA-256 of two big-endian bytes, first half train, next quarter dev, remainder test",
+    "split_sha256": "ec146f293607402d7468d95a9d5543216cbd822c760d02be980c9662351b3d2e"
+  }
+}

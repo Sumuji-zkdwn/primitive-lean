@@ -432,5 +432,39 @@ class TestSupportScreen(unittest.TestCase):
         self.assertEqual((candidate, lookup), (4363, 5225))
 
 
+    @needs_data
+    @needs_retro
+    @needs_genome
+    @unittest.skipUnless((CACHE / "optdigits.tra").is_file() and (CACHE / "optdigits.tes").is_file(),
+                         "fetch the UCI optical digits cohort")
+    def test_matching_replay_and_resigned_tamper(self):
+        from tools.autonomy import forge_growth_matching as matching, forge_growth_replay as runner
+
+        orbits = matching.graph_orbits()
+        self.assertEqual(sorted(x for orbit in orbits for x in orbit), list(range(512)))
+        paths = [BASE.parent / f"v{i}/generation.json" for i in range(4, 10)]
+        lib, rules, tip = runner.restore(CACHE, paths[:-1])
+        before = deepcopy((lib, rules))
+        next_tip, verified = runner.replay_generation(CACHE, paths[-1], lib, rules, tip, 5)
+        self.assertEqual(next_tip, verified["digest"])
+        result = verified["probe"]["matching"]
+        self.assertEqual((result["winner"]["dev"], result["winner"]["test"]), (9, 5))
+        self.assertEqual(result["references"]["exact_matching"]["test"], 9)
+        output = int(result["winner"]["output_bits_hex"], 16)
+        self.assertTrue(all(len({(output >> x) & 1 for x in orbit}) == 1 for orbit in orbits))
+        self.assertFalse(result["winner"]["matches_inherited_table"])
+        self.assertFalse(result["winner"]["matches_legacy_table"])
+        self.assertEqual(result["without"]["parent_and_rule"]["changed_outputs"], 120)
+
+        result["winner"]["output_bits_hex"] = f"{output ^ 1:0128x}"
+        verified["digest"] = gf.digest({k: v for k, v in verified.items() if k != "digest"})
+        with TemporaryDirectory() as td:
+            path = Path(td) / "generation.json"
+            path.write_text(json.dumps(verified))
+            with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                runner.replay_generation(CACHE, path, lib, rules, tip, 5)
+        self.assertEqual((lib, rules), before)
+
+
 if __name__ == "__main__":
     unittest.main()
