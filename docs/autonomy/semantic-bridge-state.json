@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-24",
+  "last_utc_day": "2026-12-25",
   "receipts": [
     {
       "behavior": {
@@ -2131,6 +2131,77 @@
         },
         {
           "id": "sf_e1b93f7591d2cdcf",
+          "kind": "semantic"
+        }
+      ],
+      "score": 14,
+      "source_generic": "bcda52fce1eb2500c983445fe824b5d66007f2390cd5dfbccf273f33539a6b52",
+      "source_semantic": "f153f8328d912e4109a68f4e31c4c4f3beb9664886e282ea1c7dceffe76bb174",
+      "status": "VERIFIED_HYBRID_FINITE_SIGNAL_OPERATOR"
+    },
+    {
+      "behavior": {
+        "behavior_sha256": "55709c34485037e594d59629cffcf843d821653cd7a008f99e061dc2161aef88",
+        "changed_inputs": 256,
+        "constant_counterexample": {
+          "input": 0,
+          "input_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": 1,
+          "output_values": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_outputs": 4,
+        "exhaustive_inputs": 256,
+        "four_position_outputs": [
+          4,
+          16,
+          64,
+          1
+        ],
+        "independent_implementations": 2,
+        "old_primitive_closure_excluded": true
+      },
+      "chain_sha256": "904018880f393a7aeb3e36aa0e5ad36c564cc02d9e8047d70f4e681b76e6fd85",
+      "day": "2026-12-25",
+      "evaluator": "semantic-bridge-v1-dual-exhaustive-composition",
+      "flattened": [
+        {
+          "id": "gf_79c7b0a42d1272f8",
+          "kind": "generic"
+        },
+        {
+          "id": "sf_eb653416bd1531f2",
+          "kind": "semantic"
+        }
+      ],
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "sb_fce3e0b5138e79fd",
+      "invariant": {
+        "base_witness_sha256": "0237f9cc7098f76946ee6ddeec90222e4e6b34fe79a45b80e8348a9e53402c41",
+        "closure_argument": "composition_of_property_preserving_functions_preserves_property",
+        "constant_inputs_per_primitive": 4,
+        "independent_base_checks": 24,
+        "old_primitive_count": 6,
+        "property": "all_constant_signals_map_to_constant_signals"
+      },
+      "parent": null,
+      "previous_sha256": "acc3ab988fa4dcc41b98fb09a626e6b50258cf9a516ab8c70d475adb5eee3b83",
+      "recipe": [
+        {
+          "id": "gf_79c7b0a42d1272f8",
+          "kind": "generic"
+        },
+        {
+          "id": "sf_eb653416bd1531f2",
           "kind": "semantic"
         }
       ],
