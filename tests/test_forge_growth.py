@@ -437,7 +437,7 @@ class TestSupportScreen(unittest.TestCase):
     @needs_genome
     @unittest.skipUnless((CACHE / "optdigits.tra").is_file() and (CACHE / "optdigits.tes").is_file(),
                          "fetch the UCI optical digits cohort")
-    def test_matching_replay_and_resigned_tamper(self):
+    def test_matching_and_edge_support_replay_and_resigned_tamper(self):
         from tools.autonomy import forge_growth_matching as matching, forge_growth_replay as runner
 
         orbits = matching.graph_orbits()
@@ -455,6 +455,27 @@ class TestSupportScreen(unittest.TestCase):
         self.assertFalse(result["winner"]["matches_inherited_table"])
         self.assertFalse(result["winner"]["matches_legacy_table"])
         self.assertEqual(result["without"]["parent_and_rule"]["changed_outputs"], 120)
+
+        edge_path = BASE.parent / "v10/generation.json"
+        with self.assertRaisesRegex(ValueError, "replayed matching checkpoint"):
+            runner.replay_generation(CACHE, edge_path, lib, rules, next_tip, 6)
+        edge_tip, lifted = runner.replay_generation(CACHE, edge_path, lib, rules, next_tip, 6, verified)
+        self.assertEqual(edge_tip, lifted["digest"])
+        experiment = lifted["probe"]["edge_support"]
+        self.assertEqual(experiment["parent_classifier_sha256"], result["winner"]["table_sha256"])
+        self.assertEqual(experiment["distinct_tables"], 4)
+        filters = experiment["filters"]
+        self.assertEqual(filters["inherited"]["lost_supported_edges"], 58368)
+        self.assertEqual(filters["parent_removed"]["graphs_changed_from_inherited"], 63758)
+        self.assertEqual(filters["no_isolated_minor"]["lost_supported_edges"], 0)
+        self.assertEqual(filters["exact"]["exact_masks"], 65536)
+        lifted["probe"]["edge_support"]["parent_classifier_sha256"] = "0" * 64
+        lifted["digest"] = gf.digest({k: v for k, v in lifted.items() if k != "digest"})
+        with TemporaryDirectory() as td:
+            path = Path(td) / "generation.json"
+            path.write_text(json.dumps(lifted))
+            with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                runner.replay_generation(CACHE, path, lib, rules, next_tip, 6, verified)
 
         result["winner"]["output_bits_hex"] = f"{output ^ 1:0128x}"
         verified["digest"] = gf.digest({k: v for k, v in verified.items() if k != "digest"})

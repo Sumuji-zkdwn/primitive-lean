@@ -7,6 +7,7 @@ import urllib.request
 
 from tools.autonomy import generic_forge as gf
 from tools.autonomy import forge_growth as growth, forge_growth_matching as matching
+from tools.autonomy import forge_growth_edge_support as edge_support
 from tools.autonomy import forge_probes as probes, forge_growth_screen as screen
 from tools.autonomy import forge_recombination as rc
 from tools.autonomy import forge_residual as residual
@@ -75,8 +76,9 @@ def restore(cache, generation=None):
     tip = gf.digest(layer)
     generations = [] if generation is None else ([generation] if isinstance(generation, Path)
                                                    else generation)
+    previous = None
     for index, checkpoint in enumerate(generations):
-        tip, _ = replay_generation(cache, checkpoint, lib, rules, tip, index)
+        tip, previous = replay_generation(cache, checkpoint, lib, rules, tip, index, previous)
     return lib, rules, tip
 
 
@@ -260,21 +262,31 @@ def matching_generation(lib, rules, tip):
     return seal_generation(probe, source)
 
 
+def edge_support_generation(tip, previous):
+    gf.require(previous is not None and previous["digest"] == tip
+               and "matching" in previous["probe"], "need the replayed matching checkpoint")
+    result = edge_support.experiment(previous["probe"]["matching"]["winner"])
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "edge_support": result}
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
-    retro_generation,
-    genome_generation,
-    lambda cache, lib, rules, tip: eca_generation(lib, rules, tip),
-    lambda cache, lib, rules, tip: finite_algorithm_generation(lib, rules, tip),
-    digit_generation,
-    lambda cache, lib, rules, tip: matching_generation(lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: retro_generation(cache, lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: genome_generation(cache, lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: eca_generation(lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: finite_algorithm_generation(lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: digit_generation(cache, lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: matching_generation(lib, rules, tip),
+    lambda cache, lib, rules, tip, previous: edge_support_generation(tip, previous),
 )
 
 
-def replay_generation(cache, checkpoint, lib, rules, tip, index):
+def replay_generation(cache, checkpoint, lib, rules, tip, index, previous=None):
     """Recompute evidence with the reviewed recipe for this position in the chain."""
     gf.require(0 <= index < len(GENERATION_RECIPES), "no reviewed generation recipe")
     recorded = growth.read_state(checkpoint)
-    expected = GENERATION_RECIPES[index](cache, lib, rules, tip)
+    expected = GENERATION_RECIPES[index](cache, lib, rules, tip, previous)
     growth.compare(expected, recorded)
     return install_generation(expected, lib, rules, tip), expected
 
@@ -295,11 +307,12 @@ def main():
                    help="include disjoint public finite-algorithm probes")
     p.add_argument("--with-digits", action="store_true", help="include UCI handwritten digits")
     p.add_argument("--with-matching", action="store_true", help="include graph matching classes")
+    p.add_argument("--with-edge-support", action="store_true", help="include assignment edge filtering")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
     gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
-                    or args.with_algorithms or args.with_digits or args.with_matching)
+                    or args.with_algorithms or args.with_digits or args.with_matching or args.with_edge_support)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -310,6 +323,8 @@ def main():
                "digit replay requires the preceding generations")
     gf.require(not args.with_matching or (args.action == "verify" and args.with_digits),
                "matching replay requires the preceding generations")
+    gf.require(not args.with_edge_support or (args.action == "verify" and args.with_matching),
+               "edge-support replay requires the matching generation")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -338,14 +353,15 @@ def main():
             growth.compare(city_report(args.cache, lib, rules, tip),
                            growth.read_state(FIXTURES / "v3/transfer.json"))
         generations = []
+        previous = None
         selected = (args.with_retro, args.with_genome, args.with_eca, args.with_algorithms,
-                    args.with_digits, args.with_matching)
+                    args.with_digits, args.with_matching, args.with_edge_support)
         for index, include in enumerate(selected):
             if not include:
                 continue
             path = FIXTURES / f"v{index + 4}/generation.json"
-            tip, record = replay_generation(args.cache, path, lib, rules, tip, index)
-            generations.append(record)
+            tip, previous = replay_generation(args.cache, path, lib, rules, tip, index, previous)
+            generations.append(previous)
         print(json.dumps({"verified":tip, "library":{d:len(v) for d, v in lib.items()},
                           "reusable_rules":{d:len(v) for d, v in rules.items()},
                           "generation_admitted": [g["admitted"] for g in generations]}))
