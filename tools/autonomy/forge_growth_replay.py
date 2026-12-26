@@ -7,6 +7,7 @@ import urllib.request
 
 from tools.autonomy import generic_forge as gf
 from tools.autonomy import forge_growth as growth, forge_growth_matching as matching
+from tools.autonomy import forge_growth_certified_support as certified_support
 from tools.autonomy import forge_growth_edge_support as edge_support
 from tools.autonomy import forge_probes as probes, forge_growth_screen as screen
 from tools.autonomy import forge_recombination as rc
@@ -271,6 +272,18 @@ def edge_support_generation(tip, previous):
     return seal_generation(probe, source)
 
 
+def certified_support_generation(lib, rules, tip, previous):
+    gf.require(previous is not None and previous["digest"] == tip
+               and "edge_support" in previous["probe"], "need the replayed edge support checkpoint")
+    winner = matching.experiment(lib, rules)["winner"]
+    gf.require(winner["table_sha256"] == previous["probe"]["edge_support"]["parent_classifier_sha256"],
+               "edge support classifier does not replay")
+    result = certified_support.experiment(winner)
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "certified_support": result}
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: retro_generation(cache, lib, rules, tip),
     lambda cache, lib, rules, tip, previous: genome_generation(cache, lib, rules, tip),
@@ -279,6 +292,7 @@ GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: digit_generation(cache, lib, rules, tip),
     lambda cache, lib, rules, tip, previous: matching_generation(lib, rules, tip),
     lambda cache, lib, rules, tip, previous: edge_support_generation(tip, previous),
+    lambda cache, lib, rules, tip, previous: certified_support_generation(lib, rules, tip, previous),
 )
 
 
@@ -308,11 +322,13 @@ def main():
     p.add_argument("--with-digits", action="store_true", help="include UCI handwritten digits")
     p.add_argument("--with-matching", action="store_true", help="include graph matching classes")
     p.add_argument("--with-edge-support", action="store_true", help="include assignment edge filtering")
+    p.add_argument("--with-certified-support", action="store_true", help="include certified assignment filtering")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
     gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
-                    or args.with_algorithms or args.with_digits or args.with_matching or args.with_edge_support)
+                    or args.with_algorithms or args.with_digits or args.with_matching or args.with_edge_support
+                    or args.with_certified_support)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -325,6 +341,8 @@ def main():
                "matching replay requires the preceding generations")
     gf.require(not args.with_edge_support or (args.action == "verify" and args.with_matching),
                "edge-support replay requires the matching generation")
+    gf.require(not args.with_certified_support or (args.action == "verify" and args.with_edge_support),
+               "certified support replay requires the edge-support generation")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -355,7 +373,7 @@ def main():
         generations = []
         previous = None
         selected = (args.with_retro, args.with_genome, args.with_eca, args.with_algorithms,
-                    args.with_digits, args.with_matching, args.with_edge_support)
+                    args.with_digits, args.with_matching, args.with_edge_support, args.with_certified_support)
         for index, include in enumerate(selected):
             if not include:
                 continue

@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -276,9 +276,46 @@ revenue remain unverified. The new generation holds the filter.
 
 [Seventh sealed generation](../../tests/fixtures/forge_growth/v10/generation.json)
 
+## Certified reuse in 5×5 assignment edge filtering
+
+The eighth continuation makes the held classifier usable as a feature in exact dispatch.
+Re-derive its 512 predictions from the inherited operators and rules, and compare its digest
+with the classifier used by the preceding edge-support checkpoint. Partition all 512
+possible 3×3 minors by edge count, absence of isolated vertices and the classifier's bit.
+For each bucket, use the label only when the independent Hall and permutation checks agree
+on a single value for every member. Mixed buckets fall back to exact permutation tests.
+Removing the classifier merges feature buckets. It reduces coverage from 386 to 377 inputs.
+The two partial tables differ on nine inputs, all of which switch from a certified value
+to exact fallback. Both completed functions produce the same exact output.
+
+The fresh larger benchmark uses 4,096 distinct generated 5×5 assignment graphs, sampled in
+four groups by deterministic SHA-256 thresholds. The probe checks each present edge via a
+4×4 cofactor. It branches on a shortest row of that cofactor and calls the 3×3 decision
+procedure on the resulting minors. An independent oracle unions the available 5×5 permutation
+masks. All four procedures match that oracle on all 4,096 graphs.
+
+| 3×3 decision procedure | Minor calls | Exact fallbacks | 3×3 permutation checks |
+| --- | ---: | ---: | ---: |
+| Certified parent feature | 32,723 | 5,400 | 20,298 |
+| Remove the parent feature and recertify | 32,723 | 5,823 | 21,290 |
+| Enumerate permutations on every minor | 32,723 | 32,723 | 100,245 |
+| Direct packed exact lookup | 32,723 | **0** | **0** |
+
+The parent saves 423 exact fallbacks relative to the same guard without the classifier.
+It costs 64 bytes of classifier payload plus 15 certified buckets and feature extraction.
+The exact 3×3 packed lookup costs 64 bytes and one lookup per minor. It also agrees with
+the independent 5×5 oracle and is the simpler reference at this size. Counts exclude
+feature and minor construction and do not measure runtime. For practical assignment
+models, [MiniZinc already exposes the all-different constraint](https://docs.minizinc.dev/en/stable/lib-globals-alldifferent.html).
+This generated cohort is now exposed. Replay refuses a changed certificate statistic
+even after recomputing the record digest. The checkpoint keeps the method and results
+as evidence, with an empty admission list. Adoption, demand and revenue remain unverified.
+
+[Eighth sealed generation](../../tests/fixtures/forge_growth/v11/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The seven sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The eight sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -290,9 +327,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v8/generation.json \
   --generation tests/fixtures/forge_growth/v9/generation.json \
   --generation tests/fixtures/forge_growth/v10/generation.json \
+  --generation tests/fixtures/forge_growth/v11/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching and edge-filtering cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching and both edge-filtering cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

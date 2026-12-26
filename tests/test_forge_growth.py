@@ -437,7 +437,7 @@ class TestSupportScreen(unittest.TestCase):
     @needs_genome
     @unittest.skipUnless((CACHE / "optdigits.tra").is_file() and (CACHE / "optdigits.tes").is_file(),
                          "fetch the UCI optical digits cohort")
-    def test_matching_and_edge_support_replay_and_resigned_tamper(self):
+    def test_matching_and_support_replay_and_resigned_tamper(self):
         from tools.autonomy import forge_growth_matching as matching, forge_growth_replay as runner
 
         orbits = matching.graph_orbits()
@@ -469,6 +469,27 @@ class TestSupportScreen(unittest.TestCase):
         self.assertEqual(filters["parent_removed"]["graphs_changed_from_inherited"], 63758)
         self.assertEqual(filters["no_isolated_minor"]["lost_supported_edges"], 0)
         self.assertEqual(filters["exact"]["exact_masks"], 65536)
+        certified_path = BASE.parent / "v11/generation.json"
+        certified_tip, certified = runner.replay_generation(
+            CACHE, certified_path, lib, rules, edge_tip, 7, lifted)
+        self.assertEqual(certified_tip, certified["digest"])
+        self.assertEqual(certified["admitted"], [])
+        evidence = certified["probe"]["certified_support"]
+        self.assertEqual(evidence["certification"]["changed_routes"], 9)
+        for name, fallbacks in [("certified_parent", 5400), ("parent_removed", 5823),
+                               ("packed_cofactor", 0)]:
+            scores = [group["solvers"][name] for group in evidence["counts"].values()]
+            self.assertEqual(sum(row["exact_masks"] for row in scores), 4096)
+            self.assertEqual(sum(row["fallbacks"] for row in scores), fallbacks)
+
+        evidence["certification"]["changed_routes"] = 0
+        certified["digest"] = gf.digest({k: v for k, v in certified.items() if k != "digest"})
+        with TemporaryDirectory() as td:
+            path = Path(td) / "generation.json"
+            path.write_text(json.dumps(certified))
+            with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                runner.replay_generation(CACHE, path, lib, rules, edge_tip, 7, lifted)
+
         lifted["probe"]["edge_support"]["parent_classifier_sha256"] = "0" * 64
         lifted["digest"] = gf.digest({k: v for k, v in lifted.items() if k != "digest"})
         with TemporaryDirectory() as td:
