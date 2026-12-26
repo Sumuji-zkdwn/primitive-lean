@@ -1,0 +1,454 @@
+{
+  "count": 12,
+  "history_tip": "64d2c0601e5ee2cc41240830302096e6007c7de34e3feb7b0d239db9a1d8d91e",
+  "limits": "Descriptive locked-split measurements. No customer demand, revenue or Lean proof inferred.",
+  "tasks": [
+    {
+      "correct": {
+        "at_acceptance": 340,
+        "constant": 42,
+        "copy": 321,
+        "empirical_lookup": 523,
+        "expanded": 340,
+        "roots": 321
+      },
+      "created_for_task": true,
+      "n": 648,
+      "name": "glyph/recover-0",
+      "original": "identity",
+      "selected": "new/grid3/03",
+      "test_digest": "2f54e2a7932fa8e01a56aec946baa9d26a322b8b43e94504815198ccceaa657c"
+    },
+    {
+      "correct": {
+        "at_acceptance": 355,
+        "constant": 42,
+        "copy": 334,
+        "empirical_lookup": 518,
+        "expanded": 355,
+        "roots": 334
+      },
+      "created_for_task": true,
+      "n": 648,
+      "name": "glyph/recover-1",
+      "original": "identity",
+      "selected": "new/grid3/05",
+      "test_digest": "12773ee86229792cbc6b0527daa2d9dd0a911e72a5d03c24e51f2652b8df6f70"
+    },
+    {
+      "correct": {
+        "at_acceptance": 398,
+        "constant": 42,
+        "copy": 404,
+        "empirical_lookup": 542,
+        "expanded": 398,
+        "roots": 404
+      },
+      "created_for_task": true,
+      "n": 648,
+      "name": "glyph/recover-2",
+      "original": "identity",
+      "selected": "new/grid3/06",
+      "test_digest": "0f73b20e2402bcf2c5a5cd4dd71be9567dfe75f677dd020fe7311b1cb578d62a"
+    },
+    {
+      "correct": {
+        "at_acceptance": 364,
+        "constant": 42,
+        "copy": 305,
+        "empirical_lookup": 535,
+        "expanded": 364,
+        "roots": 305
+      },
+      "created_for_task": true,
+      "n": 648,
+      "name": "glyph/recover-3",
+      "original": "identity",
+      "selected": "new/grid3/04",
+      "test_digest": "617d124bf99f94fb57999bfe6e626a08d8999094fa0d7a4a95074bec05331e58"
+    },
+    {
+      "correct": {
+        "constant": 42,
+        "copy": 315,
+        "empirical_lookup": 541,
+        "expanded": 315,
+        "roots": 315
+      },
+      "created_for_task": false,
+      "n": 648,
+      "name": "glyph/recover-4",
+      "original": "identity",
+      "selected": "identity",
+      "test_digest": "645207ffccd295ce58fc4de4c38348e60d38c503d83f4066cbc9ae1b0afd8130"
+    },
+    {
+      "correct": {
+        "constant": 42,
+        "copy": 390,
+        "empirical_lookup": 528,
+        "expanded": 390,
+        "roots": 390
+      },
+      "created_for_task": false,
+      "n": 648,
+      "name": "glyph/recover-5",
+      "original": "identity",
+      "selected": "identity",
+      "test_digest": "b71cffa531a6bc215349937ee6267011f48dd4fa4c32e9e80c51d8f29d21ae02"
+    },
+    {
+      "correct": {
+        "constant": 42,
+        "copy": 345,
+        "empirical_lookup": 520,
+        "expanded": 345,
+        "roots": 345
+      },
+      "created_for_task": false,
+      "n": 648,
+      "name": "glyph/recover-6",
+      "original": "identity",
+      "selected": "new/grid3/03",
+      "test_digest": "66dbc57cafb22bf230190aee4931932e06091528642a81df5fcabc44c36eca06"
+    },
+    {
+      "correct": {
+        "at_acceptance": 355,
+        "constant": 42,
+        "copy": 357,
+        "empirical_lookup": 541,
+        "expanded": 355,
+        "roots": 357
+      },
+      "created_for_task": true,
+      "n": 648,
+      "name": "glyph/recover-7",
+      "original": "identity",
+      "selected": "new/grid3/05",
+      "test_digest": "37c61f65903161108e5e26613f7a913f879c5e3c13fdbc5eed95e717d8a584de"
+    },
+    {
+      "correct": {
+        "constant": 42,
+        "copy": 422,
+        "empirical_lookup": 524,
+        "expanded": 422,
+        "roots": 422
+      },
+      "created_for_task": false,
+      "n": 648,
+      "name": "glyph/recover-8",
+      "original": "identity",
+      "selected": "new/grid3/06",
+      "test_digest": "ba3c68461d0ba08d7e923965866b5ae8884737f839f9a9ec80471e5c9944c44a"
+    },
+    {
+      "correct": {
+        "constant": 36,
+        "copy": 23,
+        "empirical_lookup": 315,
+        "expanded": 83,
+        "roots": 83
+      },
+      "created_for_task": false,
+      "n": 540,
+      "name": "glyph/advance-1",
+      "original": "p:mirror_lr",
+      "selected": "p:mirror_lr",
+      "test_digest": "c0357d98c04180f3620be6f2b21985fe5fd541db56b803d4660754713f0187e8"
+    },
+    {
+      "correct": {
+        "at_acceptance": 98,
+        "constant": 34,
+        "copy": 9,
+        "empirical_lookup": 168,
+        "expanded": 98,
+        "roots": 26
+      },
+      "created_for_task": true,
+      "n": 432,
+      "name": "glyph/advance-2",
+      "original": "mf_be9a82378f20352b/gf_8efd6bc25c21da5b",
+      "selected": "new/grid3/01",
+      "test_digest": "a9c5dc69fa9a9251282b4d1ccbc2d6f996e234082b5740ec4a8fd367bdf863ce"
+    },
+    {
+      "correct": {
+        "constant": 24,
+        "copy": 48,
+        "empirical_lookup": 268,
+        "expanded": 272,
+        "roots": 48
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "temp_max/recover-0",
+      "original": "identity",
+      "selected": "new/signal4/04",
+      "test_digest": "4f228832e95ea0db967b9d09bd1bd83b9e468ad538769b40d3c89835abdb5e64"
+    },
+    {
+      "correct": {
+        "constant": 24,
+        "copy": 48,
+        "empirical_lookup": 279,
+        "expanded": 272,
+        "roots": 48
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "temp_max/recover-1",
+      "original": "identity",
+      "selected": "new/signal4/03",
+      "test_digest": "47e803f57ebea48aedb076b6d695135b3b989e7414736a0465843761f6d034d6"
+    },
+    {
+      "correct": {
+        "constant": 24,
+        "copy": 48,
+        "empirical_lookup": 275,
+        "expanded": 272,
+        "roots": 48
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "temp_max/recover-2",
+      "original": "identity",
+      "selected": "new/signal4/02",
+      "test_digest": "0b6b42673a6fbc1ce9d17f9fd321496aad278b91504d8744a62e5b19f8059121"
+    },
+    {
+      "correct": {
+        "constant": 24,
+        "copy": 48,
+        "empirical_lookup": 271,
+        "expanded": 272,
+        "roots": 48
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "temp_max/recover-3",
+      "original": "identity",
+      "selected": "new/signal4/01",
+      "test_digest": "e9a3caf8c1231f3789657f8deeed4c8223cbafba30bc4604d4e167b0cef33efe"
+    },
+    {
+      "correct": {
+        "constant": 24,
+        "copy": 140,
+        "empirical_lookup": 264,
+        "expanded": 272,
+        "roots": 223
+      },
+      "created_for_task": false,
+      "n": 361,
+      "name": "temp_max/advance-1",
+      "original": "p:rotate_left",
+      "selected": "new/signal4/05",
+      "test_digest": "c2927f213dff262661c990e354399048ef16e501c6c243ed19118321ec68e485"
+    },
+    {
+      "correct": {
+        "at_acceptance": 210,
+        "constant": 24,
+        "copy": 116,
+        "empirical_lookup": 197,
+        "expanded": 210,
+        "roots": 160
+      },
+      "created_for_task": true,
+      "n": 360,
+      "name": "temp_max/advance-2",
+      "original": "gf_9d9ebe5d0dc0a67a",
+      "selected": "new/signal4/06",
+      "test_digest": "62614cd6dec18137965c511b71665543ec2e3acc2ea1ce970f57833ab1fb1ee6"
+    },
+    {
+      "correct": {
+        "at_acceptance": 259,
+        "constant": 77,
+        "copy": 64,
+        "empirical_lookup": 260,
+        "expanded": 259,
+        "roots": 64
+      },
+      "created_for_task": true,
+      "n": 362,
+      "name": "temp_min/recover-0",
+      "original": "identity",
+      "selected": "new/signal4/04",
+      "test_digest": "a61e6f54871d239eb8855034cd709a007a31df5d2733607c42084ebfd70b2b4c"
+    },
+    {
+      "correct": {
+        "at_acceptance": 259,
+        "constant": 77,
+        "copy": 64,
+        "empirical_lookup": 272,
+        "expanded": 259,
+        "roots": 64
+      },
+      "created_for_task": true,
+      "n": 362,
+      "name": "temp_min/recover-1",
+      "original": "identity",
+      "selected": "new/signal4/03",
+      "test_digest": "024cc2bcc7ac301c0d26fde163a11847cb8f0ec7261c87ea845958ee6605b204"
+    },
+    {
+      "correct": {
+        "at_acceptance": 259,
+        "constant": 77,
+        "copy": 64,
+        "empirical_lookup": 272,
+        "expanded": 259,
+        "roots": 64
+      },
+      "created_for_task": true,
+      "n": 362,
+      "name": "temp_min/recover-2",
+      "original": "identity",
+      "selected": "new/signal4/02",
+      "test_digest": "8963fe82063426aacad5e3a2e18996b7306dfe37940d19f096ab34b6212d57a0"
+    },
+    {
+      "correct": {
+        "at_acceptance": 259,
+        "constant": 77,
+        "copy": 64,
+        "empirical_lookup": 255,
+        "expanded": 259,
+        "roots": 64
+      },
+      "created_for_task": true,
+      "n": 362,
+      "name": "temp_min/recover-3",
+      "original": "identity",
+      "selected": "new/signal4/01",
+      "test_digest": "969c940ca5afb3507455b71538745811099cfe122c5e471d7fd401d80da5edbd"
+    },
+    {
+      "correct": {
+        "at_acceptance": 258,
+        "constant": 77,
+        "copy": 124,
+        "empirical_lookup": 253,
+        "expanded": 258,
+        "roots": 192
+      },
+      "created_for_task": true,
+      "n": 361,
+      "name": "temp_min/advance-1",
+      "original": "p:rotate_left",
+      "selected": "new/signal4/05",
+      "test_digest": "743c2660dcebb8a0db8e4296ae48f767731ebf604c0f912539c42993353a4f98"
+    },
+    {
+      "correct": {
+        "constant": 77,
+        "copy": 104,
+        "empirical_lookup": 171,
+        "expanded": 192,
+        "roots": 130
+      },
+      "created_for_task": false,
+      "n": 360,
+      "name": "temp_min/advance-2",
+      "original": "gf_9d9ebe5d0dc0a67a",
+      "selected": "new/signal4/06",
+      "test_digest": "cf61d981440c57c29487fe9d662efe88981636cb806d431dedf313e2afa43a3c"
+    },
+    {
+      "correct": {
+        "constant": 3,
+        "copy": 79,
+        "empirical_lookup": 109,
+        "expanded": 130,
+        "roots": 79
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "wind/recover-0",
+      "original": "identity",
+      "selected": "new/signal4/04",
+      "test_digest": "9ee597c2c7350c698db0939db8dc6df82e8d9cfc5e10216ae52180cf805c02ea"
+    },
+    {
+      "correct": {
+        "constant": 3,
+        "copy": 78,
+        "empirical_lookup": 125,
+        "expanded": 130,
+        "roots": 78
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "wind/recover-1",
+      "original": "identity",
+      "selected": "new/signal4/03",
+      "test_digest": "bda5df7c1e38ee0309678cf0a2385e6e0e66016f20c920e578c7b9a249b2707c"
+    },
+    {
+      "correct": {
+        "constant": 3,
+        "copy": 78,
+        "empirical_lookup": 124,
+        "expanded": 131,
+        "roots": 78
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "wind/recover-2",
+      "original": "identity",
+      "selected": "new/signal4/02",
+      "test_digest": "bd49b0570df1e83a406ba6888669a38f55e144654d9709798ddb0e0d8279f2ff"
+    },
+    {
+      "correct": {
+        "constant": 3,
+        "copy": 77,
+        "empirical_lookup": 129,
+        "expanded": 131,
+        "roots": 77
+      },
+      "created_for_task": false,
+      "n": 362,
+      "name": "wind/recover-3",
+      "original": "identity",
+      "selected": "new/signal4/01",
+      "test_digest": "d214257dd0502d8b137c1fc336c22f534ce36bb4231276497c55d5d24fdbce26"
+    },
+    {
+      "correct": {
+        "constant": 3,
+        "copy": 7,
+        "empirical_lookup": 105,
+        "expanded": 131,
+        "roots": 111
+      },
+      "created_for_task": false,
+      "n": 361,
+      "name": "wind/advance-1",
+      "original": "p:rotate_left",
+      "selected": "new/signal4/05",
+      "test_digest": "fffe00611a7a92af46d05bb887810ddd4e71b1b05f179b3ea0ebb5b4c7e3f05a"
+    },
+    {
+      "correct": {
+        "constant": 3,
+        "copy": 7,
+        "empirical_lookup": 38,
+        "expanded": 50,
+        "roots": 46
+      },
+      "created_for_task": false,
+      "n": 360,
+      "name": "wind/advance-2",
+      "original": "gf_9d9ebe5d0dc0a67a",
+      "selected": "new/signal4/06",
+      "test_digest": "1bef1eed0036a0474df8a7c87c9aaefec4450c628df86ea32e4e0796f138e09d"
+    }
+  ]
+}

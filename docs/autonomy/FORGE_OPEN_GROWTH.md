@@ -1,0 +1,336 @@
+# Forge open growth
+
+This draft extends the operator language of Generic Forge and the rule vocabulary of Meta Forge in a separate Python replay. It tests whether a new operation can help on a task the developer did not select as the winner. The task families and selection criteria are still human designed. No Lean receipt, production branch, ledger limit or existing schedule changes here.
+
+## Reproduction
+
+Use Python 3.12 from the repository root. The core uses only the standard library. The optional exhaustive benchmark uses NumPy 2.3.5.
+
+```sh
+export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
+python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --cache "$FORGE_GROWTH_CACHE"
+python3 -m unittest discover -s tests -p test_forge_growth.py -v
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
+python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
+```
+
+The fetch step retrieves five immutable data files, plus New York data with `--with-city`, an independently authored bitmap with `--with-retro`, one versioned NCBI RefSeq with `--with-genome`, and the official UCI digit splits with `--with-digits`. It checks every SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. The FASTA parser requires accession NC_045512.2, exactly 29,903 A/C/G/T symbols and a second sequence-only digest. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
+
+## Roots and experimental boundary
+
+The control base is [0fa6917](https://github.com/Sumuji-zkdwn/primitive-lean/commit/0fa6917fec5a6821d37263d41175fd4e262cb708). Strictly validated parents are [96 Generic operators](https://github.com/Sumuji-zkdwn/primitive-lean/blob/fb252bfd6329caea538c8d66793d028ab3fd3487/docs/autonomy/generic-forge-state.json) and [64 Meta rules](https://github.com/Sumuji-zkdwn/primitive-lean/blob/63ff41847a63afad8c60d4de6aa182aea48e3034/docs/autonomy/meta-forge-state.json). The legacy planners still report SAFETY_BUDGET_REACHED and VERIFIED_RULE_LIMIT. We apply each rule to each compatible seed via both existing rewrite interpreters and deduplicate full output maps. Including the primitive letters and identity, the initial working library has 329 grid and 155 signal maps.
+
+Data come from [Daniel Hepper's basic and extended font8x8 bitmaps](https://github.com/dhepper/font8x8/tree/8e279d2d864e79128e96188a6b9526cfa3fbfef9) and the [Vega Seattle series](https://github.com/vega/vega-datasets/blob/26a83be04c055de257b9807d189a8ee409a14935/data/seattle-weather.csv). Only temperature maxima, minima and wind are used. The 2012–13 training years define the quartile thresholds, 2014 gates admission, and 2015 is measured after the first search. This is an experiment on quantized windows, with no operational weather application.
+
+The 29 probes comprise erasing each site in a 3×3 bitmap or a four-sample stream and advancing a window by one or two positions. Erasure sets a known site to zero. The score counts exact reconstruction of the whole output. Basic glyphs are deduplicated and split by character before extracting patches. Temporal windows stay within their own period. Nearby windows overlap, so row counts are descriptive and do not measure independent trials.
+
+## First expansion
+
+A rule records one two-input Boolean table per output bit. The algorithm learns each entry from the training errors of an ordered pair of parents. Equal counts preserve the first parent's bit. Both a new rule and its resulting operator can enter later proposals. The initial shortlist contains up to twelve distinct training behaviours and the five latest learned parents. If no task in a domain passes, increase the shortlist to 24. Rank proposals on training exact matches, then Hamming errors, reuse, table diversity and deterministic identifiers. Admit at most one per domain per round, requiring a development gain of at least two cases and at least one percentage point over the training-selected parent library. Each probe can sponsor one admission.
+
+All six primitive letters are checked pointwise against both upstream interpreters. Breadth-first expansion of the old grammar up to length eight including the empty word gives 148,550 distinct grid functions and 418 signal functions. A candidate must be outside this union and outside the current library. Each admitted bit-sliced map is evaluated again by an independent scalar interpreter on all 512 or 256 inputs. For signals, the old six letters commute with a two-sample cyclic rotation R. The property is preserved by composition. A single F(R(x)) ≠ R(F(x)) therefore excludes *every* word in those letters regardless of length. This argument concerns the Generic signal alphabet, with no claim about the separate Lean Evolution alphabet.
+
+Six rounds produced twelve maps and ten distinct binary rules. Four of the five references to a newly learned parent change the resulting map when that parent is replaced with identity. The fifth, new/signal4/04, changes zero outputs under that intervention. This ablation does not imply each parent is indispensable to every possible derivation.
+
+[Replay state](../../tests/fixtures/forge_growth/v1/state.json) · [All tasks](../../tests/fixtures/forge_growth/v1/report.json) · [Full benchmark](../../tests/fixtures/forge_growth/v1/audit.json)
+
+| Reference on 29 probes | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| Initial working library | 22 | 5 | 2 |
+| Best old word selected on training | 21 | 4 | 4 |
+| Best old word even with test labels | 21 | 4 | 4 |
+| Empirical input lookup with identity fallback | 13 | 0 | 16 |
+| Neighbour copy or last-value persistence | 1 | 18 | 10 |
+| Highest of the ordinary references per task | 0 | 13 | 16 |
+
+The test oracle and per-task maximum are retrospective diagnostics. They do not select programs. The final library chooses a map by training performance for each task, so its test score can differ from that of the map introduced for the task.
+
+## Second expansion
+
+The first comparison motivated a correction rule. It selects at most four input bits, groups cases by their selected values and learns the most frequent XOR difference between requested and actual output for each group. A correction needs a net training gain of three examples in its group. The objective penalizes extra groups and selector bits. The development gate compares against the first expansion, empirical lookup and simple baseline. The same selection data have been reused, so the original test split is exploratory for this second algorithm.
+
+| Selected application | First layer | Correction | Lookup | Copy or persistence |
+| --- | ---: | ---: | ---: | ---: |
+| Restore bottom-left pixel, 648 patches | 345 | 475 | 520 | 454 |
+| Restore second wind sample, 362 windows | 130 | 140 | 125 | 130 |
+| Advance wind window by two, 360 windows | 50 | 44 | 38 | 50 |
+
+Swapping the learned parent of the wind restoration for identity while retaining the same patch rule drops its exact matches from 140 to 90. The two-step wind prediction lost six matches and should be held back. The corrected glyph rule was also applied unchanged to 92 additional glyphs from the same font family after excluding duplicate and basic bitmaps. It obtained 2,494 of 3,312 exact patches against 2,466 for lookup and 2,402 for neighbour copy. This small difference calls for independent replication on other sources. These tests demonstrate no market demand or income.
+
+[Second layer](../../tests/fixtures/forge_growth/v2/operators.json) · [Transfer record](../../tests/fixtures/forge_growth/v2/transfer.json)
+
+## Testing whether the parents matter on real inputs
+
+We tested a frozen Seattle operator on [Vega New York wind data](https://github.com/vega/vega-datasets/blob/26a83be04c055de257b9807d189a8ee409a14935/data/weather.csv). The four wind categories still use the Seattle training thresholds 2.1, 2.9 and 4.0, with strict comparisons. In 2015 the operator recovered the second symbol in 222 of 362 windows. Copying the previous symbol scored 201 and Seattle lookup scored 189. Taking the larger adjacent symbol reached 232. Always inserting the most common New York training category scored 235. The local mode has access to 2012–13 New York labels. These additional comparisons were motivated by inspecting results, so this cohort is now exploratory.
+
+We then let the next generation search all six two-site erasures in New York. The winning proposal fills the last two sites. On 2015 data it improved from 101 to 169 matches against the selected parent pool. A constant pair learned from training reaches exactly 169. Indeed, for **all 16 possible masked inputs**, the proposed function is simply `x | 240`. Replacing either learned parent separately with identity changes 220 or 112 of 256 table entries, but zero of the 16 applicable ones. The proposal is held and contributes no new map to the library.
+
+The probe now checks the distinct inputs seen in train and development before scoring test examples. Its fill reference preserves all bits that never change in training, then sets the other bits to their most frequent joint training value, breaking ties by smallest value. The check holds a candidate if it reproduces that reference on this support, if all its learned parents have zero individual effect there, or if the development gain over the strongest available reference is below two examples or one percentage point. Review status has no automatic effect on admission. A parent can affect a prediction without improving its accuracy.
+
+[Transfer scores, masked inputs and held proposal](../../tests/fixtures/forge_growth/v3/transfer.json)
+
+## Persistent generation and an independent font
+
+The next probe starts from all 15 two-stage experimental operators and the ten reusable binary rules. Its source is [Thomas Singer's `8x8.png` at commit `632d6bc`](https://github.com/tmssngr/8x8-bitmap-font/blob/632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3/8x8.png), [licensed OFL-1.1](https://github.com/tmssngr/8x8-bitmap-font/blob/632d6bc35d5a9c10055ba13fa0ad8fa427c95bc3/LICENSE.md) and pinned by SHA-256. The 96 source glyphs are exact maps rather than screenshots. Twenty maps equal a glyph already exposed in the two earlier font inputs and are removed. The remaining 76 are frozen by glyph, not patch, into 44 training, 16 development and 16 test glyphs. This produces 11 recovery or shift tasks; overlapping patches within a glyph remain descriptive.
+
+The winning search proposal tried 12,257 parent/rule combinations and restored the first missing pixel. Its learned parent matters on the applicable data: replacing `new/grid3/03` by identity changes 64 of all 512 outputs, including 43 of the 179 train/development inputs, and lowers development accuracy from 379 to 349 of 576. The candidate is also distinct from every inherited full truth table. It nevertheless loses decisively to a free empirical lookup selected on training data, so the generation is sealed with no admission.
+
+| Exact patches | Inherited parent | New candidate | Copy/fixed fill | Empirical lookup |
+| --- | ---: | ---: | ---: | ---: |
+| Development, 576 | 349 | 379 | 349 | **485** |
+| Test, 576 | 353 | 380 | 356 | **492** |
+
+[Sealed generation](../../tests/fixtures/forge_growth/v4/generation.json)
+
+A generation records its source identity, parent digest, complete proposal, test digest, admission list and its own digest. Re-entry independently evaluates the candidate on every domain input, rejects a full-table duplicate, verifies learned-parent ablations and refuses a changed table even if the envelope digest is recomputed. Held candidates are never installed. A reviewed recipe can explicitly admit a candidate and extend both vocabularies. A later probe can replay and inherit a checked generation, including one with an empty admission:
+
+```sh
+python3 -m tools.autonomy.forge_growth_replay probe \
+  --cache "$FORGE_GROWTH_CACHE" \
+  --generation tests/fixtures/forge_growth/v4/generation.json \
+  --extra next-independent-probes.json --out candidate.json
+```
+
+## Re-entry on a four-symbol genome stream
+
+We re-entered the sealed negative font generation, all 15 two-stage experimental operators and all ten reusable rules on a different kind of source: the versioned NCBI RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2). [NCBI's molecular-data policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) says that NCBI places no restrictions on use or distribution, while warning that original submitters may still assert rights. The repository stores no sequence copy. Fetch uses the official endpoint, pins the response and sequence digests, and records the accession. This is a finite symbol-stream test, not a biological or medical model.
+
+A/C/G/T map to 0/1/2/3. Three non-overlapping 8,195-symbol regions beginning at offsets 0, 10,000 and 20,000 are frozen as training, development and test. The gaps prevent a four-symbol window from crossing a split boundary. The probe tries four erasures and one- and two-step advances. It considered the inherited library and rules in 5,881 parent/rule evaluations. The only development-eligible map predicted a one-step advance. It is globally distinct from every inherited 256-input table. Replacing `p:rotate_left` or `p:reverse` by identity changes 252 or 192 of all inputs, so the proposal is not a syntactic parent reference.
+
+| Exact 4-symbol windows | Inherited parent | New candidate | Empirical input lookup |
+| --- | ---: | ---: | ---: |
+| Development, 8,191 | 2,088 | 2,420 | **2,651** |
+| Test, 8,191 | 2,302 | 2,406 | **2,682** |
+
+The candidate improves the inherited parent by 332 development and 104 test windows, but loses to the training-only lookup by 231 and 276. It is held and changes neither vocabulary. Rows overlap within each region, so these counts are descriptive. This exposed RefSeq is now regression data, not fresh future evidence. The result shows reusable search machinery, not sequence-analysis utility, outside demand or revenue.
+
+[Second sealed generation](../../tests/fixtures/forge_growth/v5/generation.json)
+
+## Generated check on two elementary cellular automata
+
+The next generation re-enters both sealed generations, all 15 two-stage operators and all ten reusable rules. It uses the public finite definitions of elementary cellular automata Rule 30 and Rule 110 rather than downloading another dataset. Each rule runs for 24 steps on a cyclic row of 256 cells. A fixed integer tag is expanded into a distinct 256-bit initial condition for each train, development and test split. Adjacent cells are packed into a four-symbol alphabet and then into cyclic four-symbol windows. The generator, seed expansion, split tags and packing are part of the replay record.
+
+The search evaluated 5,650 parent/rule combinations. Its only development-eligible proposal restores the second symbol using two previously learned operators, `residual/signal4/01` and `new/signal4/03`. It is distinct from every inherited truth table on the full 256-input domain. Replacing the first parent by identity changes 236 domain outputs and 44 of the 64 observed train/development inputs; development accuracy falls from 1,851 to 1,626 of 6,144. Replacing the second changes 112 domain outputs but only four observed inputs; development accuracy falls to 1,841.
+
+The generator also repeats the complete search after removing each selected parent. Without `residual/signal4/01`, the best remaining proposal reaches 1,841 development matches. Without `new/signal4/03`, another full truth table still reaches 1,851. Therefore the first parent has a ten-case search-level contribution, while the second affects the fixed proposal but is not indispensable to the best development score. This distinction is recorded rather than treating a syntactic reference as reusable evidence.
+
+| Exact four-symbol windows | Inherited parent | New candidate | Fixed fill | Empirical lookup |
+| --- | ---: | ---: | ---: | ---: |
+| Development, 6,144 | 1,529 | 1,851 | 1,841 | **2,095** |
+| Test, 6,144 | 1,562 | 1,833 | 1,828 | **2,025** |
+
+The candidate improves the inherited parent by 322 development and 271 test windows, but its five-case test advantage over fixed fill is small and it loses to the training-only lookup by 192. It is therefore held. The generation admits no map or rule and preserves the 336 grid / 163 signal library. Windows overlap within a cellular-automaton row, so the counts are descriptive rather than independent trials. This is a generated finite benchmark, not evidence of a cellular-automaton application, outside demand or revenue.
+
+[Third sealed generation](../../tests/fixtures/forge_growth/v6/generation.json)
+
+## Public finite algorithms and the cost of learning a known formula
+
+The fourth persistent probe re-enters all three preceding generations and compares the inherited
+grammar on three exact maps of the integers modulo 256: one Collatz step, binary Gray encoding and
+`x -> 5x+1`. The affine permutation `(73*i+19) mod 256` assigns every input exactly once to 96
+training, 80 development and 80 test rows. The split was fixed before search. These are generated
+formula values, so no copied dataset or uncertain license is involved.
+
+Search considered all three relations together and evaluated 3,920 parent/rule combinations. It
+selected the affine map. The proposal improves the inherited parent from 4 to 14 exact development
+rows and from 6 to 11 exact test rows. Removing either chosen parent and repeating the complete
+search reduces the best development result from 14 to 11, so both parents have a three-row
+search-level contribution. This is stronger reuse evidence than fixed-candidate ablation alone.
+
+| Exact affine-map rows | Inherited parent | New candidate | Direct formula |
+| --- | ---: | ---: | ---: |
+| Training, 96 | 3 | 19 | **96** |
+| Development, 80 | 4 | 14 | **80** |
+| Test, 80 | 6 | 11 | **80** |
+
+The direct formula needs no fitted examples or stored truth table; the candidate's materialized
+8-bit table needs 256 bytes before parent and rule storage. The support screen marks the candidate
+`review` because it is genuinely distinct and both parents matter, but the exact one-line baseline
+strictly dominates it in accuracy, storage and search cost. The generation therefore admits no map
+or rule. It is a reusable negative result: Forge can recombine parents toward an arithmetic relation,
+but this representation offers no practical reason to replace the known algorithm. There is no
+outside use, demand or revenue evidence.
+
+[Fourth sealed generation](../../tests/fixtures/forge_growth/v7/generation.json)
+
+## Re-entry with full evidence replay and handwriting from separate writers
+
+Explicit `--generation` re-entry now reruns the reviewed recipe for each checkpoint in chain
+order. It compares the entire record, including source identity, development gate, parent
+interventions, test scores and admission list, before installing anything for that generation.
+Review and admission decisions follow repository code. A JSON checkpoint cannot choose its own
+recipe or admission policy. The regression test changes an evaluation count and the admission
+list, recomputes the envelope digest, and verifies that replay rejects the change without altering
+the library. Existing generations reproduce byte-for-byte after canonical serialization.
+
+The fifth persistent probe tests erasure recovery on [UCI Optical Recognition of Handwritten
+Digits](https://doi.org/10.24432/C50P49), E. Alpaydin and C. Kaynak (1998), CC BY 4.0. Binarize the
+8×8 cell counts at 8, reserve every fifth official training row for development, and keep the
+official test writers separate. Exclude exact binary duplicates within and across splits and
+against the three earlier bitmap-font inputs. In each split, choose the 192 images with the
+smallest SHA-256 values of their binary bitmaps and take all 36 overlapping 3×3 patches. The
+repository stores data hashes, aggregate scores, and a derived rule and table. The official
+digit classes are unused.
+
+The inherited 15 operators and ten rules enter the search over nine erasure sites. After 8,444
+parent/rule evaluations the selected proposal restores the bottom-right pixel. It is distinct
+from the existing library and legacy frontier on all 512 possible inputs taken together.
+Swapping the learned parent for identity changes 128 outputs across the full domain and
+zero of 229 observed inputs. Removing it from the search produces a different full table with
+the same development score on the same task. Removing the other parent changes 112 observed
+outputs under identity substitution and leaves no qualifying proposal for the same task when
+the search is repeated. The whole-deck ablations can select a different missing site, so their
+scores describe selection across tasks.
+
+| Exact 3×3 patches | Inherited parent / fixed fill | New candidate | Empirical lookup |
+| --- | ---: | ---: | ---: |
+| Development, 6,912 | 4,106 | 4,355 | **5,315** |
+| Test, 6,912 | 4,083 | 4,363 | **5,225** |
+
+The candidate's 512-entry table takes 1,024 bytes as unsigned 16-bit values, before parent and
+rule storage. For this task a direct empirical majority lookup can store 256 prediction bits
+for the visible contexts in 32 bytes, with the same zero fallback for unseen contexts. It scores
+862 more held-out patches and needs no parent search. The proposal is held. The patch counts
+overlap within each image, and the cohort is now exposed. This benchmark supplies no evidence
+of outside adoption, demand or revenue.
+
+[Fifth sealed generation](../../tests/fixtures/forge_growth/v8/generation.json)
+
+## Classification by relabeling classes of bipartite graphs
+
+The sixth continuation replays all five earlier checkpoints and tries a different output
+representation: one label per 3×3 binary adjacency matrix. The label asks whether the two
+sets of three vertices can be paired along existing edges. Enumerating the six permutations and
+independently testing the seven nonempty row subsets by [Hall's condition](https://math.mit.edu/~goemans/18433S15/matching-notes.pdf)
+agree on all 512 matrices. No external dataset is copied.
+
+Row and column relabelings give 36 graph classes. Split their canonical representatives by
+SHA-256 into 18 training, nine development and nine test classes. Each class counts once.
+The split is defined before candidate fitting. For each inherited grid map, and for each
+inherited grid rule applied to a learned map and identity, Forge takes the minimum and maximum
+output bit count over each relabeling class. It learns a majority label per feature pair on
+training data and selects by development accuracy. Full 512-input label tables reduce 378
+constructions to 62 distinct behaviors. The selected table is distinct from the inherited
+operator tables and the exhaustive legacy word frontier through length eight.
+
+| Exact graph classes | Development, 9 | Test, 9 |
+| --- | ---: | ---: |
+| Inherited feature and rule | 9 | 5 |
+| Remove the selected parent and repeat search | 8 | 4 |
+| Remove the selected rule and repeat search | 9 | 6 |
+| Search with the original vocabulary only | 8 | 4 |
+| Training-only lookup | 7 | 4 |
+| No isolated vertex | 8 | 9 |
+| Exact matching | 9 | 9 |
+
+The map and rule named `new/grid3/01` are separate inputs to the construction.
+Removing the map changes 120 of 512 predictions after reselection and costs one development
+and one test class. Removing the rule changes 87 outputs but allows a tied alternative with
+one more correct test class. This establishes a contribution from the parent on this split
+and no accuracy advantage from that particular rule.
+
+The no-isolated-vertex shortcut misses 18 matrices overall. Direct matching handles all
+512, requires at most six permutation checks per input, and needs neither training nor a
+stored prediction table. The selected 64-byte packed label table remains experiment evidence
+only. The small test split is now exposed. No outside use, demand or revenue was verified.
+
+[Sixth sealed generation](../../tests/fixtures/forge_growth/v9/generation.json)
+
+## Transfer from matching classification to assignment edge filtering
+
+The seventh continuation consumes the re-derived 64-byte classifier from the immediately
+preceding checkpoint. For each present edge of a 4×4 assignment graph, delete its row and
+column and apply the 3×3 classifier to the remaining graph. Keep the edge if the classifier
+predicts a perfect matching. With an exact classifier this preserves precisely the edges
+that occur in at least one complete assignment, because a matching in the minor extends by
+adding the deleted edge. This is the balanced case of
+[all-different constraint filtering](https://cdn.aaai.org/AAAI/1994/AAAI94-055.pdf).
+
+The frozen classifier is reused without refitting. The larger inputs and edge-mask target
+are new. The minors are in the earlier 3×3 domain, whose evaluation cohort is already
+exposed. The 4×4 benchmark enumerates all graphs, including 27,713 without a matching.
+An independent exact oracle takes the union of all available permutation masks and
+agrees with exact cofactor filtering on all 65,536 inputs. Comparisons count errors
+over the 524,288 present edges. All four full-domain output tables are distinct.
+
+| Filter | Exact edge masks / 65,536 | Supported edges deleted | Unsupported edges kept |
+| --- | ---: | ---: | ---: |
+| Replayed classifier on each minor | 30,574 | 58,368 | 12,288 |
+| Remove classifier and keep every edge | 7,444 | 0 | 271,360 |
+| Keep edge when its minor has no isolated vertex | 53,284 | 0 | 18,432 |
+| Direct permutation enumeration | 65,536 | 0 | 0 |
+
+Removing the learned classifier changes 63,758 output masks. Its contribution includes
+both correct pruning and deletion of edges in valid assignments, which disqualifies it as
+an all-different filter. Checking for isolated vertices preserves all valid edges and
+produces 22,710 more exact masks. The learned method needs up to 16 minor encodings and
+table accesses per graph. The exact baseline checks 24 permutation masks without fitted
+parameters. These operation counts do not establish a runtime advantage.
+
+The prior classifier travels as verified checkpoint data. Replay re-derives its parent
+checkpoint and rejects a changed parent-table digest even when the outer record is
+re-digested. This finite study uses generated graphs. Outside adoption, demand and
+revenue remain unverified. The new generation holds the filter.
+
+[Seventh sealed generation](../../tests/fixtures/forge_growth/v10/generation.json)
+
+## Certified reuse in 5×5 assignment edge filtering
+
+The eighth continuation makes the held classifier usable as a feature in exact dispatch.
+Re-derive its 512 predictions from the inherited operators and rules, and compare its digest
+with the classifier used by the preceding edge-support checkpoint. Partition all 512
+possible 3×3 minors by edge count, absence of isolated vertices and the classifier's bit.
+For each bucket, use the label only when the independent Hall and permutation checks agree
+on a single value for every member. Mixed buckets fall back to exact permutation tests.
+Removing the classifier merges feature buckets. It reduces coverage from 386 to 377 inputs.
+The two partial tables differ on nine inputs, all of which switch from a certified value
+to exact fallback. Both completed functions produce the same exact output.
+
+The fresh larger benchmark uses 4,096 distinct generated 5×5 assignment graphs, sampled in
+four groups by deterministic SHA-256 thresholds. The probe checks each present edge via a
+4×4 cofactor. It branches on a shortest row of that cofactor and calls the 3×3 decision
+procedure on the resulting minors. An independent oracle unions the available 5×5 permutation
+masks. All four procedures match that oracle on all 4,096 graphs.
+
+| 3×3 decision procedure | Minor calls | Exact fallbacks | 3×3 permutation checks |
+| --- | ---: | ---: | ---: |
+| Certified parent feature | 32,723 | 5,400 | 20,298 |
+| Remove the parent feature and recertify | 32,723 | 5,823 | 21,290 |
+| Enumerate permutations on every minor | 32,723 | 32,723 | 100,245 |
+| Direct packed exact lookup | 32,723 | **0** | **0** |
+
+The parent saves 423 exact fallbacks relative to the same guard without the classifier.
+It costs 64 bytes of classifier payload plus 15 certified buckets and feature extraction.
+The exact 3×3 packed lookup costs 64 bytes and one lookup per minor. It also agrees with
+the independent 5×5 oracle and is the simpler reference at this size. Counts exclude
+feature and minor construction and do not measure runtime. For practical assignment
+models, [MiniZinc already exposes the all-different constraint](https://docs.minizinc.dev/en/stable/lib-globals-alldifferent.html).
+This generated cohort is now exposed. Replay refuses a changed certificate statistic
+even after recomputing the record digest. The checkpoint keeps the method and results
+as evidence, with an empty admission list. Adoption, demand and revenue remain unverified.
+
+[Eighth sealed generation](../../tests/fixtures/forge_growth/v11/generation.json)
+
+## Continue on this branch
+
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The eight sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+
+```sh
+python3 -m tools.autonomy.forge_growth_replay probe \
+  --cache "$FORGE_GROWTH_CACHE" \
+  --generation tests/fixtures/forge_growth/v4/generation.json \
+  --generation tests/fixtures/forge_growth/v5/generation.json \
+  --generation tests/fixtures/forge_growth/v6/generation.json \
+  --generation tests/fixtures/forge_growth/v7/generation.json \
+  --generation tests/fixtures/forge_growth/v8/generation.json \
+  --generation tests/fixtures/forge_growth/v9/generation.json \
+  --generation tests/fixtures/forge_growth/v10/generation.json \
+  --generation tests/fixtures/forge_growth/v11/generation.json \
+  --extra new-probes.json --out candidate.json
+```
+
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching and both edge-filtering cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+
+Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

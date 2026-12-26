@@ -1,0 +1,444 @@
+{
+  "history_tip": "64d2c0601e5ee2cc41240830302096e6007c7de34e3feb7b0d239db9a1d8d91e",
+  "scores": {
+    "glyph/advance-1": {
+      "learned": 83,
+      "lookup": 315,
+      "max_reference": 315,
+      "n": 540,
+      "roots": 83,
+      "simple": 187,
+      "simple_rule": {
+        "correct": 187,
+        "method": "persist"
+      },
+      "test_oracle_only": 221,
+      "train_champion_test": 221
+    },
+    "glyph/advance-2": {
+      "learned": 98,
+      "lookup": 168,
+      "max_reference": 168,
+      "n": 432,
+      "roots": 26,
+      "simple": 41,
+      "simple_rule": {
+        "correct": 41,
+        "method": "persist"
+      },
+      "test_oracle_only": 117,
+      "train_champion_test": 117
+    },
+    "glyph/recover-0": {
+      "learned": 340,
+      "lookup": 523,
+      "max_reference": 523,
+      "n": 648,
+      "roots": 321,
+      "simple": 444,
+      "simple_rule": {
+        "correct": 444,
+        "method": "copy-3"
+      },
+      "test_oracle_only": 321,
+      "train_champion_test": 321
+    },
+    "glyph/recover-1": {
+      "learned": 355,
+      "lookup": 518,
+      "max_reference": 518,
+      "n": 648,
+      "roots": 334,
+      "simple": 445,
+      "simple_rule": {
+        "correct": 445,
+        "method": "copy-4"
+      },
+      "test_oracle_only": 334,
+      "train_champion_test": 334
+    },
+    "glyph/recover-2": {
+      "learned": 398,
+      "lookup": 542,
+      "max_reference": 542,
+      "n": 648,
+      "roots": 404,
+      "simple": 472,
+      "simple_rule": {
+        "correct": 472,
+        "method": "copy-5"
+      },
+      "test_oracle_only": 404,
+      "train_champion_test": 404
+    },
+    "glyph/recover-3": {
+      "learned": 364,
+      "lookup": 535,
+      "max_reference": 535,
+      "n": 648,
+      "roots": 305,
+      "simple": 444,
+      "simple_rule": {
+        "correct": 444,
+        "method": "copy-0"
+      },
+      "test_oracle_only": 305,
+      "train_champion_test": 305
+    },
+    "glyph/recover-4": {
+      "learned": 315,
+      "lookup": 541,
+      "max_reference": 541,
+      "n": 648,
+      "roots": 315,
+      "simple": 445,
+      "simple_rule": {
+        "correct": 445,
+        "method": "copy-1"
+      },
+      "test_oracle_only": 315,
+      "train_champion_test": 315
+    },
+    "glyph/recover-5": {
+      "learned": 390,
+      "lookup": 528,
+      "max_reference": 528,
+      "n": 648,
+      "roots": 390,
+      "simple": 472,
+      "simple_rule": {
+        "correct": 472,
+        "method": "copy-2"
+      },
+      "test_oracle_only": 390,
+      "train_champion_test": 390
+    },
+    "glyph/recover-6": {
+      "learned": 345,
+      "lookup": 520,
+      "max_reference": 520,
+      "n": 648,
+      "roots": 345,
+      "simple": 454,
+      "simple_rule": {
+        "correct": 454,
+        "method": "copy-7"
+      },
+      "test_oracle_only": 345,
+      "train_champion_test": 345
+    },
+    "glyph/recover-7": {
+      "learned": 355,
+      "lookup": 541,
+      "max_reference": 541,
+      "n": 648,
+      "roots": 357,
+      "simple": 457,
+      "simple_rule": {
+        "correct": 457,
+        "method": "copy-8"
+      },
+      "test_oracle_only": 357,
+      "train_champion_test": 357
+    },
+    "glyph/recover-8": {
+      "learned": 422,
+      "lookup": 524,
+      "max_reference": 524,
+      "n": 648,
+      "roots": 422,
+      "simple": 454,
+      "simple_rule": {
+        "correct": 454,
+        "method": "copy-5"
+      },
+      "test_oracle_only": 422,
+      "train_champion_test": 422
+    },
+    "temp_max/advance-1": {
+      "learned": 272,
+      "lookup": 264,
+      "max_reference": 272,
+      "n": 361,
+      "roots": 223,
+      "simple": 272,
+      "simple_rule": {
+        "correct": 272,
+        "method": "persist"
+      },
+      "test_oracle_only": 223,
+      "train_champion_test": 223
+    },
+    "temp_max/advance-2": {
+      "learned": 210,
+      "lookup": 197,
+      "max_reference": 210,
+      "n": 360,
+      "roots": 160,
+      "simple": 210,
+      "simple_rule": {
+        "correct": 210,
+        "method": "persist"
+      },
+      "test_oracle_only": 160,
+      "train_champion_test": 160
+    },
+    "temp_max/recover-0": {
+      "learned": 272,
+      "lookup": 268,
+      "max_reference": 272,
+      "n": 362,
+      "roots": 48,
+      "simple": 272,
+      "simple_rule": {
+        "correct": 272,
+        "method": "copy-1"
+      },
+      "test_oracle_only": 169,
+      "train_champion_test": 169
+    },
+    "temp_max/recover-1": {
+      "learned": 272,
+      "lookup": 279,
+      "max_reference": 279,
+      "n": 362,
+      "roots": 48,
+      "simple": 272,
+      "simple_rule": {
+        "correct": 272,
+        "method": "copy-2"
+      },
+      "test_oracle_only": 169,
+      "train_champion_test": 169
+    },
+    "temp_max/recover-2": {
+      "learned": 272,
+      "lookup": 275,
+      "max_reference": 275,
+      "n": 362,
+      "roots": 48,
+      "simple": 272,
+      "simple_rule": {
+        "correct": 272,
+        "method": "copy-3"
+      },
+      "test_oracle_only": 169,
+      "train_champion_test": 169
+    },
+    "temp_max/recover-3": {
+      "learned": 272,
+      "lookup": 271,
+      "max_reference": 272,
+      "n": 362,
+      "roots": 48,
+      "simple": 272,
+      "simple_rule": {
+        "correct": 272,
+        "method": "copy-2"
+      },
+      "test_oracle_only": 169,
+      "train_champion_test": 169
+    },
+    "temp_min/advance-1": {
+      "learned": 258,
+      "lookup": 253,
+      "max_reference": 258,
+      "n": 361,
+      "roots": 192,
+      "simple": 258,
+      "simple_rule": {
+        "correct": 258,
+        "method": "persist"
+      },
+      "test_oracle_only": 192,
+      "train_champion_test": 192
+    },
+    "temp_min/advance-2": {
+      "learned": 192,
+      "lookup": 171,
+      "max_reference": 192,
+      "n": 360,
+      "roots": 130,
+      "simple": 192,
+      "simple_rule": {
+        "correct": 192,
+        "method": "persist"
+      },
+      "test_oracle_only": 130,
+      "train_champion_test": 130
+    },
+    "temp_min/recover-0": {
+      "learned": 259,
+      "lookup": 260,
+      "max_reference": 260,
+      "n": 362,
+      "roots": 64,
+      "simple": 259,
+      "simple_rule": {
+        "correct": 259,
+        "method": "copy-1"
+      },
+      "test_oracle_only": 153,
+      "train_champion_test": 153
+    },
+    "temp_min/recover-1": {
+      "learned": 259,
+      "lookup": 272,
+      "max_reference": 272,
+      "n": 362,
+      "roots": 64,
+      "simple": 259,
+      "simple_rule": {
+        "correct": 259,
+        "method": "copy-2"
+      },
+      "test_oracle_only": 153,
+      "train_champion_test": 153
+    },
+    "temp_min/recover-2": {
+      "learned": 259,
+      "lookup": 272,
+      "max_reference": 272,
+      "n": 362,
+      "roots": 64,
+      "simple": 259,
+      "simple_rule": {
+        "correct": 259,
+        "method": "copy-3"
+      },
+      "test_oracle_only": 153,
+      "train_champion_test": 153
+    },
+    "temp_min/recover-3": {
+      "learned": 259,
+      "lookup": 255,
+      "max_reference": 259,
+      "n": 362,
+      "roots": 64,
+      "simple": 259,
+      "simple_rule": {
+        "correct": 259,
+        "method": "copy-2"
+      },
+      "test_oracle_only": 153,
+      "train_champion_test": 153
+    },
+    "wind/advance-1": {
+      "learned": 131,
+      "lookup": 105,
+      "max_reference": 131,
+      "n": 361,
+      "roots": 111,
+      "simple": 131,
+      "simple_rule": {
+        "correct": 131,
+        "method": "persist"
+      },
+      "test_oracle_only": 111,
+      "train_champion_test": 111
+    },
+    "wind/advance-2": {
+      "learned": 50,
+      "lookup": 38,
+      "max_reference": 50,
+      "n": 360,
+      "roots": 46,
+      "simple": 50,
+      "simple_rule": {
+        "correct": 50,
+        "method": "persist"
+      },
+      "test_oracle_only": 46,
+      "train_champion_test": 46
+    },
+    "wind/recover-0": {
+      "learned": 130,
+      "lookup": 109,
+      "max_reference": 130,
+      "n": 362,
+      "roots": 79,
+      "simple": 130,
+      "simple_rule": {
+        "correct": 130,
+        "method": "copy-1"
+      },
+      "test_oracle_only": 79,
+      "train_champion_test": 79
+    },
+    "wind/recover-1": {
+      "learned": 130,
+      "lookup": 125,
+      "max_reference": 130,
+      "n": 362,
+      "roots": 78,
+      "simple": 130,
+      "simple_rule": {
+        "correct": 130,
+        "method": "copy-0"
+      },
+      "test_oracle_only": 78,
+      "train_champion_test": 78
+    },
+    "wind/recover-2": {
+      "learned": 131,
+      "lookup": 124,
+      "max_reference": 131,
+      "n": 362,
+      "roots": 78,
+      "simple": 131,
+      "simple_rule": {
+        "correct": 131,
+        "method": "copy-3"
+      },
+      "test_oracle_only": 78,
+      "train_champion_test": 78
+    },
+    "wind/recover-3": {
+      "learned": 131,
+      "lookup": 129,
+      "max_reference": 131,
+      "n": 362,
+      "roots": 77,
+      "simple": 131,
+      "simple_rule": {
+        "correct": 131,
+        "method": "copy-2"
+      },
+      "test_oracle_only": 77,
+      "train_champion_test": 77
+    }
+  },
+  "summary": {
+    "lookup": {
+      "loss": 16,
+      "tie": 0,
+      "win": 13
+    },
+    "max_reference": {
+      "loss": 16,
+      "tie": 13,
+      "win": 0
+    },
+    "roots": {
+      "loss": 2,
+      "tie": 5,
+      "win": 22
+    },
+    "simple": {
+      "loss": 10,
+      "tie": 18,
+      "win": 1
+    },
+    "test_oracle_only": {
+      "loss": 4,
+      "tie": 4,
+      "win": 21
+    },
+    "train_champion_test": {
+      "loss": 4,
+      "tie": 4,
+      "win": 21
+    }
+  },
+  "warning": "The per-task test oracle and max_reference use test labels. Diagnostics only."
+}
