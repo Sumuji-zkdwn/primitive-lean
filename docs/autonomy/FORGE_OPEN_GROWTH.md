@@ -8,15 +8,15 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 
 ```sh
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
-python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --with-shared-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
 ```
 
-The fetch step retrieves five immutable data files, plus New York data with `--with-city`, an independently authored bitmap with `--with-retro`, one versioned NCBI RefSeq with `--with-genome`, and the official UCI digit splits with `--with-digits`. It checks every SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. The FASTA parser requires accession NC_045512.2, exactly 29,903 A/C/G/T symbols and a second sequence-only digest. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
+The fetch step retrieves five immutable data files, plus New York data with `--with-city`, an independently authored bitmap with `--with-retro`, one versioned NCBI RefSeq with `--with-genome`, the official UCI digit splits with `--with-digits`, and the Project Euler Sudoku snapshot with `--with-shared-support`. It checks every SHA-256 before saving. To run offline, put the matching files listed in [the fetch manifest](../../tools/autonomy/forge_growth_replay.py) in a single cache directory. The C headers are read as bitmap numbers. They are never compiled. The pinned retro PNG is decoded by a bounded standard-library reader; it accepts only the exact 128 x 48, two-bit indexed layout and verifies every chunk CRC. The FASTA parser requires accession NC_045512.2, exactly 29,903 A/C/G/T symbols and a second sequence-only digest. No token, API key, database, paid model or image package is used. Replay verifies every receipt and all output snapshots. The comparative audit is a separate command.
 
 ## Roots and experimental boundary
 
@@ -355,9 +355,52 @@ generation records the compiler experiment with an empty admission list.
 
 [Ninth sealed generation](../../tests/fixtures/forge_growth/v12/generation.json)
 
+## Shared cofactor states on published Sudoku boards
+
+The tenth continuation replays the lazy dispatch from the previous checkpoint.
+It uses a single exact feasibility cache per Sudoku unit across all forced edges.
+Before a lookup it removes unavailable digits from each row and sorts the remaining
+row masks, retaining the available digit set in the key. Neither a deleted digit
+nor the original row order changes whether a perfect matching exists. The support
+calculation still attaches each answer to the original candidate edge.
+
+The held policy was run on the [published Project Euler #96 input](https://projecteuler.net/problem=96).
+The pinned file has 50 indexed boards, with the same grid at positions 09 and 41.
+After removing that duplicate, all variants agree with the independent suffix-DP
+oracle on 1,323 units from 49 boards. They remove 2,742 of 26,226 candidate
+occurrences. The exhaustive test also compares the new support calculation with
+the union of matching permutation masks on every 4×4 bipartite graph, including
+infeasible ones. The published boards are fetched separately and are now exposed
+regression data. The record stores their source digest and aggregate results.
+
+| Variant | 3×3 calls | Parent reads | Exact fallbacks | Permutation checks |
+| --- | ---: | ---: | ---: | ---: |
+| Prior lazy dispatch | 32,662 | 4,488 | 5,547 | 22,383 |
+| Shared states, lazy dispatch | 15,924 | 2,314 | 2,809 | 9,288 |
+| Shared states, parent removed | 15,924 | 0 | 3,163 | 9,890 |
+| Prior packed exact lookup | 32,662 | 0 | 0 | 0 |
+| Shared states, packed exact lookup | 15,924 | 0 | 0 | 0 |
+
+Shared states reduce calls to the 3×3 decision procedure by 51.2%. Each shared
+variant has 14,495 cache hits and 66,377 misses, with at most 360 entries alive
+within one unit. Reusing the parent saves 354 exact fallbacks within the shared
+search, at the cost of 2,314 parent reads. Its partial table differs from the
+parent-removed route on nine of 512 inputs. Both complete to the same table as
+the packed 64-byte exact lookup. The lookup remains the simpler decision procedure,
+and the counts do not measure wall-clock speed or total memory. This describes
+local unit filtering. Full Sudoku solvers such as the
+[OR-Tools CP-SAT example](https://github.com/google/or-tools/blob/stable/examples/python/sudoku_sat.py)
+can handle the whole puzzle. Outside use, demand and revenue remain unverified.
+
+Replay verifies the previous dispatch table, refuses a modified input snapshot and
+recomputes the checkpoint so that re-digesting a modified result cannot validate it.
+The generation records the composition and keeps the admission list empty.
+
+[Tenth sealed generation](../../tests/fixtures/forge_growth/v13/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The nine sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The ten sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -371,6 +414,7 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v10/generation.json \
   --generation tests/fixtures/forge_growth/v11/generation.json \
   --generation tests/fixtures/forge_growth/v12/generation.json \
+  --generation tests/fixtures/forge_growth/v13/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 

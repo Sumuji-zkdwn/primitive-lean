@@ -107,11 +107,11 @@ def cofactor_support(rows, missing, match3):
                  for row, choices in enumerate(rows))
 
 
-def experiment(parent, evidence):
+def prepare_dispatch(parent):
     prior = int(parent["output_bits_hex"], 16)
     gf.require(0 <= prior < (1 << matching.N)
                and gf.digest(tuple((prior >> x) & 1 for x in range(matching.N)))
-               == parent["table_sha256"] == evidence["parent_classifier_sha256"],
+               == parent["table_sha256"],
                "inherited classifier identity")
     labels = tuple(matching.labels(x) for x in range(matching.N))
     packed = int(matching.encoded(labels), 16)
@@ -149,15 +149,27 @@ def experiment(parent, evidence):
             before = stats["fallbacks"]
             gf.require(decision(graph, solver, stats) == expected, "exact minor dispatch")
             flags.append(None if stats["fallbacks"] != before else expected)
-        if solver in ("eager", "parent_removed"):
-            original = "certified_parent" if solver == "eager" else solver
-            gf.require(gf.digest(flags) == evidence["certification"]["partial_table_sha256"][original],
-                       "inherited partial certificate identity")
         routes[solver] = dict(stats, partial_sha256=gf.digest(flags))
         distinct_partial.add(tuple(flags))
     gf.require(routes["eager"]["partial_sha256"] == routes["lazy"]["partial_sha256"],
                "lazy dispatch changed the full-domain fallback behavior")
 
+    domain = {"inputs": matching.N, "distinct_partial_tables": len(distinct_partial),
+              "distinct_completed_tables": 1, "routes": routes,
+              "base_keys": len(base), "deferred_keys": len(deferred),
+              "deferred_entries": sum(map(len, deferred.values()))}
+    return decision, domain
+
+
+def experiment(parent, evidence):
+    decision, domain = prepare_dispatch(parent)
+    gf.require(parent["table_sha256"] == evidence["parent_classifier_sha256"],
+               "inherited classifier identity")
+    for solver, original in (("eager", "certified_parent"), ("parent_removed", "parent_removed")):
+        gf.require(domain["routes"][solver]["partial_sha256"]
+                   == evidence["certification"]["partial_table_sha256"][original],
+                   "inherited partial certificate identity")
+    solvers = tuple(domain["routes"])
     boards = {str(clues): [sudoku_board(seed, clues) for seed in range(16 * group, 16 * (group + 1))]
               for group, clues in enumerate(CLUES)}
     gf.require(len({board for group in boards.values() for board in group}) == 64,
@@ -189,10 +201,7 @@ def experiment(parent, evidence):
             "units_per_board": len(UNITS),
         },
         "parent_classifier_sha256": parent["table_sha256"],
-        "minor_domain": {"inputs": matching.N, "distinct_partial_tables": len(distinct_partial),
-                         "distinct_completed_tables": 1, "routes": routes,
-                         "base_keys": len(base), "deferred_keys": len(deferred),
-                         "deferred_entries": sum(map(len, deferred.values()))},
+        "minor_domain": domain,
         "counts": counts,
         "resources": {"parent_payload_bytes": matching.N // 8,
                       "exact_lookup_payload_bytes": matching.N // 8,

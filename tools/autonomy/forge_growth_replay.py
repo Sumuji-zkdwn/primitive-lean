@@ -10,6 +10,7 @@ from tools.autonomy import forge_growth as growth, forge_growth_matching as matc
 from tools.autonomy import forge_growth_certified_support as certified_support
 from tools.autonomy import forge_growth_edge_support as edge_support
 from tools.autonomy import forge_growth_lazy_support as lazy_support
+from tools.autonomy import forge_growth_shared_support as shared_support
 from tools.autonomy import forge_probes as probes, forge_growth_screen as screen
 from tools.autonomy import forge_recombination as rc
 from tools.autonomy import forge_residual as residual
@@ -30,7 +31,7 @@ GENOME_URL = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
               "db=nuccore&id=NC_045512.2&rettype=fasta&retmode=text")
 
 
-def fetch(cache, city=False, retro=False, genome=False, digits=False):
+def fetch(cache, city=False, retro=False, genome=False, digits=False, sudoku=False):
     gf.require(not cache.exists() and not cache.is_symlink(), "use a new cache directory")
     blobs = {}
     files = dict(FILES)
@@ -44,6 +45,8 @@ def fetch(cache, city=False, retro=False, genome=False, digits=False):
     if digits:
         for name, (_, digest) in screen.DIGITS_FILES.items():
             files[name] = (None, screen.DIGITS_URL + name, digest)
+    if sudoku:
+        files[shared_support.FILE] = (None, shared_support.URL, shared_support.DIGEST)
     for name, (prefix, remote, expected) in files.items():
         url = remote if prefix is None else "https://raw.githubusercontent.com/" + prefix + remote
         limit = screen.DIGITS_FILES.get(name, (500000, None))[0]
@@ -295,6 +298,17 @@ def lazy_support_generation(lib, rules, tip, previous):
     return seal_generation(probe, source)
 
 
+def shared_support_generation(cache, lib, rules, tip, previous):
+    gf.require(previous is not None and previous["digest"] == tip
+               and "lazy_support" in previous["probe"], "need the replayed lazy dispatch checkpoint")
+    winner = matching.experiment(lib, rules)["winner"]
+    result = shared_support.experiment(cache / shared_support.FILE, winner,
+                                       previous["probe"]["lazy_support"])
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "shared_support": result}
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: retro_generation(cache, lib, rules, tip),
     lambda cache, lib, rules, tip, previous: genome_generation(cache, lib, rules, tip),
@@ -305,6 +319,7 @@ GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: edge_support_generation(tip, previous),
     lambda cache, lib, rules, tip, previous: certified_support_generation(lib, rules, tip, previous),
     lambda cache, lib, rules, tip, previous: lazy_support_generation(lib, rules, tip, previous),
+    shared_support_generation,
 )
 
 
@@ -336,12 +351,13 @@ def main():
     p.add_argument("--with-edge-support", action="store_true", help="include assignment edge filtering")
     p.add_argument("--with-certified-support", action="store_true", help="include certified assignment filtering")
     p.add_argument("--with-lazy-support", action="store_true", help="include lazy dispatch on Sudoku units")
+    p.add_argument("--with-shared-support", action="store_true", help="include shared cofactor states on public Sudoku")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
     gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
                     or args.with_algorithms or args.with_digits or args.with_matching or args.with_edge_support
-                    or args.with_certified_support or args.with_lazy_support)
+                    or args.with_certified_support or args.with_lazy_support or args.with_shared_support)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -358,11 +374,13 @@ def main():
                "certified support replay requires the edge-support generation")
     gf.require(not args.with_lazy_support or (args.action == "verify" and args.with_certified_support),
                "lazy dispatch replay requires the certified support generation")
+    gf.require(not args.with_shared_support or args.action == "fetch" or args.with_lazy_support,
+               "shared cofactor replay requires the lazy dispatch generation")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
         gf.require(not args.generation, "fetch has no generation")
-        fetch(args.cache, args.with_city, args.with_retro, args.with_genome, args.with_digits)
+        fetch(args.cache, args.with_city, args.with_retro, args.with_genome, args.with_digits, args.with_shared_support)
         return
     if args.action == "probe":
         gf.require(args.extra and args.out and not args.out.exists() and not args.out.is_symlink(),
@@ -389,7 +407,7 @@ def main():
         previous = None
         selected = (args.with_retro, args.with_genome, args.with_eca, args.with_algorithms,
                     args.with_digits, args.with_matching, args.with_edge_support, args.with_certified_support,
-                    args.with_lazy_support)
+                    args.with_lazy_support, args.with_shared_support)
         for index, include in enumerate(selected):
             if not include:
                 continue

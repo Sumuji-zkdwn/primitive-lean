@@ -1,0 +1,112 @@
+{
+  "admitted": [],
+  "digest": "3f7c28f22c980110e6ff5252014e92f1ff003c6d393a3e8b253c39fd91af139c",
+  "parent": "d0247cf774800e432f930fc587844c13b86c302b64f9eb8a4f934e47500ac629",
+  "probe": {
+    "proposal": {
+      "decisions": [],
+      "parent": "d0247cf774800e432f930fc587844c13b86c302b64f9eb8a4f934e47500ac629"
+    },
+    "shared_support": {
+      "minor_domain": {
+        "base_keys": 12,
+        "deferred_entries": 1,
+        "deferred_keys": 1,
+        "distinct_completed_tables": 1,
+        "distinct_partial_tables": 3,
+        "inputs": 512,
+        "routes": {
+          "eager": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 512,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "lazy": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 90,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "packed": {
+            "fallbacks": 0,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "cca6b40315a60e99cfccf027ea8e1839162a4c54a40e8feb990d43458935c964",
+            "permutation_checks": 0
+          },
+          "parent_removed": {
+            "fallbacks": 135,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d",
+            "permutation_checks": 508
+          }
+        }
+      },
+      "oracle_states": 61816,
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621",
+      "present_edges": 26226,
+      "solvers": {
+        "prior_lazy": {
+          "exact_units": 1323,
+          "fallbacks": 5547,
+          "minor_calls": 32662,
+          "parent_reads": 4488,
+          "permutation_checks": 22383
+        },
+        "prior_packed": {
+          "exact_units": 1323,
+          "fallbacks": 0,
+          "minor_calls": 32662,
+          "parent_reads": 0,
+          "permutation_checks": 0
+        },
+        "shared_lazy": {
+          "cache_hits": 14495,
+          "cache_misses": 66377,
+          "exact_units": 1323,
+          "fallbacks": 2809,
+          "max_unit_cache_entries": 360,
+          "minor_calls": 15924,
+          "parent_reads": 2314,
+          "permutation_checks": 9288
+        },
+        "shared_packed": {
+          "cache_hits": 14495,
+          "cache_misses": 66377,
+          "exact_units": 1323,
+          "fallbacks": 0,
+          "max_unit_cache_entries": 360,
+          "minor_calls": 15924,
+          "parent_reads": 0,
+          "permutation_checks": 0
+        },
+        "shared_parent_removed": {
+          "cache_hits": 14495,
+          "cache_misses": 66377,
+          "exact_units": 1323,
+          "fallbacks": 3163,
+          "max_unit_cache_entries": 360,
+          "minor_calls": 15924,
+          "parent_reads": 0,
+          "permutation_checks": 9890
+        }
+      },
+      "support_sha256": "314677c9c1082e3bcfead9a0ec9b4feb917c4de124b86c15b8be97b6ee4e35a7",
+      "supported_edges": 23484,
+      "units": 1323
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "distinct_boards": 49,
+    "indexed_boards": 50,
+    "reference": "https://projecteuler.net/problem=96",
+    "sha256": "86a5f925807f8a0b9f96bb2924c779b2ce23df4ab0b5a93da78ba94c146b4ecb",
+    "snapshot": "https://projecteuler.net/resources/documents/0096_sudoku.txt",
+    "units_per_board": 27
+  }
+}

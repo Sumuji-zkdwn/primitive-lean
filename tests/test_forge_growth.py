@@ -1,3 +1,4 @@
+from collections import Counter
 from copy import deepcopy
 from itertools import product
 import json
@@ -432,6 +433,25 @@ class TestSupportScreen(unittest.TestCase):
         self.assertEqual((candidate, lookup), (4363, 5225))
 
 
+    def test_shared_support_on_every_four_by_four_graph(self):
+        from itertools import permutations
+        from tools.autonomy import forge_growth_matching as matching
+        from tools.autonomy import forge_growth_shared_support as shared
+
+        permutations4 = [sum(1 << (4 * row + col) for row, col in enumerate(order))
+                         for order in permutations(range(4))]
+        stats = Counter()
+        labels = tuple(map(matching.labels, range(512)))
+        for graph in range(1 << 16):
+            union = 0
+            for mask in permutations4:
+                if graph & mask == mask:
+                    union |= mask
+            rows = tuple((graph >> (4 * row)) & 15 for row in range(4))
+            expected = tuple((union >> (4 * row)) & 15 for row in range(4))
+            self.assertEqual(shared.shared_support(rows, 15, labels.__getitem__, stats), expected)
+        self.assertGreater(stats["cache_hits"], 0)
+
     @needs_data
     @needs_retro
     @needs_genome
@@ -498,6 +518,29 @@ class TestSupportScreen(unittest.TestCase):
             self.assertEqual(sum(row["exact_units"] for row in results), 1728)
             self.assertEqual(sum(row["parent_reads"] for row in results), parent_reads)
             self.assertEqual(sum(row["fallbacks"] for row in results), fallbacks)
+        if (CACHE / "0096_sudoku.txt").is_file():
+            from tools.autonomy import forge_growth_shared_support as shared
+
+            shared_path = BASE.parent / "v13/generation.json"
+            shared_tip, checkpoint = runner.replay_generation(CACHE, shared_path, lib, rules, lazy_tip, 9, lazy)
+            self.assertEqual(shared_tip, checkpoint["digest"])
+            self.assertEqual(checkpoint["admitted"], [])
+            result_shared = checkpoint["probe"]["shared_support"]
+            self.assertEqual(result_shared["units"], 1323)
+            scores = result_shared["solvers"]
+            self.assertLess(scores["shared_lazy"]["minor_calls"], scores["prior_lazy"]["minor_calls"])
+            self.assertLess(scores["shared_lazy"]["fallbacks"], scores["shared_parent_removed"]["fallbacks"])
+            result_shared["support_sha256"] = "0" * 64
+            checkpoint["digest"] = gf.digest({k: v for k, v in checkpoint.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(checkpoint))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, lazy_tip, 9, lazy)
+                path.write_bytes((CACHE / shared.FILE).read_bytes() + b"0")
+                with self.assertRaisesRegex(ValueError, "snapshot mismatch"):
+                    shared.read_boards(path)
+
         routes["lazy"]["partial_sha256"] = "0" * 64
         lazy["digest"] = gf.digest({k: v for k, v in lazy.items() if k != "digest"})
         with TemporaryDirectory() as td:
