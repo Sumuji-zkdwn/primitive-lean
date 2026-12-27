@@ -1,0 +1,211 @@
+{
+  "admitted": [],
+  "digest": "d0247cf774800e432f930fc587844c13b86c302b64f9eb8a4f934e47500ac629",
+  "parent": "249b1c275127ed8145f9919b4c731077564342c7c2d94466d7b19248a2c34a02",
+  "probe": {
+    "lazy_support": {
+      "counts": {
+        "24": {
+          "oracle_states": 36613,
+          "present_edges": 11757,
+          "solvers": {
+            "eager": {
+              "exact_units": 432,
+              "fallbacks": 1303,
+              "minor_calls": 17827,
+              "parent_reads": 17827,
+              "permutation_checks": 5844
+            },
+            "lazy": {
+              "exact_units": 432,
+              "fallbacks": 1303,
+              "minor_calls": 17827,
+              "parent_reads": 1144,
+              "permutation_checks": 5844
+            },
+            "packed": {
+              "exact_units": 432,
+              "fallbacks": 0,
+              "minor_calls": 17827,
+              "parent_reads": 0,
+              "permutation_checks": 0
+            },
+            "parent_removed": {
+              "exact_units": 432,
+              "fallbacks": 1487,
+              "minor_calls": 17827,
+              "parent_reads": 0,
+              "permutation_checks": 6324
+            }
+          },
+          "supported_edges": 11357,
+          "units": 432
+        },
+        "32": {
+          "oracle_states": 16591,
+          "present_edges": 7641,
+          "solvers": {
+            "eager": {
+              "exact_units": 432,
+              "fallbacks": 1423,
+              "minor_calls": 9691,
+              "parent_reads": 9691,
+              "permutation_checks": 5604
+            },
+            "lazy": {
+              "exact_units": 432,
+              "fallbacks": 1423,
+              "minor_calls": 9691,
+              "parent_reads": 1291,
+              "permutation_checks": 5604
+            },
+            "packed": {
+              "exact_units": 432,
+              "fallbacks": 0,
+              "minor_calls": 9691,
+              "parent_reads": 0,
+              "permutation_checks": 0
+            },
+            "parent_removed": {
+              "exact_units": 432,
+              "fallbacks": 1692,
+              "minor_calls": 9691,
+              "parent_reads": 0,
+              "permutation_checks": 6309
+            }
+          },
+          "supported_edges": 6868,
+          "units": 432
+        },
+        "40": {
+          "oracle_states": 7093,
+          "present_edges": 4848,
+          "solvers": {
+            "eager": {
+              "exact_units": 432,
+              "fallbacks": 1383,
+              "minor_calls": 4434,
+              "parent_reads": 4434,
+              "permutation_checks": 5164
+            },
+            "lazy": {
+              "exact_units": 432,
+              "fallbacks": 1383,
+              "minor_calls": 4434,
+              "parent_reads": 995,
+              "permutation_checks": 5164
+            },
+            "packed": {
+              "exact_units": 432,
+              "fallbacks": 0,
+              "minor_calls": 4434,
+              "parent_reads": 0,
+              "permutation_checks": 0
+            },
+            "parent_removed": {
+              "exact_units": 432,
+              "fallbacks": 1589,
+              "minor_calls": 4434,
+              "parent_reads": 0,
+              "permutation_checks": 5668
+            }
+          },
+          "supported_edges": 3805,
+          "units": 432
+        },
+        "48": {
+          "oracle_states": 3276,
+          "present_edges": 2925,
+          "solvers": {
+            "eager": {
+              "exact_units": 432,
+              "fallbacks": 870,
+              "minor_calls": 2095,
+              "parent_reads": 2095,
+              "permutation_checks": 3155
+            },
+            "lazy": {
+              "exact_units": 432,
+              "fallbacks": 870,
+              "minor_calls": 2095,
+              "parent_reads": 509,
+              "permutation_checks": 3155
+            },
+            "packed": {
+              "exact_units": 432,
+              "fallbacks": 0,
+              "minor_calls": 2095,
+              "parent_reads": 0,
+              "permutation_checks": 0
+            },
+            "parent_removed": {
+              "exact_units": 432,
+              "fallbacks": 963,
+              "minor_calls": 2095,
+              "parent_reads": 0,
+              "permutation_checks": 3391
+            }
+          },
+          "supported_edges": 2147,
+          "units": 432
+        }
+      },
+      "minor_domain": {
+        "base_keys": 12,
+        "deferred_entries": 1,
+        "deferred_keys": 1,
+        "distinct_completed_tables": 1,
+        "distinct_partial_tables": 3,
+        "inputs": 512,
+        "routes": {
+          "eager": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 512,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "lazy": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 90,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "packed": {
+            "fallbacks": 0,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "cca6b40315a60e99cfccf027ea8e1839162a4c54a40e8feb990d43458935c964",
+            "permutation_checks": 0
+          },
+          "parent_removed": {
+            "fallbacks": 135,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d",
+            "permutation_checks": 508
+          }
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621",
+      "resources": {
+        "exact_lookup_payload_bytes": 64,
+        "oracle_fitted_payload_bytes": 0,
+        "parent_payload_bytes": 64
+      }
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "249b1c275127ed8145f9919b4c731077564342c7c2d94466d7b19248a2c34a02"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "boards_per_clue_count": 16,
+    "cohort_sha256": "73b7762afe17c7d1610a972248952d13cfc584b09db10758590c0f4c8c5cbd66",
+    "family": "all-different candidate filtering in generated 9x9 Sudoku",
+    "reference": "https://projecteuler.net/problem=96",
+    "units_per_board": 27
+  }
+}

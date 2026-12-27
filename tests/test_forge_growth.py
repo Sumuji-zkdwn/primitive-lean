@@ -482,6 +482,30 @@ class TestSupportScreen(unittest.TestCase):
             self.assertEqual(sum(row["exact_masks"] for row in scores), 4096)
             self.assertEqual(sum(row["fallbacks"] for row in scores), fallbacks)
 
+        lazy_path = BASE.parent / "v12/generation.json"
+        lazy_tip, lazy = runner.replay_generation(CACHE, lazy_path, lib, rules, certified_tip, 8, certified)
+        self.assertEqual(lazy_tip, lazy["digest"])
+        self.assertEqual(lazy["admitted"], [])
+        result_lazy = lazy["probe"]["lazy_support"]
+        routes = result_lazy["minor_domain"]["routes"]
+        self.assertEqual(routes["lazy"]["partial_sha256"], routes["eager"]["partial_sha256"])
+        self.assertEqual(routes["lazy"]["parent_reads"], 90)
+        self.assertEqual(routes["lazy"]["fallbacks"], 126)
+        self.assertEqual(routes["parent_removed"]["fallbacks"], 135)
+        for name, parent_reads, fallbacks in [("eager", 34047, 4979), ("lazy", 3939, 4979),
+                                                ("parent_removed", 0, 5731), ("packed", 0, 0)]:
+            results = [group["solvers"][name] for group in result_lazy["counts"].values()]
+            self.assertEqual(sum(row["exact_units"] for row in results), 1728)
+            self.assertEqual(sum(row["parent_reads"] for row in results), parent_reads)
+            self.assertEqual(sum(row["fallbacks"] for row in results), fallbacks)
+        routes["lazy"]["partial_sha256"] = "0" * 64
+        lazy["digest"] = gf.digest({k: v for k, v in lazy.items() if k != "digest"})
+        with TemporaryDirectory() as td:
+            path = Path(td) / "generation.json"
+            path.write_text(json.dumps(lazy))
+            with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                runner.replay_generation(CACHE, path, lib, rules, certified_tip, 8, certified)
+
         evidence["certification"]["changed_routes"] = 0
         certified["digest"] = gf.digest({k: v for k, v in certified.items() if k != "digest"})
         with TemporaryDirectory() as td:

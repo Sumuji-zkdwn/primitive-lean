@@ -313,9 +313,51 @@ as evidence, with an empty admission list. Adoption, demand and revenue remain u
 
 [Eighth sealed generation](../../tests/fixtures/forge_growth/v11/generation.json)
 
+## Lazy certified dispatch on Sudoku units
+
+The ninth continuation re-derives the inherited classifier and checks both partial table
+digests from the preceding checkpoint. A compiler drops parent reads when the cheaper
+features already decide a bucket or when neither parent output can decide it. Only one
+base key and one parent value survive as a deferred certificate. Across all 512 inputs,
+eager and lazy dispatch have the same partial table and 126 fallbacks. Lazy dispatch reads
+the parent on 90 inputs instead of 512. Removing the parent changes nine routes from
+certified to fallback. The four policies have three distinct partial tables and the same
+completed exact table.
+
+The new workload is local candidate filtering for [Sudoku](https://projecteuler.net/problem=96).
+The recipe generates 64 completed boards by deterministic backtracking, masks cells at four
+clue counts, then derives candidates from the givens. It uses no published puzzle files. It
+checks each of the 27 units per board separately. A candidate survives if it belongs to a
+complete assignment for that unit. The independent oracle builds the union of feasible
+assignments with suffix dynamic programming. All four cofactor variants agree with it on
+all 1,728 unit masks and remove 2,994 of 27,171 candidate occurrences.
+
+| Cofactor variant | 3×3 calls | Parent reads | Exact fallbacks | 3×3 permutation checks |
+| --- | ---: | ---: | ---: | ---: |
+| Eager certified parent | 34,047 | 34,047 | 4,979 | 19,767 |
+| Lazy certified parent | 34,047 | 3,939 | 4,979 | 19,767 |
+| Parent removed | 34,047 | 0 | 5,731 | 21,692 |
+| Packed exact lookup | 34,047 | 0 | 0 | 0 |
+
+Lazy dispatch skips 30,108 parent reads without changing a result or a fallback.
+Compared to parent removal it trades 3,939 parent reads for 752 fewer fallbacks and
+1,925 fewer permutation checks. These counts exclude common minor construction and
+do not establish a speedup. The exact lookup uses the same 64-byte table payload as the
+parent, plus no feature buckets. The suffix oracle uses no trained payload and visits
+63,573 cached states across the benchmark. These are different work units and cannot
+be compared as wall-clock costs. Standard free solvers expose the same constraint
+directly, as in the [OR-Tools Sudoku example](https://github.com/google/or-tools/blob/stable/examples/python/sudoku_sat.py).
+
+These boards can have multiple completions and their units share givens. This measures
+local filtering on an exposed cohort. Full solving, outside use, demand and revenue
+remain unverified. Replay rejects re-digested changes to the dispatch evidence. The
+generation records the compiler experiment with an empty admission list.
+
+[Ninth sealed generation](../../tests/fixtures/forge_growth/v12/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The eight sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The nine sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -328,9 +370,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v9/generation.json \
   --generation tests/fixtures/forge_growth/v10/generation.json \
   --generation tests/fixtures/forge_growth/v11/generation.json \
+  --generation tests/fixtures/forge_growth/v12/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching and both edge-filtering cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering and Sudoku cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.
