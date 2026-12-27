@@ -452,6 +452,44 @@ class TestSupportScreen(unittest.TestCase):
             self.assertEqual(shared.shared_support(rows, 15, labels.__getitem__, stats), expected)
         self.assertGreater(stats["cache_hits"], 0)
 
+    def test_deletion_only_support_on_every_three_by_three_transition(self):
+        from itertools import permutations
+        from tools.autonomy import forge_growth_incremental_support as incremental
+
+        patterns = [sum(1 << (3 * row + col) for row, col in enumerate(order))
+                    for order in permutations(range(3))]
+        rows_by_graph = [tuple((graph >> (3 * row)) & 7 for row in range(3))
+                         for graph in range(512)]
+        exact = []
+        for graph in range(512):
+            union = 0
+            for pattern in patterns:
+                if graph & pattern == pattern:
+                    union |= pattern
+            exact.append(rows_by_graph[union])
+
+        stats = Counter()
+
+        def solve(rows):
+            return incremental.alternating_support(rows, 7, stats)
+
+        checked = 0
+        for original, previous in enumerate(rows_by_graph):
+            self.assertEqual(solve(previous), exact[original])
+            smaller = original
+            while True:
+                self.assertEqual(incremental.narrow_support(rows_by_graph[smaller], previous,
+                                                            exact[original], solve, stats), exact[smaller])
+                checked += 1
+                if not smaller:
+                    break
+                smaller = (smaller - 1) & original
+        self.assertEqual(checked, 3 ** 9)
+        self.assertGreater(stats["reused_support"], 0)
+        self.assertGreater(stats["empty_row_shortcuts"], 0)
+        with self.assertRaisesRegex(ValueError, "requires edge deletions"):
+            incremental.narrow_support((3, 2), (1, 2), (1, 2), solve, stats)
+
     @needs_data
     @needs_retro
     @needs_genome
@@ -530,6 +568,26 @@ class TestSupportScreen(unittest.TestCase):
             scores = result_shared["solvers"]
             self.assertLess(scores["shared_lazy"]["minor_calls"], scores["prior_lazy"]["minor_calls"])
             self.assertLess(scores["shared_lazy"]["fallbacks"], scores["shared_parent_removed"]["fallbacks"])
+            incremental_path = BASE.parent / "v14/generation.json"
+            incremental_tip, transferred = runner.replay_generation(
+                CACHE, incremental_path, lib, rules, shared_tip, 10, checkpoint)
+            self.assertEqual(incremental_tip, transferred["digest"])
+            self.assertEqual(transferred["admitted"], [])
+            cohorts = transferred["probe"]["incremental_support"]["cohorts"]
+            for cohort in cohorts.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertGreater(cohort["distinct_infeasible_graphs"], 0)
+                self.assertLess(solvers["incremental_lazy"]["edges_sent_to_solver"],
+                                solvers["shared_lazy"]["edges_sent_to_solver"])
+            cohorts["8"]["solvers"]["incremental_lazy"]["minor_calls"] += 1
+            transferred["digest"] = gf.digest({k: v for k, v in transferred.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(transferred))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, shared_tip, 10, checkpoint)
+
             result_shared["support_sha256"] = "0" * 64
             checkpoint["digest"] = gf.digest({k: v for k, v in checkpoint.items() if k != "digest"})
             with TemporaryDirectory() as td:

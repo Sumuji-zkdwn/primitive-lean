@@ -398,9 +398,67 @@ The generation records the composition and keeps the admission list empty.
 
 [Tenth sealed generation](../../tests/fixtures/forge_growth/v13/generation.json)
 
+## Reusing exact support after candidate deletion
+
+The eleventh continuation replays the shared cofactor filter and its inherited
+classifier, then propagates the exact output across successive candidate deletions.
+A matching after deletion was also a matching before deletion. It uses only edges
+in the previous support, so intersecting the new input with the previous support
+preserves every remaining matching. If the intersection contains the entire old
+support, every old matching survives. If a row becomes empty, the result is the
+empty support. Otherwise, run the inherited filter on the narrowed graph. The
+implementation checks that the input shrinks on the same rows.
+
+The new workload fixes up to five queens on 8×8 and 9×9 boards. Generated walks
+choose legal placements by a fixed hash order and never query a solver. Earlier
+placements exclude columns and diagonals from later rows. Each snapshot checks
+column assignment support given those exclusions. The remaining queens' mutual
+diagonals are outside this support calculation. The cohort uses the public
+[CSPLib N-Queens specification](https://www.csplib.org/Problems/prob054/) and
+contains 125 distinct histories, 745 snapshots and 446 distinct graphs. Of the
+distinct graphs, 51 lack even a column assignment. Later snapshots share prefixes
+and this generated cohort is now exposed.
+
+| Variant | Solver calls | Candidate edges sent to solver | 3×3 calls | Parent reads | Permutation fallbacks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shared cofactor, recompute each time | 745 | 25,677 | 5,309 | 297 | 354 |
+| Shared cofactor, carry prior support | 693 | 25,162 | 5,252 | 290 | 325 |
+| Carry support, remove learned classifier | 693 | 25,162 | 5,252 | 0 | 508 |
+| Carry support, packed exact lookup | 693 | 25,162 | 5,252 | 0 | 0 |
+| Alternating cycles, recompute each time | 745 | 25,677 | 0 | 0 | 0 |
+| Alternating cycles, carry prior support | 693 | 25,162 | 0 | 0 | 0 |
+
+All six output tables agree with the independent suffix-DP oracle at every
+snapshot. The learned parent changes nine fallback routes over the exhaustive
+512-input minor domain. It avoids 183 fallbacks on this cohort, while the packed
+64-byte exact table eliminates all of them. The alternating-cycle baseline
+uses one perfect matching and bitset reachability, with zero fitted data.
+Carrying support reduces its augmenting-path edge visits from 16,442 to 16,095.
+It also saves 52 solver calls with either engine, including 15 unchanged-support
+returns and 37 newly empty-row shortcuts. The counts exclude row-intersection
+cost and describe work in each algorithm's own units. In the local Python 3.12.16
+comparison, median times were 243.1 ms for shared cofactor recomputation, 246.0 ms
+with prior support, 243.7 ms with prior support and packed lookup, and 36.5 ms
+for alternating cycles with recomputation (38.0 ms with prior support).
+The timing used `evaluate` on both prepared cohorts with fresh counters, one
+warm-up and seven measured repetitions with rotated solver order. It excludes
+cohort generation, dispatch compilation and oracle evaluation. This run showed
+no wall-clock gain from carrying support. The matching baseline uses the
+balanced case of [all-different filtering](https://cdn.aaai.org/AAAI/1994/AAAI94-055.pdf).
+
+The exhaustive test checks all 19,683 ordered subgraph transitions on 3×3
+graphs against permutation enumeration. Replay recomputes the generated cohort,
+parent ablations and counters, and rejects a modified counter with a recomputed
+digest. The generation admits no duplicate output behavior. A use worth testing
+is retaining exact support inside search branches with repeated candidate deletions.
+The matching baseline already gains from the same reuse rule. Outside adoption,
+demand and revenue remain unverified.
+
+[Eleventh sealed generation](../../tests/fixtures/forge_growth/v14/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The ten sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The eleven sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -415,9 +473,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v11/generation.json \
   --generation tests/fixtures/forge_growth/v12/generation.json \
   --generation tests/fixtures/forge_growth/v13/generation.json \
+  --generation tests/fixtures/forge_growth/v14/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering and Sudoku cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku and N-queens cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.
