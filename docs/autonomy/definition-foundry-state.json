@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-27",
+  "last_utc_day": "2026-12-28",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -4826,6 +4826,147 @@
       "source_sha256": "a60205f80503a9927da9043de8c57c94f714dae04d28af0ca0ac1156fcf07bba",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "80b13525ae7e3f320dc78ff859f047851b9d8b80057fc8258c7f9ff3699bbe88"
+    },
+    {
+      "base_lean_sha256": "dd9ca988a48de848aa584ee1f39311bbc68e36f145333b39d25a382f2b01e280",
+      "base_model": {
+        "name": "fd_683fbde138063470",
+        "observations": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ]
+        ]
+      },
+      "base_request_sha256": "83cdba34ec3a52df64f40805de61d8369abcf3461a0efd97ae80345ecec8587c",
+      "baseline": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            0,
+            4
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "ad8a1ebc045ace627ec70ace4a2d1f98723ed6a9b8d2f6fab5a4e2e7ef9cac11",
+      "criterion": {
+        "direction": "decrease",
+        "metric": "global_distinctions"
+      },
+      "date": "2026-12-28",
+      "derived": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            0,
+            4
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "derived_lean_sha256": "e6e9d796b15f5cf11161cd6d4a29a496ed8d931a66cd8055e83eb4ba3c0a6a8f",
+      "derived_model": {
+        "name": "fd_53bba5616fcbab3b",
+        "observations": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ]
+        ]
+      },
+      "derived_request_sha256": "daa060b2fd3c43a5b16f2a51321bc647a7bce10f047c045d2b5f98c5ea30d969",
+      "expression": {
+        "action": 0,
+        "arg": {
+          "op": "read"
+        },
+        "op": "after"
+      },
+      "finite_state_sha256": "3c5f9dc1c815a26a5d83355850b0264a5318c64f5c840eef353c65c0220f1258",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "define_4c8b6ff7b4344f3f",
+      "metric": {
+        "baseline_kind": "EQUIVALENT",
+        "baseline_word": null,
+        "derived_kind": "EQUIVALENT",
+        "derived_word": null,
+        "direction": "decrease",
+        "metric": "global_distinctions",
+        "score": 12,
+        "value": -4
+      },
+      "parent": null,
+      "previous_sha256": "5732b5a02f3acc16de934e1ae63242c64646328b1f47cf6cc954eaa59f979e1d",
+      "score": 12,
+      "semantics_sha256": "063f63efcf0165f48bf17e32c7e0948a3e43c79b769454f978feb24e480d4d60",
+      "source_id": "reviewed:observer_hidden",
+      "source_sha256": "9786db2cfedf4d19b40700f5b748c694a6b322366fda4957a6e0fea713f0224b",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "37849b1a9c88b001d5e857c1dec28149a7bed32d0967c4a778889147fb80b50e"
     }
   ],
   "schema_version": 1
