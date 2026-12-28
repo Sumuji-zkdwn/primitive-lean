@@ -455,6 +455,7 @@ class TestSupportScreen(unittest.TestCase):
     def test_deletion_only_support_on_every_three_by_three_transition(self):
         from itertools import permutations
         from tools.autonomy import forge_growth_incremental_support as incremental
+        from tools.autonomy import forge_growth_matching_repair as repair
 
         patterns = [sum(1 << (3 * row + col) for row, col in enumerate(order))
                     for order in permutations(range(3))]
@@ -474,17 +475,24 @@ class TestSupportScreen(unittest.TestCase):
             return incremental.alternating_support(rows, 7, stats)
 
         checked = 0
+        transitions = []
+        expected = []
         for original, previous in enumerate(rows_by_graph):
             self.assertEqual(solve(previous), exact[original])
             smaller = original
             while True:
                 self.assertEqual(incremental.narrow_support(rows_by_graph[smaller], previous,
                                                             exact[original], solve, stats), exact[smaller])
+                transitions.append((previous, rows_by_graph[smaller]))
+                expected.extend((exact[original], exact[smaller]))
                 checked += 1
                 if not smaller:
                     break
                 smaller = (smaller - 1) & original
         self.assertEqual(checked, 3 ** 9)
+        repair_stats = Counter()
+        self.assertEqual(repair.evaluate(transitions, 7, repair_stats), expected)
+        self.assertGreater(repair_stats["retained_matching_edges"], 0)
         self.assertGreater(stats["reused_support"], 0)
         self.assertGreater(stats["empty_row_shortcuts"], 0)
         with self.assertRaisesRegex(ValueError, "requires edge deletions"):
@@ -580,6 +588,27 @@ class TestSupportScreen(unittest.TestCase):
                 self.assertGreater(cohort["distinct_infeasible_graphs"], 0)
                 self.assertLess(solvers["incremental_lazy"]["edges_sent_to_solver"],
                                 solvers["shared_lazy"]["edges_sent_to_solver"])
+            repair_path = BASE.parent / "v15/generation.json"
+            repair_tip, repaired = runner.replay_generation(CACHE, repair_path, lib, rules,
+                                                             incremental_tip, 11, transferred)
+            self.assertEqual(repair_tip, repaired["digest"])
+            self.assertEqual(repaired["admitted"], [])
+            cohorts_repair = repaired["probe"]["matching_repair"]["cohorts"]
+            for cohort in cohorts_repair.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertEqual(solvers["repair"]["solver_calls"], solvers["support_only"]["solver_calls"])
+                self.assertLess(solvers["repair"]["augment_edge_visits"],
+                                solvers["support_only"]["augment_edge_visits"])
+                self.assertGreater(solvers["learned"]["parent_reads"], 0)
+            cohorts_repair["8"]["solvers"]["repair"]["retained_matching_edges"] += 1
+            repaired["digest"] = gf.digest({k: v for k, v in repaired.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(repaired))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, incremental_tip, 11, transferred)
+
             cohorts["8"]["solvers"]["incremental_lazy"]["minor_calls"] += 1
             transferred["digest"] = gf.digest({k: v for k, v in transferred.items() if k != "digest"})
             with TemporaryDirectory() as td:

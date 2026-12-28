@@ -55,9 +55,16 @@ def queen_histories(size):
     return tuple(histories)
 
 
-def alternating_support(rows, full, stats):
-    """Exact balanced all-different filtering via one matching and alternating cycles."""
+def perfect_matching(rows, full, stats, previous=None):
+    """Find a perfect matching, optionally retaining surviving witness edges."""
     owner = [-1] * len(rows)
+    assigned = 0
+    if previous is not None:
+        for col, row in enumerate(previous):
+            if rows[row] & (1 << col):
+                owner[col] = row
+                assigned |= 1 << row
+        stats["retained_matching_edges"] += assigned.bit_count()
     seen = 0
 
     def augment(row):
@@ -74,9 +81,16 @@ def alternating_support(rows, full, stats):
         return False
 
     for row in range(len(rows)):
+        if assigned & (1 << row):
+            continue
         seen = 0
         if not augment(row):
-            return (0,) * len(rows)
+            return None
+    return tuple(owner)
+
+
+def cycle_support(rows, owner, stats):
+    """Find every edge on a perfect matching using alternating cycles."""
     reachable = [sum(1 << owner[bit.bit_length() - 1] for bit in edges(choices))
                  for choices in rows]
     for pivot in range(len(rows)):
@@ -87,6 +101,12 @@ def alternating_support(rows, full, stats):
     return tuple(sum(bit for bit in edges(choices)
                      if reachable[owner[bit.bit_length() - 1]] & (1 << row))
                  for row, choices in enumerate(rows))
+
+
+def alternating_support(rows, full, stats):
+    """Exact balanced all-different filtering via one matching and alternating cycles."""
+    owner = perfect_matching(rows, full, stats)
+    return cycle_support(rows, owner, stats) if owner is not None else (0,) * len(rows)
 
 
 def evaluate(histories, full, support, incremental, stats):

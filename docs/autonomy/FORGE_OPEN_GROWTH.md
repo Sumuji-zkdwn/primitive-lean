@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --with-shared-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -456,9 +456,68 @@ demand and revenue remain unverified.
 
 [Eleventh sealed generation](../../tests/fixtures/forge_growth/v14/generation.json)
 
+## Repairing a matching after candidate deletion
+
+The twelfth continuation replays the deletion-only support checkpoint and compares
+its cofactor dispatch with a new representation of the assignment state. Keep
+both the previous exact support and one perfect matching, represented by its
+column owners. After narrowing the candidate masks, retain the matching edges
+that survive and start augmenting searches from the unmatched rows. An augmenting
+path can change any retained edge. If no path exists from an unmatched row, a
+perfect matching is impossible on the narrowed graph. After repair, the same
+alternating-cycle pass as in the prior baseline recovers the exact support.
+At most one owner per column stays live for a unit path. There is no new fitted
+dispatch table.
+
+For [CSPLib #67](https://www.csplib.org/Problems/prob067/), we generate order-6 and
+order-8 Latin squares with coordinatewise addition on products of cyclic sets
+and independent relabelings of rows, columns and symbols. A fixed ordering
+reveals half of each square's clues. Every row and column retains its original
+vertices, including fixed cells with singleton domains. The source generator
+drops consecutive unchanged states and duplicate complete paths. It never
+consults a solver to select clues. All variants agree with the independent
+suffix-DP oracle on 3,995 snapshots from 224 unit histories, comprising 3,003
+distinct graphs across both sizes. The paths share prefixes and every snapshot
+comes from an extendable board. The exposed cohort covers local row and column
+filtering, without full board search or backtracking. The exhaustive transition
+test also covers infeasible graphs and checks all 19,683 ordered 3×3 subgraph
+pairs against permutation enumeration.
+
+| Variant | Solver calls | Augmenting-path edge visits | 3×3 calls | Learned reads | Permutation fallbacks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Alternating cycles from scratch | 3,995 | 87,024 | — | — | — |
+| Carry exact support, rebuild matching | 3,905 | 85,908 | — | — | — |
+| Carry exact support and repair matching | 3,905 | 10,932 | — | — | — |
+| Carry exact support, inherited cofactor dispatch | 3,905 | — | 28,730 | 1,148 | 1,040 |
+| Carry exact support, classifier removed | 3,905 | — | 28,730 | 0 | 1,711 |
+| Carry exact support, packed exact 3×3 lookup | 3,905 | — | 28,730 | 0 | 0 |
+
+Witness repair cuts augmenting-search edge visits by 87.3% compared with carrying
+support alone. Both do 216,012 reachability checks. Local Python 3.12.16 median
+times for the first three rows were 159.39, 165.08, and 122.02 ms. Timing used
+the two prebuilt cohorts, fresh counters, one warm-up and nine measurements
+with rotated order. Times exclude input construction and the oracle. Import
+`latin_histories` and `evaluate` from
+[the repair experiment](../../tools/autonomy/forge_growth_matching_repair.py)
+to repeat the timing, passing a fresh `Counter()` over both sizes per repetition.
+The learned route saves 671 fallbacks at the cost of 1,148 table reads. The
+64-byte packed exact lookup already avoids every fallback on this minor domain.
+
+Replay rebuilds the witnesses, verifies the classifier across all 512 minor
+inputs, and rejects an edited retained-edge counter even with a recomputed digest.
+All six methods produce one output behavior and the generation admits no
+duplicate operator. [MiniZinc provides a Latin-square model](https://docs.minizinc.dev/en/stable/sat.html#modelling-disequality)
+that can solve the complete constraint problem.
+[Lagerkvist and Schulte document incremental matching in Gecode](https://www.gecode.dev/papers/LagerkvistSchulte_CP_2007.pdf#page=12).
+This comparison measures Forge's local propagation against its own baselines.
+No runtime comparison with Gecode or MiniZinc was run. Outside adoption,
+demand and revenue remain unverified.
+
+[Twelfth sealed generation](../../tests/fixtures/forge_growth/v15/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The eleven sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The twelve sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -474,9 +533,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v12/generation.json \
   --generation tests/fixtures/forge_growth/v13/generation.json \
   --generation tests/fixtures/forge_growth/v14/generation.json \
+  --generation tests/fixtures/forge_growth/v15/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku and N-queens cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens and Latin-square cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.
