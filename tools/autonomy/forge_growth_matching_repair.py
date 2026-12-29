@@ -46,33 +46,36 @@ def latin_histories(a, b):
     return tuple(histories)
 
 
+def advance(rows, full, stats, previous=None, *, affected_rows=None):
+    """Return immutable domains, exact support and a witness for one search node."""
+    old_rows, old_support, owner = previous or (None, None, None)
+
+    def solve(narrowed):
+        nonlocal owner
+        stats["solver_calls"] += 1
+        stats["edges_sent_to_solver"] += sum(row.bit_count() for row in narrowed)
+        owner = incremental.perfect_matching(narrowed, full, stats, owner)
+        if owner is None:
+            return (0,) * len(narrowed)
+        if old_support is None or affected_rows is None:
+            return incremental.cycle_support(narrowed, owner, stats)
+        active = affected_rows(narrowed, old_support)
+        stats["reused_cycle_rows"] += len(narrowed) - len(active)
+        return incremental.cycle_support(narrowed, owner, stats, active=active, prior_support=old_support)
+
+    support = (solve(rows) if old_rows is None else
+               incremental.narrow_support(rows, old_rows, old_support, solve, stats))
+    return rows, support, owner if any(support) else None
+
+
 def evaluate(histories, full, stats, *, affected_rows=None):
     """Carry exact support and a perfect matching along each deletion-only path."""
     results = []
-
-    def solve(rows):
-        nonlocal owner
-        stats["solver_calls"] += 1
-        stats["edges_sent_to_solver"] += sum(row.bit_count() for row in rows)
-        owner = incremental.perfect_matching(rows, full, stats, owner)
-        if owner is None:
-            return (0,) * len(rows)
-        if old_support is None or affected_rows is None:
-            return incremental.cycle_support(rows, owner, stats)
-        active = affected_rows(rows, old_support)
-        stats["reused_cycle_rows"] += len(rows) - len(active)
-        return incremental.cycle_support(rows, owner, stats, active=active, prior_support=old_support)
-
     for history in histories:
-        owner = None
-        old_rows = old_support = None
+        previous = None
         for rows in history:
-            support = (solve(rows) if old_rows is None else
-                       incremental.narrow_support(rows, old_rows, old_support, solve, stats))
-            if not any(support):
-                owner = None
-            results.append(support)
-            old_rows, old_support = rows, support
+            previous = advance(rows, full, stats, previous, affected_rows=affected_rows)
+            results.append(previous[1])
     return results
 
 

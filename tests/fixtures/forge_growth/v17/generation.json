@@ -1,0 +1,277 @@
+{
+  "admitted": [],
+  "digest": "93a205c72fdf4962b1a29e65e9ee4e727afaa9744923db06d115740bf82deb61",
+  "parent": "add19451e42e75d80fb675f100718533db806c2893380ad23f2695c8422bdfda",
+  "probe": {
+    "branch_support": {
+      "cohorts": {
+        "7": {
+          "distinct_graphs": 532,
+          "distinct_infeasible_graphs": 386,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "cold": {
+              "augment_edge_visits": 13982,
+              "edges_sent_to_solver": 16697,
+              "exact_snapshots": 1100,
+              "reachability_checks": 10800,
+              "solver_calls": 1100
+            },
+            "full_cycles": {
+              "augment_edge_visits": 1505,
+              "discarded_before_search": 8148,
+              "edges_sent_to_solver": 5723,
+              "empty_row_shortcuts": 294,
+              "exact_snapshots": 1100,
+              "peak_checkpoints": 5,
+              "reachability_checks": 10800,
+              "retained_matching_edges": 1721,
+              "reused_support": 412,
+              "sibling_restores": 839,
+              "solver_calls": 394
+            },
+            "lazy": {
+              "cache_hits": 3559,
+              "cache_misses": 8491,
+              "discarded_before_search": 8148,
+              "edges_sent_to_solver": 5723,
+              "empty_row_shortcuts": 294,
+              "exact_snapshots": 1100,
+              "fallbacks": 260,
+              "max_unit_cache_entries": 40,
+              "minor_calls": 2276,
+              "parent_reads": 356,
+              "peak_checkpoints": 5,
+              "permutation_checks": 1024,
+              "reused_support": 412,
+              "solver_calls": 394
+            },
+            "local_cycles": {
+              "augment_edge_visits": 1505,
+              "discarded_before_search": 8148,
+              "edges_sent_to_solver": 5723,
+              "empty_row_shortcuts": 294,
+              "exact_snapshots": 1100,
+              "peak_checkpoints": 5,
+              "reachability_checks": 6718,
+              "retained_matching_edges": 1721,
+              "reused_cycle_rows": 398,
+              "reused_support": 412,
+              "sibling_restores": 839,
+              "solver_calls": 394
+            },
+            "memo": {
+              "augment_edge_visits": 6793,
+              "edges_sent_to_solver": 8116,
+              "exact_snapshots": 1100,
+              "memo_entries": 532,
+              "memo_hits": 568,
+              "reachability_checks": 5256,
+              "solver_calls": 532
+            },
+            "packed": {
+              "cache_hits": 3559,
+              "cache_misses": 8491,
+              "discarded_before_search": 8148,
+              "edges_sent_to_solver": 5723,
+              "empty_row_shortcuts": 294,
+              "exact_snapshots": 1100,
+              "max_unit_cache_entries": 40,
+              "minor_calls": 2276,
+              "peak_checkpoints": 5,
+              "reused_support": 412,
+              "solver_calls": 394
+            },
+            "parent_removed": {
+              "cache_hits": 3559,
+              "cache_misses": 8491,
+              "discarded_before_search": 8148,
+              "edges_sent_to_solver": 5723,
+              "empty_row_shortcuts": 294,
+              "exact_snapshots": 1100,
+              "fallbacks": 538,
+              "max_unit_cache_entries": 40,
+              "minor_calls": 2276,
+              "peak_checkpoints": 5,
+              "permutation_checks": 1438,
+              "reused_support": 412,
+              "solver_calls": 394
+            },
+            "support_only": {
+              "augment_edge_visits": 4630,
+              "discarded_before_search": 8148,
+              "edges_sent_to_solver": 5723,
+              "empty_row_shortcuts": 294,
+              "exact_snapshots": 1100,
+              "peak_checkpoints": 5,
+              "reachability_checks": 10800,
+              "reused_support": 412,
+              "solver_calls": 394
+            }
+          },
+          "support_sha256": "16e8f9f7646ca4010f956b6255261cb8421ae439b3545e394efa98a8ae41ced1",
+          "tree_sha256": "429778422e349fa436e3d31af2a4c408eb8729872dd691abd2a2c4cf3afb39cf"
+        },
+        "8": {
+          "distinct_graphs": 964,
+          "distinct_infeasible_graphs": 584,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "cold": {
+              "augment_edge_visits": 42592,
+              "edges_sent_to_solver": 52195,
+              "exact_snapshots": 2081,
+              "reachability_checks": 39053,
+              "solver_calls": 2081
+            },
+            "full_cycles": {
+              "augment_edge_visits": 4704,
+              "discarded_before_search": 21876,
+              "edges_sent_to_solver": 20891,
+              "empty_row_shortcuts": 542,
+              "exact_snapshots": 2081,
+              "peak_checkpoints": 5,
+              "reachability_checks": 39053,
+              "retained_matching_edges": 4832,
+              "reused_support": 634,
+              "sibling_restores": 1679,
+              "solver_calls": 905
+            },
+            "lazy": {
+              "cache_hits": 17387,
+              "cache_misses": 33500,
+              "discarded_before_search": 21876,
+              "edges_sent_to_solver": 20891,
+              "empty_row_shortcuts": 542,
+              "exact_snapshots": 2081,
+              "fallbacks": 560,
+              "max_unit_cache_entries": 78,
+              "minor_calls": 6738,
+              "parent_reads": 670,
+              "peak_checkpoints": 5,
+              "permutation_checks": 3022,
+              "reused_support": 634,
+              "solver_calls": 905
+            },
+            "local_cycles": {
+              "augment_edge_visits": 4704,
+              "discarded_before_search": 21876,
+              "edges_sent_to_solver": 20891,
+              "empty_row_shortcuts": 542,
+              "exact_snapshots": 2081,
+              "peak_checkpoints": 5,
+              "reachability_checks": 26235,
+              "retained_matching_edges": 4832,
+              "reused_cycle_rows": 1030,
+              "reused_support": 634,
+              "sibling_restores": 1679,
+              "solver_calls": 905
+            },
+            "memo": {
+              "augment_edge_visits": 19822,
+              "edges_sent_to_solver": 24333,
+              "exact_snapshots": 2081,
+              "memo_entries": 964,
+              "memo_hits": 1117,
+              "reachability_checks": 18620,
+              "solver_calls": 964
+            },
+            "packed": {
+              "cache_hits": 17387,
+              "cache_misses": 33500,
+              "discarded_before_search": 21876,
+              "edges_sent_to_solver": 20891,
+              "empty_row_shortcuts": 542,
+              "exact_snapshots": 2081,
+              "max_unit_cache_entries": 78,
+              "minor_calls": 6738,
+              "peak_checkpoints": 5,
+              "reused_support": 634,
+              "solver_calls": 905
+            },
+            "parent_removed": {
+              "cache_hits": 17387,
+              "cache_misses": 33500,
+              "discarded_before_search": 21876,
+              "edges_sent_to_solver": 20891,
+              "empty_row_shortcuts": 542,
+              "exact_snapshots": 2081,
+              "fallbacks": 954,
+              "max_unit_cache_entries": 78,
+              "minor_calls": 6738,
+              "peak_checkpoints": 5,
+              "permutation_checks": 3720,
+              "reused_support": 634,
+              "solver_calls": 905
+            },
+            "support_only": {
+              "augment_edge_visits": 16728,
+              "discarded_before_search": 21876,
+              "edges_sent_to_solver": 20891,
+              "empty_row_shortcuts": 542,
+              "exact_snapshots": 2081,
+              "peak_checkpoints": 5,
+              "reachability_checks": 39053,
+              "reused_support": 634,
+              "solver_calls": 905
+            }
+          },
+          "support_sha256": "3a37a41dd31dc65f3403ca7e7c94f9b7b9a77ed34217e59a44444d36e5fa5ff0",
+          "tree_sha256": "c9926480a9ab813379e24bfdf01045071909cf9ae26875acc83c8fbb4947a1fd"
+        }
+      },
+      "minor_domain": {
+        "base_keys": 12,
+        "deferred_entries": 1,
+        "deferred_keys": 1,
+        "distinct_completed_tables": 1,
+        "distinct_partial_tables": 3,
+        "inputs": 512,
+        "routes": {
+          "eager": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 512,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "lazy": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 90,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "packed": {
+            "fallbacks": 0,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "cca6b40315a60e99cfccf027ea8e1839162a4c54a40e8feb990d43458935c964",
+            "permutation_checks": 0
+          },
+          "parent_removed": {
+            "fallbacks": 135,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d",
+            "permutation_checks": 508
+          }
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621"
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "add19451e42e75d80fb675f100718533db806c2893380ad23f2695c8422bdfda"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "fixed_positions": "first and last two",
+    "reference": "https://www.csplib.org/Problems/prob007/",
+    "sizes": [
+      7,
+      8
+    ]
+  }
+}

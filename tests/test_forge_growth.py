@@ -504,6 +504,25 @@ class TestSupportScreen(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires edge deletions"):
             incremental.narrow_support((3, 2), (1, 2), (1, 2), solve, stats)
 
+    def test_branch_support_restores_feasibility_after_failed_sibling(self):
+        from tools.autonomy import forge_growth_branch_support as branch
+        from tools.autonomy import forge_growth_local_support as local
+        from tools.autonomy import forge_growth_matching_repair as repair
+
+        root = (3, 3, 4)
+        dead = (1, 1, 4)
+        live = (2, 1, 4)
+        tree = (root, ((dead, ()), (live, ())))
+        stats = Counter()
+        self.assertEqual(branch.evaluate(tree, 7, stats, affected_rows=local.affected_rows),
+                         [root, (0, 0, 0), live])
+        self.assertEqual(stats["sibling_restores"], 1)
+        self.assertEqual(stats["peak_checkpoints"], 2)
+        root_state = repair.advance(root, 7, Counter())
+        self.assertIsNone(repair.advance(dead, 7, Counter(), root_state)[2])
+        with self.assertRaisesRegex(ValueError, "requires edge deletions"):
+            repair.advance(live, 7, Counter(), (dead, (0, 0, 0), None))
+
     @needs_data
     @needs_retro
     @needs_genome
@@ -620,6 +639,27 @@ class TestSupportScreen(unittest.TestCase):
                 self.assertLessEqual(solvers["local_cycles"]["reachability_checks"],
                                      solvers["full_cycles"]["reachability_checks"])
             self.assertGreater(local_cohorts["12"]["solvers"]["local_cycles"]["reused_cycle_rows"], 0)
+            branch_path = BASE.parent / "v17/generation.json"
+            branch_tip, branched = runner.replay_generation(CACHE, branch_path, lib, rules,
+                                                              local_tip, 13, verified_local)
+            self.assertEqual(branch_tip, branched["digest"])
+            self.assertEqual(branched["admitted"], [])
+            cohorts_branch = branched["probe"]["branch_support"]["cohorts"]
+            for cohort in cohorts_branch.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertGreater(cohort["distinct_infeasible_graphs"], 0)
+                self.assertGreater(solvers["local_cycles"]["sibling_restores"], 0)
+                self.assertLess(solvers["local_cycles"]["reachability_checks"],
+                                solvers["full_cycles"]["reachability_checks"])
+            cohorts_branch["8"]["solvers"]["local_cycles"]["sibling_restores"] += 1
+            branched["digest"] = gf.digest({k: v for k, v in branched.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(branched))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, local_tip, 13, verified_local)
+
             local_cohorts["16"]["solvers"]["local_cycles"]["reused_cycle_rows"] += 1
             verified_local["digest"] = gf.digest({k: v for k, v in verified_local.items() if k != "digest"})
             with TemporaryDirectory() as td:

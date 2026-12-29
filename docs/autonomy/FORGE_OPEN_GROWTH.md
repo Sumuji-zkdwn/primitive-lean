@@ -576,9 +576,75 @@ This run measured no full-solver comparison, outside adoption, demand or revenue
 
 [Thirteenth sealed generation](../../tests/fixtures/forge_growth/v16/generation.json)
 
+## Restoring assignment state between search siblings
+
+The fourteenth continuation replays the tournament generation and reuses its
+affected-component filter on a branching workload. A search node now returns
+an immutable triple of input domains, exact support and a matching witness.
+Depth-first traversal passes the same parent triple to each child. Both child
+graphs are subgraphs of the parent, so the parent's exact support and retained
+witness edges are valid inputs to repair on either branch. A failed child can
+erase its own witness without affecting its siblings. The previous path
+runner uses the same transition function. A focused test checks a failed
+child followed by a feasible sibling whose graph is larger in one row.
+
+The workload projects the public [CSPLib #7 all-interval
+specification](https://www.csplib.org/Problems/prob007/) onto the all-different
+constraint for adjacent absolute differences. For sizes 7 and 8, it fixes
+the first two values and the last two values in that order, enumerating all
+choices without replacement. It builds each difference domain from the
+Cartesian product of the two endpoint domains and drops zero. Fixing a value
+only removes endpoint choices, so every parent-to-child graph transition
+deletes edges. The tree visits all branches to depth four, including
+infeasible assignments, without consulting a solver. This independently
+generated cohort uses no imported instance or model files and is now exposed. CSPLib publishes
+the specification under CC BY 4.0.
+Matching support for the difference domains is a relaxation of the full
+sequence problem, since adjacent differences share sequence variables.
+
+An independent suffix-DP oracle agrees with all eight methods at all 3,181
+nodes, covering 1,496 distinct graphs, including 970 infeasible graphs.
+Depth-first repair returns to a parent state before 2,518 sibling visits and
+holds at most five assignment checkpoint slots per tree. The exact-input
+memoization baseline has 1,685 hits and stores up to 964 entries in one tree.
+These counts exclude the prebuilt tree, the output list and Python object
+overhead.
+
+| Variant | Solver calls | Augmenting edge visits | Reachability checks | Median ms |
+| --- | ---: | ---: | ---: | ---: |
+| Alternating cycles from scratch | 3,181 | 56,574 | 49,853 | 86.50 |
+| Alternating cycles with exact-input memoization | 1,496 | 26,615 | 23,876 | 42.69 |
+| Restore exact support, rebuild witness | 1,299 | 21,358 | 49,853 | 66.66 |
+| Restore support and repair witness, full cycles | 1,299 | 6,209 | 49,853 | 56.24 |
+| Restore support and repair witness, affected components | 1,299 | 6,209 | 32,953 | 53.74 |
+
+The times are from the [experiment module](../../tools/autonomy/forge_growth_branch_support.py)
+on Python 3.12.16. Each repetition traverses both prebuilt trees with fresh
+counters for the pair. The median uses nine measured repetitions after one warm-up,
+with rotated method order. Input construction and the oracle are outside the
+timed interval. Restoring the witness cuts augmenting edge visits by 70.9%
+against restoring support alone. The inherited component scan cuts
+reachability checks by 33.9% against full cycles with repair. Exact-input
+memoization is faster on this cohort of repeated graphs and retains more
+entries. The local path is worth evaluating where repeated subgraphs are
+scarcer and retaining every result would be costly.
+
+In the cofactor comparisons, the learned dispatch makes 1,026 parent reads
+and falls back 820 times. Removing the learned parent increases fallbacks to
+1,492. The 64-byte packed lookup has zero fallbacks. Replay verifies all 512
+minor inputs, recomputes branch evidence and rejects a changed sibling count
+with a recomputed digest. The eight completed output tables agree throughout
+the cohort, so the generation admits no operator. CSPLib supplies
+[complete MiniZinc and Gecode models](https://www.csplib.org/Problems/prob007/models/).
+[Copying and recomputation during backtracking](https://www.gecode.org/papers/ReischukSchulteEa_CP_2009.pdf#page=6)
+are established solver techniques. Full-solver performance, adoption, demand
+and revenue remain unverified.
+
+[Fourteenth sealed generation](../../tests/fixtures/forge_growth/v17/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The thirteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The fourteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -596,9 +662,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v14/generation.json \
   --generation tests/fixtures/forge_growth/v15/generation.json \
   --generation tests/fixtures/forge_growth/v16/generation.json \
+  --generation tests/fixtures/forge_growth/v17/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square and tournament cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament and all-interval cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.
