@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-28",
+  "last_utc_day": "2026-12-29",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -1879,6 +1879,67 @@
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": [
         2
+      ]
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "ce3ce89937a726bb1554c1ca8ffd5469b91bacf333532aca64f948d182138554",
+      "comparison": "FINITE_PAIR_BEHAVIOR_PRESERVED",
+      "day": "2026-12-29",
+      "depth": 2,
+      "fingerprint": "68d23f13ec475417068eb12e502351643a584af8298e178abddc2574ceb1f10f",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "lean_sha256": "5213fc5e8fdf9fb558a2914314b6793c7fa5f44f09f526b43596d61232e95bf5",
+      "model": {
+        "name": "fd_68d23f13ec475417",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          0
+        ],
+        "pair": [
+          6,
+          7
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "mutation": "forget_last_observation",
+      "name": "fd_68d23f13ec475417",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_5b5a466cfbd64406",
+      "previous_sha256": "2557eb4fe6dd616afce159552fc85e86285b06ba59ba4a3eaedb527847ac705c",
+      "request_sha256": "b59b7a1a4e166a31b80e0b8c5d318c8fce0d122942b09c325ac78fb9aae82e02",
+      "seed": "laakso",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": [
+        1
       ]
     }
   ],
