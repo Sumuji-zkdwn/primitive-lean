@@ -81,8 +81,8 @@ def evaluate_baseline(tree, full, stats, support, *, reuse=False, memoize=False)
     visit(tree, None, 1)
     if memoize:
         info = solve_current.cache_info()
-        stats["memo_hits"] = info.hits
-        stats["memo_entries"] = info.currsize
+        stats["memo_hits"] += info.hits
+        stats["memo_entries"] = max(stats["memo_entries"], info.currsize)
     return outputs
 
 

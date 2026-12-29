@@ -504,6 +504,37 @@ class TestSupportScreen(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires edge deletions"):
             incremental.narrow_support((3, 2), (1, 2), (1, 2), solve, stats)
 
+    def test_rectangular_support_against_every_small_injection(self):
+        from itertools import permutations, product
+        from tools.autonomy import forge_growth_incremental_support as incremental
+        from tools.autonomy import forge_growth_local_support as local
+        from tools.autonomy import forge_growth_matching_repair as repair
+
+        for shifts, workers in ((2, 3), (3, 4)):
+            full = (1 << workers) - 1
+            injections = tuple(tuple(1 << col for col in order)
+                               for order in permutations(range(workers), shifts))
+            exact = {}
+            for rows in product(range(full + 1), repeat=shifts):
+                supported = [0] * shifts
+                for assignment in injections:
+                    if all(mask & bit for mask, bit in zip(rows, assignment)):
+                        for row, bit in enumerate(assignment):
+                            supported[row] |= bit
+                exact[rows] = tuple(supported)
+                self.assertEqual(incremental.alternating_support(rows, full, Counter()), exact[rows])
+            if shifts == 2:
+                checked = 0
+                for parent in exact:
+                    state = repair.advance(parent, full, Counter(), affected_rows=local.affected_rows)
+                    for child, support in exact.items():
+                        if all(new & ~old == 0 for new, old in zip(child, parent)):
+                            result = repair.advance(child, full, Counter(), state,
+                                                    affected_rows=local.affected_rows)
+                            self.assertEqual(result[1], support)
+                            checked += 1
+                self.assertEqual(checked, 3 ** 6)
+
     def test_branch_support_restores_feasibility_after_failed_sibling(self):
         from tools.autonomy import forge_growth_branch_support as branch
         from tools.autonomy import forge_growth_local_support as local
@@ -652,6 +683,32 @@ class TestSupportScreen(unittest.TestCase):
                 self.assertGreater(solvers["local_cycles"]["sibling_restores"], 0)
                 self.assertLess(solvers["local_cycles"]["reachability_checks"],
                                 solvers["full_cycles"]["reachability_checks"])
+            shift_path = BASE.parent / "v18/generation.json"
+            shift_tip, shifted = runner.replay_generation(CACHE, shift_path, lib, rules,
+                                                           branch_tip, 14, branched)
+            self.assertEqual(shift_tip, shifted["digest"])
+            self.assertEqual(shifted["admitted"], [])
+            cohorts_shift = shifted["probe"]["shift_support"]["cohorts"]
+            for cohort in cohorts_shift.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertGreater(cohort["distinct_infeasible_graphs"], 0)
+                self.assertEqual(solvers["local"]["augment_edge_visits"],
+                                 solvers["full"]["augment_edge_visits"])
+                self.assertLess(solvers["local"]["reachability_checks"],
+                                solvers["full"]["reachability_checks"])
+                self.assertLess(solvers["local"]["augment_edge_visits"],
+                                solvers["support_only"]["augment_edge_visits"])
+                self.assertLess(solvers["local"]["edges_sent_to_solver"],
+                                solvers["padded"]["edges_sent_to_solver"])
+            cohorts_shift["8x12"]["solvers"]["local"]["retained_matching_edges"] += 1
+            shifted["digest"] = gf.digest({k: v for k, v in shifted.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(shifted))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, branch_tip, 14, branched)
+
             cohorts_branch["8"]["solvers"]["local_cycles"]["sibling_restores"] += 1
             branched["digest"] = gf.digest({k: v for k, v in branched.items() if k != "digest"})
             with TemporaryDirectory() as td:

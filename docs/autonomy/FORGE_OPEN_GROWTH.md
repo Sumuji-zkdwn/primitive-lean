@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --with-shared-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --with-local-support --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --with-local-support --with-branch-support --with-shift-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -642,9 +642,89 @@ and revenue remain unverified.
 
 [Fourteenth sealed generation](../../tests/fixtures/forge_growth/v17/generation.json)
 
+## Restoring assignment state with spare workers
+
+The fifteenth continuation reuses the branch traversal, the retained
+matching and the affected-component filter on rectangular assignments.
+A checkpoint stores one owner per candidate column, including unowned
+columns. For a new edge from row \(u\) to a column owned by \(v\), the old
+matching can be changed along an alternating cycle returning to \(u\), or
+along a path from \(v\) to an unowned column. An edge to an unowned column
+can be taken directly. The matcher follows these paths through a single
+terminal bit. The symmetric difference with any other row-saturating
+matching decomposes into alternating cycles and paths between columns.
+This gives the converse. Components of the old support share no columns,
+so the prior proof for reusing unaffected components also applies here.
+The tests enumerate all injections on 64 graphs of size 2×3 and 4,096 of
+size 3×4, and check all 729 edge-deletion transitions at size 2×3.
+
+[AtCoder's shift-assignment
+problem](https://atcoder.jp/contests/awc0013/tasks/awc0013_e) motivates a
+different output: for each shift, return every worker who can take that
+shift while all shifts remain staffed. The experiment constructs 16
+synthetic availability matrices at each of 6×9 and 8×12. A fixed hash of
+scenario, shift and worker sets each edge at density 3/8 or 5/8 according
+to scenario parity. Each tree enumerates zero, one or two worker absences.
+Its shapes and support tables are sealed in v18. It incorporates no
+contest instances, worker data or model code. This benchmark records
+infeasibility when full coverage fails. AtCoder's original task maximizes
+coverage and can return a partial assignment in that case.
+
+All six methods agree with suffix dynamic programming at all 2,000 nodes,
+covering 1,934 distinct graphs and 137 distinct infeasible graphs.
+Replaying the previous witness cuts augmenting edge visits by 83.1%
+against reusing support alone. Local filtering cuts reachability checks by
+5.7% against the same witness repair with full reachability. Each
+depth-first variant keeps at most three checkpoints per tree. The
+rectangular variant stores only the real rows plus the worker-owner
+array, while padding adds three or four dummy rows to both domain and
+support arrays. The memoized baseline has 66 exact-input hits and stores
+up to 79 entries in one tree. These counts exclude tree inputs, result
+lists and Python object overhead.
+
+| Variant | Augmenting edge visits | Reachability checks | Median ms |
+| --- | ---: | ---: | ---: |
+| Direct filtering from scratch | 38,552 | 100,228 | 121.15 |
+| Direct filtering with exact-input memoization | 37,440 | 97,088 | 118.60 |
+| Restore prior support, rebuild matching | 36,120 | 98,264 | 125.45 |
+| Restore support and repair matching, all rows | 6,099 | 98,264 | 98.76 |
+| Restore support and repair matching, affected components | 6,099 | 92,665 | 102.40 |
+| Pad to square, restore matching and filter affected components | 16,441 | 212,071 | 195.08 |
+
+Python 3.12.16 timings used one CPU, one warm-up, and nine measured
+repetitions in rotated method order. Each repetition traversed both
+prebuilt cohorts with fresh counters. Generation and oracle work were
+outside the timed loop. The affected-component scan was 3.7% slower than
+repair with full reachability despite reducing reachability checks.
+
+A separate free-library comparison used
+[SciPy's rectangular assignment solver](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html)
+(version 1.17.0). It used a 0/1 cost matrix with cost one for disallowed
+edges. A nonzero minimum made the schedule infeasible; for each permitted
+edge of a feasible schedule, the solver deleted that row and column and
+kept the edge exactly when the residual minimum was zero. This independent
+forced-edge baseline agrees at all 2,000 nodes and took 893.22 ms under
+the same timing protocol, including cost-matrix construction. The time
+compares these support-extraction implementations on this cohort.
+[Matching-based all-different filtering](https://cdn.aaai.org/AAAI/1994/AAAI94-055.pdf)
+is established; the experiment measures the transfer of Forge's state
+across these synthetic absence branches.
+
+Run the six comparisons directly with
+`python -c 'from tools.autonomy.forge_growth_shift_support import experiment; print(experiment())'`.
+The full replay checks the prior generation before recomputing the v18
+receipt and rejects a changed reuse counter even with a recomputed digest.
+The six output tables are identical over the complete cohort, so v18
+adds no operator to the finite library. The square 3×3 classifier is
+outside the rectangular path. This now-exposed synthetic cohort measures
+availability filtering under absences. It supplies no evidence of
+deployment, actual demand or revenue.
+
+[Fifteenth sealed generation](../../tests/fixtures/forge_growth/v18/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The fourteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The fifteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -663,9 +743,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v15/generation.json \
   --generation tests/fixtures/forge_growth/v16/generation.json \
   --generation tests/fixtures/forge_growth/v17/generation.json \
+  --generation tests/fixtures/forge_growth/v18/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament and all-interval cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval and shift-absence cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

@@ -56,12 +56,12 @@ def queen_histories(size):
 
 
 def perfect_matching(rows, full, stats, previous=None):
-    """Find a perfect matching, optionally retaining surviving witness edges."""
-    owner = [-1] * len(rows)
+    """Match every row, optionally retaining surviving witness edges."""
+    owner = [-1] * full.bit_length()
     assigned = 0
     if previous is not None:
         for col, row in enumerate(previous):
-            if rows[row] & (1 << col):
+            if row >= 0 and rows[row] & (1 << col):
                 owner[col] = row
                 assigned |= 1 << row
         stats["retained_matching_edges"] += assigned.bit_count()
@@ -90,11 +90,18 @@ def perfect_matching(rows, full, stats, previous=None):
 
 
 def cycle_support(rows, owner, stats, *, active=None, prior_support=None):
-    """Find every edge on a perfect matching using alternating cycles."""
+    """Find edges on cycles or on paths ending at a free column."""
     active = range(len(rows)) if active is None else active
+    free = sum(1 << col for col, row in enumerate(owner) if row < 0) if len(owner) > len(rows) else 0
+    sink = 1 << len(rows) if free else 0
     reachable = [0] * len(rows)
+    if free:
+        # An unowned column has owner -1, which indexes this terminal entry.
+        reachable.append(sink)
     for row in active:
-        reachable[row] = sum(1 << owner[bit.bit_length() - 1] for bit in edges(rows[row]))
+        reachable[row] = sum(1 << owner[bit.bit_length() - 1] for bit in edges(rows[row] & ~free))
+        if rows[row] & free:
+            reachable[row] |= sink
     for pivot in active:
         for row in active:
             stats["reachability_checks"] += 1
@@ -102,13 +109,14 @@ def cycle_support(rows, owner, stats, *, active=None, prior_support=None):
                 reachable[row] |= reachable[pivot]
     support = [0] * len(rows) if prior_support is None else list(prior_support)
     for row in active:
+        destinations = (1 << row) | sink
         support[row] = sum(bit for bit in edges(rows[row])
-                           if reachable[owner[bit.bit_length() - 1]] & (1 << row))
+                           if reachable[owner[bit.bit_length() - 1]] & destinations)
     return tuple(support)
 
 
 def alternating_support(rows, full, stats):
-    """Exact balanced all-different filtering via one matching and alternating cycles."""
+    """Exact all-different filtering via one row-saturating matching."""
     owner = perfect_matching(rows, full, stats)
     return cycle_support(rows, owner, stats) if owner is not None else (0,) * len(rows)
 
