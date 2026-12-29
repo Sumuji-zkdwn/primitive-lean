@@ -456,6 +456,7 @@ class TestSupportScreen(unittest.TestCase):
         from itertools import permutations
         from tools.autonomy import forge_growth_incremental_support as incremental
         from tools.autonomy import forge_growth_matching_repair as repair
+        from tools.autonomy import forge_growth_local_support as local_support
 
         patterns = [sum(1 << (3 * row + col) for row, col in enumerate(order))
                     for order in permutations(range(3))]
@@ -492,6 +493,11 @@ class TestSupportScreen(unittest.TestCase):
         self.assertEqual(checked, 3 ** 9)
         repair_stats = Counter()
         self.assertEqual(repair.evaluate(transitions, 7, repair_stats), expected)
+        local_stats = Counter()
+        self.assertEqual(repair.evaluate(transitions, 7, local_stats, affected_rows=local_support.affected_rows),
+                         expected)
+        self.assertGreater(local_stats["reused_cycle_rows"], 0)
+        self.assertLess(local_stats["reachability_checks"], repair_stats["reachability_checks"])
         self.assertGreater(repair_stats["retained_matching_edges"], 0)
         self.assertGreater(stats["reused_support"], 0)
         self.assertGreater(stats["empty_row_shortcuts"], 0)
@@ -601,6 +607,27 @@ class TestSupportScreen(unittest.TestCase):
                 self.assertLess(solvers["repair"]["augment_edge_visits"],
                                 solvers["support_only"]["augment_edge_visits"])
                 self.assertGreater(solvers["learned"]["parent_reads"], 0)
+            local_path = BASE.parent / "v16/generation.json"
+            local_tip, verified_local = runner.replay_generation(CACHE, local_path, lib, rules, repair_tip, 12, repaired)
+            self.assertEqual(local_tip, verified_local["digest"])
+            self.assertEqual(verified_local["admitted"], [])
+            local_cohorts = verified_local["probe"]["local_support"]["cohorts"]
+            for cohort in local_cohorts.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertEqual(solvers["local_cycles"]["augment_edge_visits"],
+                                 solvers["full_cycles"]["augment_edge_visits"])
+                self.assertLessEqual(solvers["local_cycles"]["reachability_checks"],
+                                     solvers["full_cycles"]["reachability_checks"])
+            self.assertGreater(local_cohorts["12"]["solvers"]["local_cycles"]["reused_cycle_rows"], 0)
+            local_cohorts["16"]["solvers"]["local_cycles"]["reused_cycle_rows"] += 1
+            verified_local["digest"] = gf.digest({k: v for k, v in verified_local.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(verified_local))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, repair_tip, 12, repaired)
+
             cohorts_repair["8"]["solvers"]["repair"]["retained_matching_edges"] += 1
             repaired["digest"] = gf.digest({k: v for k, v in repaired.items() if k != "digest"})
             with TemporaryDirectory() as td:

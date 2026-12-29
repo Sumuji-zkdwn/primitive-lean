@@ -46,7 +46,7 @@ def latin_histories(a, b):
     return tuple(histories)
 
 
-def evaluate(histories, full, stats):
+def evaluate(histories, full, stats, *, affected_rows=None):
     """Carry exact support and a perfect matching along each deletion-only path."""
     results = []
 
@@ -55,7 +55,13 @@ def evaluate(histories, full, stats):
         stats["solver_calls"] += 1
         stats["edges_sent_to_solver"] += sum(row.bit_count() for row in rows)
         owner = incremental.perfect_matching(rows, full, stats, owner)
-        return incremental.cycle_support(rows, owner, stats) if owner is not None else (0,) * len(rows)
+        if owner is None:
+            return (0,) * len(rows)
+        if old_support is None or affected_rows is None:
+            return incremental.cycle_support(rows, owner, stats)
+        active = affected_rows(rows, old_support)
+        stats["reused_cycle_rows"] += len(rows) - len(active)
+        return incremental.cycle_support(rows, owner, stats, active=active, prior_support=old_support)
 
     for history in histories:
         owner = None

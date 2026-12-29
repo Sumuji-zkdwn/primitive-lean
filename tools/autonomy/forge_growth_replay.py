@@ -13,6 +13,7 @@ from tools.autonomy import forge_growth_lazy_support as lazy_support
 from tools.autonomy import forge_growth_shared_support as shared_support
 from tools.autonomy import forge_growth_incremental_support as incremental_support
 from tools.autonomy import forge_growth_matching_repair as matching_repair
+from tools.autonomy import forge_growth_local_support as local_support
 from tools.autonomy import forge_probes as probes, forge_growth_screen as screen
 from tools.autonomy import forge_recombination as rc
 from tools.autonomy import forge_residual as residual
@@ -331,6 +332,16 @@ def matching_repair_generation(lib, rules, tip, previous):
     return seal_generation(probe, source)
 
 
+def local_support_generation(lib, rules, tip, previous):
+    gf.require(previous is not None and previous["digest"] == tip
+               and "matching_repair" in previous["probe"], "need the replayed matching repair checkpoint")
+    winner = matching.experiment(lib, rules)["winner"]
+    result = local_support.experiment(winner, previous["probe"]["matching_repair"])
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "local_support": result}
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: retro_generation(cache, lib, rules, tip),
     lambda cache, lib, rules, tip, previous: genome_generation(cache, lib, rules, tip),
@@ -344,6 +355,7 @@ GENERATION_RECIPES = (
     shared_support_generation,
     lambda cache, lib, rules, tip, previous: incremental_support_generation(lib, rules, tip, previous),
     lambda cache, lib, rules, tip, previous: matching_repair_generation(lib, rules, tip, previous),
+    lambda cache, lib, rules, tip, previous: local_support_generation(lib, rules, tip, previous),
 )
 
 
@@ -380,13 +392,15 @@ def main():
                    help="include deletion-only support transfer on N-queens")
     p.add_argument("--with-matching-repair", action="store_true",
                    help="include assignment witness repair on Latin-square paths")
+    p.add_argument("--with-local-support", action="store_true",
+                   help="include local cycle filtering on tournament slot assignments")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
     gf.require(not (args.with_city or args.with_retro or args.with_genome or args.with_eca
                     or args.with_algorithms or args.with_digits or args.with_matching or args.with_edge_support
                     or args.with_certified_support or args.with_lazy_support or args.with_shared_support
-                    or args.with_incremental_support or args.with_matching_repair)
+                    or args.with_incremental_support or args.with_matching_repair or args.with_local_support)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -409,6 +423,8 @@ def main():
                "incremental support replay requires the shared cofactor generation")
     gf.require(not args.with_matching_repair or (args.action == "verify" and args.with_incremental_support),
                "matching repair replay requires the incremental support generation")
+    gf.require(not args.with_local_support or (args.action == "verify" and args.with_matching_repair),
+               "local support replay requires the matching repair generation")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -441,7 +457,7 @@ def main():
         selected = (args.with_retro, args.with_genome, args.with_eca, args.with_algorithms,
                     args.with_digits, args.with_matching, args.with_edge_support, args.with_certified_support,
                     args.with_lazy_support, args.with_shared_support, args.with_incremental_support,
-                    args.with_matching_repair)
+                    args.with_matching_repair, args.with_local_support)
         for index, include in enumerate(selected):
             if not include:
                 continue

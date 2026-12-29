@@ -89,18 +89,22 @@ def perfect_matching(rows, full, stats, previous=None):
     return tuple(owner)
 
 
-def cycle_support(rows, owner, stats):
+def cycle_support(rows, owner, stats, *, active=None, prior_support=None):
     """Find every edge on a perfect matching using alternating cycles."""
-    reachable = [sum(1 << owner[bit.bit_length() - 1] for bit in edges(choices))
-                 for choices in rows]
-    for pivot in range(len(rows)):
-        for row in range(len(rows)):
+    active = range(len(rows)) if active is None else active
+    reachable = [0] * len(rows)
+    for row in active:
+        reachable[row] = sum(1 << owner[bit.bit_length() - 1] for bit in edges(rows[row]))
+    for pivot in active:
+        for row in active:
             stats["reachability_checks"] += 1
             if reachable[row] & (1 << pivot):
                 reachable[row] |= reachable[pivot]
-    return tuple(sum(bit for bit in edges(choices)
-                     if reachable[owner[bit.bit_length() - 1]] & (1 << row))
-                 for row, choices in enumerate(rows))
+    support = [0] * len(rows) if prior_support is None else list(prior_support)
+    for row in active:
+        support[row] = sum(bit for bit in edges(rows[row])
+                           if reachable[owner[bit.bit_length() - 1]] & (1 << row))
+    return tuple(support)
 
 
 def alternating_support(rows, full, stats):
