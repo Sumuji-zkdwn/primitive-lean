@@ -1,6 +1,6 @@
 from collections import Counter
 from copy import deepcopy
-from itertools import product
+from itertools import permutations, product
 import json
 import os
 from pathlib import Path
@@ -18,6 +18,21 @@ needs_genome = unittest.skipUnless((CACHE / "NC_045512.2.fasta").is_file(),
 
 
 class TestForgeGrowth(unittest.TestCase):
+    def test_assignment_counts_on_every_three_by_three_graph(self):
+        from tools.autonomy import forge_growth_assignment_count as counts
+        from tools.autonomy import forge_growth_incremental_support as incremental
+
+        orders = tuple(permutations(range(3)))
+        for rows in product(range(8), repeat=3):
+            expected = sum(all(mask & (1 << column) for mask, column in zip(rows, order))
+                           for order in orders)
+            support = incremental.alternating_support(rows, 7, Counter())
+            with self.subTest(rows=rows):
+                self.assertEqual(counts.ryser_count(rows), expected)
+                self.assertEqual(counts.subset_count(rows, Counter()), expected)
+                self.assertEqual(counts.component_count(rows, Counter()), expected)
+                self.assertEqual(counts.component_count(support, Counter()), expected)
+
     def test_root_primitives(self):
         for d in gf.DOMAINS:
             r.verify_primitives(d)
@@ -701,6 +716,26 @@ class TestSupportScreen(unittest.TestCase):
                                 solvers["support_only"]["augment_edge_visits"])
                 self.assertLess(solvers["local"]["edges_sent_to_solver"],
                                 solvers["padded"]["edges_sent_to_solver"])
+            count_path = BASE.parent / "v19/generation.json"
+            count_tip, counted = runner.replay_generation(CACHE, count_path, lib, rules,
+                                                           shift_tip, 15, shifted)
+            self.assertEqual(count_tip, counted["digest"])
+            self.assertEqual(counted["admitted"], [])
+            cohorts_count = counted["probe"]["assignment_count"]["cohorts"]
+            for cohort in cohorts_count.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertGreater(solvers["retained_support"]["sibling_restores"], 0)
+                self.assertLess(solvers["retained_support"]["augment_edge_visits"],
+                                solvers["cold_support"]["augment_edge_visits"])
+            cohorts_count["one_way/12"]["counts_sha256"] = "0" * 64
+            counted["digest"] = gf.digest({k: v for k, v in counted.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(counted))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, shift_tip, 15, shifted)
+
             cohorts_shift["8x12"]["solvers"]["local"]["retained_matching_edges"] += 1
             shifted["digest"] = gf.digest({k: v for k, v in shifted.items() if k != "digest"})
             with TemporaryDirectory() as td:

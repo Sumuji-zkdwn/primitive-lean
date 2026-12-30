@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --with-shared-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --with-local-support --with-branch-support --with-shift-support --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --with-local-support --with-branch-support --with-shift-support --with-assignment-count --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -722,9 +722,71 @@ deployment, actual demand or revenue.
 
 [Fifteenth sealed generation](../../tests/fixtures/forge_growth/v18/generation.json)
 
+## Counting complete assignments across deletions
+
+The sixteenth continuation reuses exact branch support to count every
+perfect assignment. [AtCoder O - Matching](https://atcoder.jp/contests/dp/tasks/dp_o?lang=en)
+asks for this count modulo a prime on one compatibility matrix. Here the
+answer is an exact integer at every node of a deletion tree. This supports
+asking how many complete assignments survive alternative restrictions.
+
+An edge outside the exact support occurs in no perfect matching, so pruning
+it leaves the count unchanged. The remaining bipartite components contribute
+independent factors. A component with different numbers of rows and columns
+rules out a perfect matching. A balanced component contributes a count
+computed by subset dynamic programming, visiting rows in ascending order of
+candidate count. The peak counts below measure cached subset states, excluding
+the assignment checkpoints, inputs, interpreter overhead and output lists.
+
+The independent reference evaluates Ryser's inclusion-exclusion formula,
+which sums over subsets of columns and uses no retained matching state.
+All four methods agree at all 336 distinct graphs in the generated cohorts.
+For size 10 and size 12, each family has eight compatibility matrices
+generated from fixed hashes. Each matrix seeds a tree with two
+single-edge-deletion children per interior node, to depth two. The three
+families are two isolated blocks, the same topology of blocks with edges in
+one direction between them, and unstructured hash-generated edges.
+Cross-block edges in the one-way family cannot appear in a perfect matching
+because the other block cannot send any rows back. This family tests whether
+support filtering exposes a split concealed by the raw graph. Each family
+was fixed before scoring. All 336 graphs are feasible. Separately, exhaust
+all 512 square graphs of size 3 against direct enumeration of the six
+permutations, including 265 infeasible graphs. The four public contest
+samples also agree after taking the modulus. No sample matrices are stored
+in this repository.
+
+| Family | Direct subset DP | Raw graph components | Cold exact support | Retained exact support |
+| --- | ---: | ---: | ---: | ---: |
+| Two isolated blocks | 47.14 ms | 7.25 ms | 14.87 ms | 14.05 ms |
+| One-way edges between blocks | 6.35 ms | 6.77 ms | 19.17 ms | 12.15 ms |
+| Unstructured | 187.87 ms | 190.45 ms | 199.06 ms | 197.06 ms |
+
+Python 3.12.16, one warm-up and nine timed repetitions in rotated method
+order. Each cell is the median for both prebuilt sizes in its family.
+Timing includes support and count computation. Tree construction and the
+independent reference are outside the timed interval. Retaining support and
+witnesses cuts augmenting edge visits from 15,701 to 2,451 compared with
+rebuilding them. In the one-way family at size 12, exact support cuts peak
+subset states from 122 to 63 against raw component factoring. Support
+filtering still loses to direct subset DP in elapsed time on that family.
+Raw component factoring wins on isolated blocks. The unstructured
+cohort shows no elapsed-time or peak-state advantage for retaining support
+over direct subset DP. The timings are descriptive for these inputs.
+
+Run the deterministic comparison from the repository root with
+`python -c 'from tools.autonomy.forge_growth_assignment_count import experiment; print(experiment())'`.
+Full replay first verifies v18, rebuilds all four count lists and rejects a
+changed output-table digest even with a recomputed receipt digest. The four
+count lists coincide over every cohort, so v19 adds no primitive map to the
+finite vocabulary. The generated and public sample inputs are now exposed.
+Contest correctness and this resource comparison provide no evidence of
+deployment, demand or revenue.
+
+[Sixteenth sealed generation](../../tests/fixtures/forge_growth/v19/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The fifteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The sixteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -744,9 +806,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v16/generation.json \
   --generation tests/fixtures/forge_growth/v17/generation.json \
   --generation tests/fixtures/forge_growth/v18/generation.json \
+  --generation tests/fixtures/forge_growth/v19/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval and shift-absence cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval, shift-absence and assignment-count cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.
