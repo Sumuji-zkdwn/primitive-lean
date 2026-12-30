@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-29",
+  "last_utc_day": "2026-12-30",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -1937,6 +1937,81 @@
       "previous_sha256": "2557eb4fe6dd616afce159552fc85e86285b06ba59ba4a3eaedb527847ac705c",
       "request_sha256": "b59b7a1a4e166a31b80e0b8c5d318c8fce0d122942b09c325ac78fb9aae82e02",
       "seed": "laakso",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": [
+        1
+      ]
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "fecc37f2afbd3eb99420bd981fb7ab1b842d88d5d52797b33d867a3ce91ec30f",
+      "comparison": "FINITE_PAIR_BEHAVIOR_PRESERVED",
+      "day": "2026-12-30",
+      "depth": 2,
+      "fingerprint": "4ff515068c702b9d33850f19f7bcde9203c44cdf7e7f045a1f3319f6c6547967",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "lean_sha256": "30b58dc1d37bf31b4c32082c6d9965df489226883e5968986054fc05db8b947d",
+      "model": {
+        "name": "fd_4ff515068c702b9d",
+        "observations": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "pair": [
+          3,
+          6
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            8,
+            6,
+            1,
+            2,
+            5,
+            4,
+            7,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            1,
+            7,
+            8
+          ],
+          [
+            0,
+            3,
+            4,
+            8,
+            6,
+            5,
+            2,
+            7,
+            1
+          ]
+        ]
+      },
+      "mutation": "compose_first_action",
+      "name": "fd_4ff515068c702b9d",
+      "outcome": "DISTINGUISHABLE",
+      "parent": "fd_d55bd761397eef49",
+      "previous_sha256": "ce3ce89937a726bb1554c1ca8ffd5469b91bacf333532aca64f948d182138554",
+      "request_sha256": "6d39acac8212fce9edbb6646af1836fea53405089da6d482a413841bc6645bbe",
+      "seed": "siphon",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": [
         1
