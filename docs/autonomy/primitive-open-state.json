@@ -1,5 +1,5 @@
 {
-  "last_utc_day": "2026-12-30",
+  "last_utc_day": "2026-12-31",
   "receipts": [
     {
       "chain_sha256": "418aea158b7fd9bfaff075e9955cf4debe27b771d474c3f7b8fd29e6ed6f383b",
@@ -3085,6 +3085,95 @@
       "status": "LEAN_VERIFIED_FINITE_MUTATION_ONLY",
       "upstream_head": "326a504eb3785bf80e6fe24ca1ffd904a16e865c68097d8167b76ad7be928354",
       "word": null
+    },
+    {
+      "chain_sha256": "9c03d5d9553630638d83bc6ccd4da4a7eb01a8574b3db2ce271271bedcd29034",
+      "day": "2026-12-31",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "po_f953f3a2635c2944cf53",
+      "lean_sha256": "f0ea57770840f39634190278cb0451c57436c41f4356abe9ea1d0a0f0ebc903b",
+      "model": {
+        "name": "fd_8068b496a980d5d5",
+        "observations": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "objective": "DISTINGUISHABILITY_CHANGED",
+      "outcome": "DISTINGUISHABLE",
+      "parameters": {
+        "dest": 2,
+        "state": 0
+      },
+      "parent": "v3:po_434715b57cb02e6095ef",
+      "previous_sha256": "d9c0b45bd56e838e48b56c3e1579d689efbd9d89a93dce42dc776fa9438398d7",
+      "request_sha256": "4ffb9ccdacc2f2275bbf0b642d44d4a78a51de4855b2dfd0fe4a72a24f87200e",
+      "root_kind": "EQUIVALENT",
+      "root_lean_sha256": "99307e20587eb5713ec2f543e04669e9696d60a2cc5dc358ae75f4225dd06833",
+      "root_model": {
+        "name": "fd_9eb56eac88a9ae43",
+        "observations": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "root_request_sha256": "9ce690c845751453515b792816647f881de860bd1efcdc382c3b4b0294310594",
+      "root_word": null,
+      "rule": "add_single_probe",
+      "score": 16,
+      "status": "LEAN_VERIFIED_FINITE_MUTATION_ONLY",
+      "upstream_head": "f663f015bfe52e4021ef5a1a3f5d5accd31ce823081514c5cb813672f2d8edf5",
+      "word": [
+        2
+      ]
     }
   ],
   "schema_version": 1
