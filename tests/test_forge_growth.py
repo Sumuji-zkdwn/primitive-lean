@@ -33,6 +33,23 @@ class TestForgeGrowth(unittest.TestCase):
                 self.assertEqual(counts.component_count(rows, Counter()), expected)
                 self.assertEqual(counts.component_count(support, Counter()), expected)
 
+    def test_schema_factors_on_every_three_by_three_deletion(self):
+        from tools.autonomy import forge_growth_schema_count as schema
+
+        orders = tuple(permutations(range(3)))
+        totals = {rows: sum(all(mask & (1 << col) for mask, col in zip(rows, order))
+                            for order in orders)
+                  for rows in product(range(8), repeat=3)}
+        subsets = {mask: tuple(sub for sub in range(8) if sub & mask == sub) for mask in range(8)}
+        stats = Counter()
+        for parent, expected in totals.items():
+            result, factors = schema.factor_step(parent, {}, stats)
+            self.assertEqual(result, expected, parent)
+            for child in product(*(subsets[mask] for mask in parent)):
+                result, _ = schema.factor_step(child, factors, stats)
+                self.assertEqual(result, totals[child], (parent, child))
+        self.assertGreater(stats["factor_hits"], 0)
+
     def test_root_primitives(self):
         for d in gf.DOMAINS:
             r.verify_primitives(d)
@@ -728,6 +745,28 @@ class TestSupportScreen(unittest.TestCase):
                 self.assertGreater(solvers["retained_support"]["sibling_restores"], 0)
                 self.assertLess(solvers["retained_support"]["augment_edge_visits"],
                                 solvers["cold_support"]["augment_edge_visits"])
+            schema_path = BASE.parent / "v20/generation.json"
+            schema_tip, inferred = runner.replay_generation(CACHE, schema_path, lib, rules, count_tip, 16, counted)
+            self.assertEqual(schema_tip, inferred["digest"])
+            self.assertEqual(inferred["admitted"], [])
+            cohorts_schema = inferred["probe"]["schema_count"]["cohorts"]
+            for cohort in cohorts_schema.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertGreater(cohort["distinct_infeasible_graphs"], 0)
+                self.assertGreater(solvers["retained_factors"]["factor_hits"], 0)
+                self.assertEqual(solvers["retained_factors"]["augment_edge_visits"],
+                                 solvers["retained_support"]["augment_edge_visits"])
+                self.assertLess(solvers["retained_factors"]["subset_states"],
+                                solvers["retained_support"]["subset_states"])
+            cohorts_schema["separate/12"]["solvers"]["retained_factors"]["factor_hits"] += 1
+            inferred["digest"] = gf.digest({k: v for k, v in inferred.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(inferred))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, count_tip, 16, counted)
+
             cohorts_count["one_way/12"]["counts_sha256"] = "0" * 64
             counted["digest"] = gf.digest({k: v for k, v in counted.items() if k != "digest"})
             with TemporaryDirectory() as td:

@@ -10,7 +10,7 @@ Use Python 3.12 from the repository root. The core uses only the standard librar
 export FORGE_GROWTH_CACHE="$(mktemp -d)/inputs"
 python3 -m tools.autonomy.forge_growth_replay fetch --with-city --with-retro --with-genome --with-digits --with-shared-support --cache "$FORGE_GROWTH_CACHE"
 python3 -m unittest discover -s tests -p test_forge_growth.py -v
-python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --with-local-support --with-branch-support --with-shift-support --with-assignment-count --cache "$FORGE_GROWTH_CACHE"
+python3 -m tools.autonomy.forge_growth_replay verify --with-city --with-retro --with-genome --with-eca --with-algorithms --with-digits --with-matching --with-edge-support --with-certified-support --with-lazy-support --with-shared-support --with-incremental-support --with-matching-repair --with-local-support --with-branch-support --with-shift-support --with-assignment-count --with-schema-count --cache "$FORGE_GROWTH_CACHE"
 python3 -m tools.autonomy.forge_growth_replay apply --cache "$FORGE_GROWTH_CACHE" --operator residual/signal4/01 --value 18
 python3 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
 python3 -m tools.autonomy.forge_growth_audit tests/fixtures/forge_growth/v1 --data "$FORGE_GROWTH_CACHE"
@@ -784,9 +784,66 @@ deployment, demand or revenue.
 
 [Sixteenth sealed generation](../../tests/fixtures/forge_growth/v19/generation.json)
 
+## Reusing assignment counts across schema observations
+
+The seventeenth continuation carries both the v19 matching state and the
+count of each connected component down an observation tree. The current
+component reuses a factor only when its sorted tuple of row masks, with the
+original column labels, equals a key in the immediate parent's state.
+This equality gives the same bipartite graph up to row order and therefore
+the same permanent. Each current component contributes one factor to the
+product. Children build their own factor maps, so both siblings can read
+the same parent after a conflict. At depth \(d\), the active path retains
+at most \(dn\) row masks across factor keys, in addition to matching
+checkpoints, integer counts and Python containers. The exponential subset
+cache is still local to a single component evaluation.
+
+[Advent of Code Day 16](https://adventofcode.com/2020/day/16) motivates
+counting how many assignments of field names to columns survive observations.
+The generated data contain two intervals per field, 8 or 12 fields, eight
+schemas per size and family, and one anchor record per schema. The
+separate family takes anchor values from two disjoint bands and varies one
+column per branch. The overlapping family starts in a common band and
+varies three columns per branch. Each depth-three binary tree also has a
+root child that forces two columns to take the same field. Every
+individual value in that child satisfies some field rule. Each node
+intersects the new record's compatible fields with the preceding domains.
+No puzzle text, input or outside records are stored in the receipt.
+
+Four methods agree with independent Ryser inclusion-exclusion on all 512
+snapshots. Within-cohort deduplication leaves 298 graphs across the four
+cohorts, including 30 infeasible graphs. The generated observations are now
+exposed. A permutation test checks all 19,683 parent-to-child deletion
+transitions on 3×3 graphs. Replay rejects a changed factor-hit counter even
+after its receipt digest is recomputed.
+
+| Method | Subset DP states | Parent factor hits | Separate median ms | Overlapping median ms |
+| --- | ---: | ---: | ---: | ---: |
+| Direct subset DP | 589,813 | 0 | 85.16 | 385.60 |
+| Reuse factors on raw domains | 361,169 | 431 | 3.42 | 310.32 |
+| Retain exact support, recompute every factor | 458,412 | 0 | 16.24 | 400.95 |
+| Retain exact support and reuse parent factors | 360,895 | 458 | 8.50 | 323.25 |
+
+Python 3.12.16, one warm-up and nine measured repetitions in rotated
+method order. Each family timing covers both sizes and includes support
+and count computation where applicable. Tree generation and the oracle
+are outside the timed interval. With exact support held fixed, removing
+factor reuse increases subset states by 97,517. With factor reuse held
+fixed, raw domains win in elapsed time in each family. The overlapping
+12-field cohort still visits up to 4,096 subset states for a single
+component. The four methods produce one distinct output table over the
+complete workload, so the generation has an empty admission list.
+
+Run the schema comparison directly with
+`python -c 'from tools.autonomy.forge_growth_schema_count import experiment; print(experiment())'`.
+The experiment tests exact ambiguity counting on synthetic data. Outside
+use, demand and revenue remain unverified.
+
+[Seventeenth sealed generation](../../tests/fixtures/forge_growth/v20/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The sixteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The seventeen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -807,9 +864,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v17/generation.json \
   --generation tests/fixtures/forge_growth/v18/generation.json \
   --generation tests/fixtures/forge_growth/v19/generation.json \
+  --generation tests/fixtures/forge_growth/v20/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval, shift-absence and assignment-count cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval, shift-absence, assignment-count and schema-count cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

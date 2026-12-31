@@ -44,8 +44,17 @@ def subset_count(rows, stats):
 
 def component_count(rows, stats):
     """Multiply counts on disjoint row-column components of a square graph."""
-    if any(row == 0 for row in rows):
+    components = balanced_components(rows)
+    if components is None:
         return 0
+    stats["components"] += len(components)
+    return prod(subset_count(component, stats) for component in components)
+
+
+def balanced_components(rows):
+    """Return row masks grouped by connectivity, or None when balance fails."""
+    if any(row == 0 for row in rows):
+        return None
     pending = list(rows)
     components = []
     while pending:
@@ -59,10 +68,9 @@ def component_count(rows, stats):
             for row in linked:
                 columns |= row
         if columns.bit_count() != len(component):
-            return 0
+            return None
         components.append(component)
-    stats["components"] += len(components)
-    return prod(subset_count(rows, stats) for rows in components)
+    return components
 
 
 def partition_rows(rows, columns):
