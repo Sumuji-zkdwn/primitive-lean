@@ -969,9 +969,75 @@ and revenue remain unverified.
 
 [Nineteenth sealed generation](../../tests/fixtures/forge_growth/v22/generation.json)
 
+## Grouping candidates by their remaining compatibilities
+
+The twentieth continuation reuses v22's column neighborhoods and the
+retained matching and component factors. Each state counts the unused
+labeled candidates in each class, now defined by compatibility with
+the remaining rows. Once a row has been assigned, remove its bit from
+every signature, sum the counts of newly identical classes, and
+discard candidates with no remaining compatible row.
+
+For any two partial assignments with the same remaining counts, a
+bijection within each class matches the possible next choices and
+completions. A class with `u` unused candidates contributes `u` labeled
+choices when eligible for the current row. Those choices all lead to
+the same projected state, so the forward DP adds `u` times the
+incoming count to that state. This also covers rectangular boards:
+unused candidates after the last row require no assignment.
+
+Independent deterministic deletion trees cover 6×12 and 8×12 boards
+with separate pools, a shared pool, or a shared pool where three
+scarcer rows distinguish candidates that may agree later. All 720
+snapshots match the independent column DP. Deduplication by exact row
+masks within cohorts leaves 638 graphs, including 19 infeasible graphs.
+The direct permutations tests cover all 64 graphs at 2×3 and all 4,096
+at 3×4, and also check the retained path on all 729 deletions at 2×3.
+
+| Candidate pools | v22 states | Remaining-row states with factors | Remaining-row states without factors | v22 ms | Remaining-row ms with factors | Remaining-row ms without factors | Column DP ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Separate | 3,223 | 1,403 | 3,140 | 24.63 | 27.62 | 36.02 | 63.02 |
+| Shared | 216,119 | 27,332 | 29,979 | 272.62 | 99.05 | 104.37 | 97.06 |
+| Shared with late merges | 204,194 | 6,516 | 6,941 | 430.68 | 46.66 | 50.66 | 131.99 |
+
+Python 3.12.16, one warm-up and nine repeats in rotated method order.
+Medians cover both board sizes in each family. Time includes
+counting and traversal, with tree generation outside the timed
+interval. State totals count v22 cache misses and distinct forward
+states at each depth, respectively. The peak forward-state counter
+measures one frontier and excludes the next frontier under construction.
+Removing inherited factors while preserving matching checkpoints raises
+the new total from 35,251 to 40,060 states. The new representation is
+slower than v22 on separate pools, and ordinary column DP is slightly
+faster on the shared pool. The strongest gain appears when candidates
+become interchangeable after the scarcer rows are assigned.
+
+Two public checks probe applications with different input semantics.
+For [AtCoder O - Matching](https://atcoder.jp/contests/dp/tasks/dp_o?lang=en),
+samples 1–3 give 3, 1 and 0 exact matchings. For the 5×5 example in
+[Project Euler 345](https://projecteuler.net/problem=345), keep only
+entries at or above a suitability threshold. Thresholds 100, 200,
+300, 350 and 400 leave 46, 21, 14, 3 and 2 complete assignments.
+Direct permutations and column DP agree in both checks. The first
+checks an exact count against the published small modular answers.
+The second illustrates measuring how a minimum suitability rule
+affects choice in a scored allocation. The repository records the
+derived counts and source links.
+
+Run the deterministic comparison with
+`python -c 'from tools.autonomy.forge_growth_suffix_count import experiment; print(experiment())'`.
+Replay verifies v22 before recomputing v23 and rejects a changed
+suffix-merge counter even after the receipt digest is recomputed.
+Each cohort has one distinct count table across all solvers and admits
+zero finite operators. The synthetic seeds and public examples are
+exposed regression inputs. External use, demand and revenue are
+unverified.
+
+[Twentieth sealed generation](../../tests/fixtures/forge_growth/v23/generation.json)
+
 ## Continue on this branch
 
-The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The nineteen sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
+The replay command restores both layers, including the three experimental corrections, with 336 grid and 163 signal maps. The twenty sealed follow-up generations admit nothing, so those counts do not increase. For a fresh application, give the next generation a JSON list with 1–12 tasks. Each task has a unique name, a domain (grid3 or signal4) and train, dev and test arrays with 8–8,192 integer input/output pairs per split. The file must fit in 500,000 bytes. Use disjoint source groups and freeze the split before searching. Bits are packed least-significant site first, as in Generic Forge.
 
 ```sh
 python3 -m tools.autonomy.forge_growth_replay probe \
@@ -995,9 +1061,10 @@ python3 -m tools.autonomy.forge_growth_replay probe \
   --generation tests/fixtures/forge_growth/v20/generation.json \
   --generation tests/fixtures/forge_growth/v21/generation.json \
   --generation tests/fixtures/forge_growth/v22/generation.json \
+  --generation tests/fixtures/forge_growth/v23/generation.json \
   --extra new-probes.json --out candidate.json
 ```
 
-The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval, shift-absence, assignment-count, schema-count, injection-count and grouped-count cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
+The probe rebuilds the accepted experimental vocabulary, reuses learned rules and considers one new map per domain. It emits an isolated proposal and test scores. No automatic promotion occurs. The font, genome, cellular-automaton, finite-algorithm, digit, matching, both edge-filtering, Sudoku, N-queens, Latin-square, tournament, all-interval, shift-absence, assignment-count, schema-count, injection-count, grouped-count and suffix-count cohorts are exposed regression data. For additional first-layer rounds only, use the independent forge_growth grow command with --previous, a higher --rounds value up to 16 and a fresh output directory. Changing the task deck requires a new evaluation cohort.
 
 Keep the existing evidence readable when adding layers. Record negative results and investigate saturation before widening budgets. Independent data, stronger baselines, measured resource costs and evidence of outside use matter more than operator count. No customer records belong in this repository.

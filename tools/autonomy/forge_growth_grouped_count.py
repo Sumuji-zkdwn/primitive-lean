@@ -16,15 +16,21 @@ SCENARIOS = 8
 DEPTH = 3
 
 
-def grouped_count(rows, stats):
-    """Track one used-count per column class, weighting by unused labeled columns."""
-    ordered = sorted(rows, key=int.bit_count)
+def column_neighborhoods(ordered):
+    """Map each active labeled column to the rows that can use it."""
     neighborhoods = {}
     for index, row in enumerate(ordered):
         while row:
             column = row & -row
             row ^= column
             neighborhoods[column] = neighborhoods.get(column, 0) | (1 << index)
+    return neighborhoods
+
+
+def grouped_count(rows, stats):
+    """Track one used-count per column class, weighting by unused labeled columns."""
+    ordered = sorted(rows, key=int.bit_count)
+    neighborhoods = column_neighborhoods(ordered)
     capacities = Counter(neighborhoods.values())
     if len(capacities) == len(neighborhoods):
         return assignment.subset_count(rows, stats)
