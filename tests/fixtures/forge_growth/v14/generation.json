@@ -1,0 +1,220 @@
+{
+  "admitted": [],
+  "digest": "6f5c7b562c1dd4199bfc4331ae8916e0543934e797185f6d1b95ac718e557335",
+  "parent": "3f7c28f22c980110e6ff5252014e92f1ff003c6d393a3e8b253c39fd91af139c",
+  "probe": {
+    "incremental_support": {
+      "cohorts": {
+        "8": {
+          "distinct_graphs": 216,
+          "distinct_histories": 62,
+          "distinct_infeasible_graphs": 38,
+          "distinct_output_tables": 1,
+          "histories_sha256": "43634440de88924d6df7fea6b208b4c9dac16f8bea46a0975dcec0c5059d7ee7",
+          "solvers": {
+            "alternating_cycles": {
+              "augment_edge_visits": 7031,
+              "edges_sent_to_solver": 10830,
+              "exact_snapshots": 368,
+              "reachability_checks": 21120,
+              "solver_calls": 368
+            },
+            "incremental_alternating": {
+              "augment_edge_visits": 6751,
+              "discarded_before_search": 90,
+              "edges_sent_to_solver": 10455,
+              "empty_row_shortcuts": 28,
+              "exact_snapshots": 368,
+              "reachability_checks": 20608,
+              "reused_support": 14,
+              "solver_calls": 326
+            },
+            "incremental_lazy": {
+              "cache_hits": 7896,
+              "cache_misses": 23690,
+              "discarded_before_search": 90,
+              "edges_sent_to_solver": 10455,
+              "empty_row_shortcuts": 28,
+              "exact_snapshots": 368,
+              "fallbacks": 178,
+              "max_unit_cache_entries": 138,
+              "minor_calls": 2421,
+              "parent_reads": 142,
+              "permutation_checks": 507,
+              "reused_support": 14,
+              "solver_calls": 326
+            },
+            "incremental_packed": {
+              "cache_hits": 7896,
+              "cache_misses": 23690,
+              "discarded_before_search": 90,
+              "edges_sent_to_solver": 10455,
+              "empty_row_shortcuts": 28,
+              "exact_snapshots": 368,
+              "max_unit_cache_entries": 138,
+              "minor_calls": 2421,
+              "reused_support": 14,
+              "solver_calls": 326
+            },
+            "incremental_parent_removed": {
+              "cache_hits": 7896,
+              "cache_misses": 23690,
+              "discarded_before_search": 90,
+              "edges_sent_to_solver": 10455,
+              "empty_row_shortcuts": 28,
+              "exact_snapshots": 368,
+              "fallbacks": 264,
+              "max_unit_cache_entries": 138,
+              "minor_calls": 2421,
+              "permutation_checks": 639,
+              "reused_support": 14,
+              "solver_calls": 326
+            },
+            "shared_lazy": {
+              "cache_hits": 7944,
+              "cache_misses": 24342,
+              "edges_sent_to_solver": 10830,
+              "exact_snapshots": 368,
+              "fallbacks": 193,
+              "max_unit_cache_entries": 138,
+              "minor_calls": 2459,
+              "parent_reads": 146,
+              "permutation_checks": 540,
+              "solver_calls": 368
+            }
+          },
+          "support_sha256": "20fe0b90b853b7ceeaac6b4dff04346a9048c616ed06abc85b0d2523311bf08a"
+        },
+        "9": {
+          "distinct_graphs": 230,
+          "distinct_histories": 63,
+          "distinct_infeasible_graphs": 13,
+          "distinct_output_tables": 1,
+          "histories_sha256": "5d08225c7507eee5930bd78036f68bd5ab8573b32653112728b725d883e722d5",
+          "solvers": {
+            "alternating_cycles": {
+              "augment_edge_visits": 9411,
+              "edges_sent_to_solver": 14847,
+              "exact_snapshots": 377,
+              "reachability_checks": 29484,
+              "solver_calls": 377
+            },
+            "incremental_alternating": {
+              "augment_edge_visits": 9344,
+              "discarded_before_search": 22,
+              "edges_sent_to_solver": 14707,
+              "empty_row_shortcuts": 9,
+              "exact_snapshots": 377,
+              "reachability_checks": 29403,
+              "reused_support": 1,
+              "solver_calls": 367
+            },
+            "incremental_lazy": {
+              "cache_hits": 11722,
+              "cache_misses": 38922,
+              "discarded_before_search": 22,
+              "edges_sent_to_solver": 14707,
+              "empty_row_shortcuts": 9,
+              "exact_snapshots": 377,
+              "fallbacks": 147,
+              "max_unit_cache_entries": 202,
+              "minor_calls": 2831,
+              "parent_reads": 148,
+              "permutation_checks": 463,
+              "reused_support": 1,
+              "solver_calls": 367
+            },
+            "incremental_packed": {
+              "cache_hits": 11722,
+              "cache_misses": 38922,
+              "discarded_before_search": 22,
+              "edges_sent_to_solver": 14707,
+              "empty_row_shortcuts": 9,
+              "exact_snapshots": 377,
+              "max_unit_cache_entries": 202,
+              "minor_calls": 2831,
+              "reused_support": 1,
+              "solver_calls": 367
+            },
+            "incremental_parent_removed": {
+              "cache_hits": 11722,
+              "cache_misses": 38922,
+              "discarded_before_search": 22,
+              "edges_sent_to_solver": 14707,
+              "empty_row_shortcuts": 9,
+              "exact_snapshots": 377,
+              "fallbacks": 244,
+              "max_unit_cache_entries": 202,
+              "minor_calls": 2831,
+              "permutation_checks": 620,
+              "reused_support": 1,
+              "solver_calls": 367
+            },
+            "shared_lazy": {
+              "cache_hits": 11728,
+              "cache_misses": 39176,
+              "edges_sent_to_solver": 14847,
+              "exact_snapshots": 377,
+              "fallbacks": 161,
+              "max_unit_cache_entries": 202,
+              "minor_calls": 2850,
+              "parent_reads": 151,
+              "permutation_checks": 500,
+              "solver_calls": 377
+            }
+          },
+          "support_sha256": "f923a0e3b0a5a09af542a4b23c0efad8a6619f3f772374f3608c6a3630d9dbad"
+        }
+      },
+      "minor_domain": {
+        "base_keys": 12,
+        "deferred_entries": 1,
+        "deferred_keys": 1,
+        "distinct_completed_tables": 1,
+        "distinct_partial_tables": 3,
+        "inputs": 512,
+        "routes": {
+          "eager": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 512,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "lazy": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 90,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "packed": {
+            "fallbacks": 0,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "cca6b40315a60e99cfccf027ea8e1839162a4c54a40e8feb990d43458935c964",
+            "permutation_checks": 0
+          },
+          "parent_removed": {
+            "fallbacks": 135,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d",
+            "permutation_checks": 508
+          }
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621"
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "3f7c28f22c980110e6ff5252014e92f1ff003c6d393a3e8b253c39fd91af139c"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "placement_limit": 5,
+    "reference": "https://www.csplib.org/Problems/prob054/",
+    "walk_seeds_per_size": 64
+  }
+}

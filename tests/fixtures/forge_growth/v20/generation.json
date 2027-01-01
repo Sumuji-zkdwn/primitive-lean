@@ -1,0 +1,242 @@
+{
+  "admitted": [],
+  "digest": "9d1da98e9e21b59c1c3fcb219a7195290f166326ee1896a38f99592ca1808c35",
+  "parent": "f567f341dfaaf1fd8873dcc9c768d25f2fd94b9a96f2c30847b02064b001a352",
+  "probe": {
+    "proposal": {
+      "decisions": [],
+      "parent": "f567f341dfaaf1fd8873dcc9c768d25f2fd94b9a96f2c30847b02064b001a352"
+    },
+    "schema_count": {
+      "cohorts": {
+        "overlapping/12": {
+          "counts_sha256": "4e91f7a6c46b4d08268d5766b39f959bfeb20e3c86daab53dda8e0d719a3a1fc",
+          "distinct_graphs": 99,
+          "distinct_infeasible_graphs": 8,
+          "distinct_output_tables": 1,
+          "observations_sha256": "f4e44417d63a75498bc878840f6db3def8954994278116290fb4301afa3aee7e",
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 128,
+              "peak_subset_states": 4096,
+              "subset_states": 416590
+            },
+            "raw_factors": {
+              "exact_snapshots": 128,
+              "factor_calls": 107,
+              "factor_hits": 21,
+              "peak_factor_row_masks": 48,
+              "peak_subset_states": 4096,
+              "subset_states": 338671
+            },
+            "retained_factors": {
+              "augment_edge_visits": 1002,
+              "discarded_before_search": 14,
+              "edges_sent_to_solver": 13762,
+              "exact_snapshots": 128,
+              "factor_calls": 103,
+              "factor_hits": 23,
+              "peak_factor_row_masks": 48,
+              "peak_subset_states": 4096,
+              "reachability_checks": 14256,
+              "retained_matching_edges": 1125,
+              "reused_support": 21,
+              "solver_calls": 107,
+              "subset_states": 338735
+            },
+            "retained_support": {
+              "augment_edge_visits": 1002,
+              "components": 126,
+              "discarded_before_search": 14,
+              "edges_sent_to_solver": 13762,
+              "exact_snapshots": 128,
+              "peak_checkpoints": 4,
+              "peak_subset_states": 4096,
+              "reachability_checks": 14256,
+              "retained_matching_edges": 1125,
+              "reused_support": 21,
+              "sibling_restores": 64,
+              "solver_calls": 107,
+              "subset_states": 416556
+            }
+          },
+          "trees_sha256": "de284060811cc673695864d8b97a01e9616eb3cf581a85b0c7dd675ab90ebc97"
+        },
+        "overlapping/8": {
+          "counts_sha256": "29356060f3c48241297d4eb716fe8d2489f6189ff800e8aebda1f24513ef81ad",
+          "distinct_graphs": 95,
+          "distinct_infeasible_graphs": 6,
+          "distinct_output_tables": 1,
+          "observations_sha256": "46d5c51befbd4e3c3e8a675ac1adfcd99b11f72a1c2896f47b6c7047cf56ec08",
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 128,
+              "peak_subset_states": 256,
+              "subset_states": 23612
+            },
+            "raw_factors": {
+              "exact_snapshots": 128,
+              "factor_calls": 105,
+              "factor_hits": 23,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 256,
+              "subset_states": 18454
+            },
+            "retained_factors": {
+              "augment_edge_visits": 607,
+              "discarded_before_search": 49,
+              "edges_sent_to_solver": 5520,
+              "exact_snapshots": 128,
+              "factor_calls": 102,
+              "factor_hits": 36,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 256,
+              "reachability_checks": 6016,
+              "retained_matching_edges": 678,
+              "reused_support": 26,
+              "solver_calls": 102,
+              "subset_states": 18133
+            },
+            "retained_support": {
+              "augment_edge_visits": 607,
+              "components": 138,
+              "discarded_before_search": 49,
+              "edges_sent_to_solver": 5520,
+              "exact_snapshots": 128,
+              "peak_checkpoints": 4,
+              "peak_subset_states": 256,
+              "reachability_checks": 6016,
+              "retained_matching_edges": 678,
+              "reused_support": 26,
+              "sibling_restores": 64,
+              "solver_calls": 102,
+              "subset_states": 23518
+            }
+          },
+          "trees_sha256": "dd5db466c8cb1885e1d0f572f9154df74f53cc529a5b82f94f4c5a4729ca5469"
+        },
+        "separate/12": {
+          "counts_sha256": "3adddec88eda31c3c6022fa07188c6a462fd86bf455ae071f374b3fce6deb8f1",
+          "distinct_graphs": 56,
+          "distinct_infeasible_graphs": 8,
+          "distinct_output_tables": 1,
+          "observations_sha256": "d999c10e95ea3f3bf46f1ab72892c5f7e772963e6e2275dd77b4bf182fdf93ed",
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 128,
+              "peak_subset_states": 1695,
+              "subset_states": 138373
+            },
+            "raw_factors": {
+              "exact_snapshots": 128,
+              "factor_calls": 64,
+              "factor_hits": 192,
+              "peak_factor_row_masks": 48,
+              "peak_subset_states": 64,
+              "subset_states": 3323
+            },
+            "retained_factors": {
+              "augment_edge_visits": 440,
+              "discarded_before_search": 30,
+              "edges_sent_to_solver": 3813,
+              "exact_snapshots": 128,
+              "factor_calls": 59,
+              "factor_hits": 190,
+              "peak_factor_row_masks": 48,
+              "peak_subset_states": 64,
+              "reachability_checks": 6912,
+              "retained_matching_edges": 543,
+              "reused_support": 72,
+              "solver_calls": 56,
+              "subset_states": 3310
+            },
+            "retained_support": {
+              "augment_edge_visits": 440,
+              "components": 249,
+              "discarded_before_search": 30,
+              "edges_sent_to_solver": 3813,
+              "exact_snapshots": 128,
+              "peak_checkpoints": 4,
+              "peak_subset_states": 64,
+              "reachability_checks": 6912,
+              "retained_matching_edges": 543,
+              "reused_support": 72,
+              "sibling_restores": 64,
+              "solver_calls": 56,
+              "subset_states": 14768
+            }
+          },
+          "trees_sha256": "70c6cfb0b4e69be6004f7a649b49060c6a546a46149b34ce8d46c118f7d3180d"
+        },
+        "separate/8": {
+          "counts_sha256": "23f8f2248b723781fba716d999de5ef34f3a0d7aba6d7d4894033cf8841970ce",
+          "distinct_graphs": 48,
+          "distinct_infeasible_graphs": 8,
+          "distinct_output_tables": 1,
+          "observations_sha256": "8c0d58500fc55d5c31a70b52b08ba9c18bd90754323feb596a33d8475c7e44bb",
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 128,
+              "peak_subset_states": 126,
+              "subset_states": 11238
+            },
+            "raw_factors": {
+              "exact_snapshots": 128,
+              "factor_calls": 61,
+              "factor_hits": 195,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 16,
+              "subset_states": 721
+            },
+            "retained_factors": {
+              "augment_edge_visits": 239,
+              "discarded_before_search": 64,
+              "edges_sent_to_solver": 1534,
+              "exact_snapshots": 128,
+              "factor_calls": 67,
+              "factor_hits": 209,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 16,
+              "reachability_checks": 2880,
+              "retained_matching_edges": 330,
+              "reused_support": 75,
+              "solver_calls": 53,
+              "subset_states": 717
+            },
+            "retained_support": {
+              "augment_edge_visits": 239,
+              "components": 276,
+              "discarded_before_search": 64,
+              "edges_sent_to_solver": 1534,
+              "exact_snapshots": 128,
+              "peak_checkpoints": 4,
+              "peak_subset_states": 16,
+              "reachability_checks": 2880,
+              "retained_matching_edges": 330,
+              "reused_support": 75,
+              "sibling_restores": 64,
+              "solver_calls": 53,
+              "subset_states": 3570
+            }
+          },
+          "trees_sha256": "d2dc3afac3f6271a28468e8a035d97a26bd84ff60223b45b1749b84f58d7aac6"
+        }
+      }
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "binary_depth": 3,
+    "families": [
+      "separate",
+      "overlapping"
+    ],
+    "reference": "https://adventofcode.com/2020/day/16",
+    "root_conflict_children": 1,
+    "scenarios_per_family_and_size": 8,
+    "sizes": [
+      8,
+      12
+    ]
+  }
+}

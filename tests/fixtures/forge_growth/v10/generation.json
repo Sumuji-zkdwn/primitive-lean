@@ -1,0 +1,61 @@
+{
+  "admitted": [],
+  "digest": "5331079448fe9a23fad7d6ae297c590bad5bf98e496133331da552d01ab35f22",
+  "parent": "46162d1abd7f37ceb21b66b863c2a70ad6eb9b2f55b94a53a37143e4c537ac20",
+  "probe": {
+    "edge_support": {
+      "distinct_tables": 4,
+      "filters": {
+        "exact": {
+          "exact_masks": 65536,
+          "graphs_changed_from_inherited": 34962,
+          "kept_unsupported_edges": 0,
+          "lost_supported_edges": 0,
+          "table_sha256": "9429dd39f6822edadfcddb41989bd93f59cf5048b66ccc094e84a2c6e8391446"
+        },
+        "inherited": {
+          "exact_masks": 30574,
+          "graphs_changed_from_inherited": 0,
+          "kept_unsupported_edges": 12288,
+          "lost_supported_edges": 58368,
+          "table_sha256": "e3152af3030171d2642437b395f4a72f2db6848eb079954e8b0d5a227cb07f2e"
+        },
+        "no_isolated_minor": {
+          "exact_masks": 53284,
+          "graphs_changed_from_inherited": 31830,
+          "kept_unsupported_edges": 18432,
+          "lost_supported_edges": 0,
+          "table_sha256": "a23f35ab04f1da00665588c38a46295e69112a7d893b62d52facd81fd22c9c03"
+        },
+        "parent_removed": {
+          "exact_masks": 7444,
+          "graphs_changed_from_inherited": 63758,
+          "kept_unsupported_edges": 271360,
+          "lost_supported_edges": 0,
+          "table_sha256": "c546a7acaebc6fea1813f78950c60c5edd9f2f5803f80d20ef7aaff065614482"
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621",
+      "resources": {
+        "cofactor_calls_per_graph_at_most": 16,
+        "direct_learned_bytes": 0,
+        "direct_permutations_per_graph": 24,
+        "inherited_classifier_bytes": 64
+      }
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "46162d1abd7f37ceb21b66b863c2a70ad6eb9b2f55b94a53a37143e4c537ac20"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "family": "support of every edge in balanced 4-by-4 all-different constraints",
+    "graph_encoding": "bit 4*r+c denotes row r can take value c",
+    "graphs": 65536,
+    "graphs_with_matching": 37823,
+    "present_edges": 524288,
+    "reference": "https://cdn.aaai.org/AAAI/1994/AAAI94-055.pdf",
+    "verification": "union of 24 permutation masks equals exact 3-by-3 cofactor filtering"
+  }
+}

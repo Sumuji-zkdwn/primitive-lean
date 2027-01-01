@@ -1,0 +1,166 @@
+{
+  "admitted": [],
+  "digest": "249b1c275127ed8145f9919b4c731077564342c7c2d94466d7b19248a2c34a02",
+  "parent": "5331079448fe9a23fad7d6ae297c590bad5bf98e496133331da552d01ab35f22",
+  "probe": {
+    "certified_support": {
+      "certification": {
+        "certified_inputs": {
+          "certified_parent": 386,
+          "parent_removed": 377
+        },
+        "changed_routes": 9,
+        "distinct_partial_tables": 2,
+        "guard_entries": {
+          "certified_parent": 15,
+          "parent_removed": 12
+        },
+        "inputs": 512,
+        "partial_table_sha256": {
+          "certified_parent": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+          "parent_removed": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d"
+        }
+      },
+      "counts": {
+        "128": {
+          "graphs_with_matching": 708,
+          "present_edges": 12639,
+          "solvers": {
+            "certified_parent": {
+              "exact_masks": 1024,
+              "fallbacks": 2686,
+              "match3_calls": 10014,
+              "pattern_checks": 9948
+            },
+            "exact_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 10014,
+              "match3_calls": 10014,
+              "pattern_checks": 36325
+            },
+            "packed_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 0,
+              "match3_calls": 10014,
+              "pattern_checks": 0
+            },
+            "parent_removed": {
+              "exact_masks": 1024,
+              "fallbacks": 2905,
+              "match3_calls": 10014,
+              "pattern_checks": 10440
+            }
+          }
+        },
+        "179": {
+          "graphs_with_matching": 997,
+          "present_edges": 17857,
+          "solvers": {
+            "certified_parent": {
+              "exact_masks": 1024,
+              "fallbacks": 1235,
+              "match3_calls": 17714,
+              "pattern_checks": 4802
+            },
+            "exact_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 17714,
+              "match3_calls": 17714,
+              "pattern_checks": 40669
+            },
+            "packed_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 0,
+              "match3_calls": 17714,
+              "pattern_checks": 0
+            },
+            "parent_removed": {
+              "exact_masks": 1024,
+              "fallbacks": 1360,
+              "match3_calls": 17714,
+              "pattern_checks": 5112
+            }
+          }
+        },
+        "51": {
+          "graphs_with_matching": 27,
+          "present_edges": 5163,
+          "solvers": {
+            "certified_parent": {
+              "exact_masks": 1024,
+              "fallbacks": 119,
+              "match3_calls": 647,
+              "pattern_checks": 417
+            },
+            "exact_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 647,
+              "match3_calls": 647,
+              "pattern_checks": 3484
+            },
+            "packed_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 0,
+              "match3_calls": 647,
+              "pattern_checks": 0
+            },
+            "parent_removed": {
+              "exact_masks": 1024,
+              "fallbacks": 120,
+              "match3_calls": 647,
+              "pattern_checks": 418
+            }
+          }
+        },
+        "90": {
+          "graphs_with_matching": 293,
+          "present_edges": 9043,
+          "solvers": {
+            "certified_parent": {
+              "exact_masks": 1024,
+              "fallbacks": 1360,
+              "match3_calls": 4348,
+              "pattern_checks": 5131
+            },
+            "exact_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 4348,
+              "match3_calls": 4348,
+              "pattern_checks": 19767
+            },
+            "packed_cofactor": {
+              "exact_masks": 1024,
+              "fallbacks": 0,
+              "match3_calls": 4348,
+              "pattern_checks": 0
+            },
+            "parent_removed": {
+              "exact_masks": 1024,
+              "fallbacks": 1438,
+              "match3_calls": 4348,
+              "pattern_checks": 5320
+            }
+          }
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621",
+      "resources": {
+        "exact_lookup_payload_bytes": 64,
+        "parent_payload_bytes": 64,
+        "union_permutation_checks_per_graph": 120
+      }
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "5331079448fe9a23fad7d6ae297c590bad5bf98e496133331da552d01ab35f22"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "cohort_sha256": "18f5ad98509e3fc6a575f7f08f0ba79a05048c3c6360ac7214dcdadfeb82754b",
+    "family": "edge support in balanced 5-by-5 assignment",
+    "graphs_per_cutoff": 1024,
+    "reference": "https://cdn.aaai.org/AAAI/1994/AAAI94-055.pdf",
+    "sample": "unique across groups; first 25 SHA-256 bytes below cutoff select present edges"
+  }
+}

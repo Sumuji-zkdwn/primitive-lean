@@ -1,0 +1,421 @@
+{
+  "external_glyphs": 92,
+  "external_sha256": "e0582e9a6b3f85dbb983c72d95c9a50c3547ad5e895d16ef167e20777d053f1b",
+  "scores": [
+    {
+      "selected": "new/grid3/03",
+      "task": "glyph/recover-0",
+      "test": {
+        "copy/3": 444,
+        "lookup": 523,
+        "n": 648,
+        "selected": 340,
+        "v1": 340
+      },
+      "transfer": {
+        "copy/3": 1949,
+        "lookup": 2414,
+        "n": 3312,
+        "selected": 1996,
+        "v1": 1996
+      }
+    },
+    {
+      "selected": "new/grid3/05",
+      "task": "glyph/recover-1",
+      "test": {
+        "copy/4": 445,
+        "lookup": 518,
+        "n": 648,
+        "selected": 355,
+        "v1": 355
+      },
+      "transfer": {
+        "copy/4": 1999,
+        "lookup": 2615,
+        "n": 3312,
+        "selected": 2057,
+        "v1": 2057
+      }
+    },
+    {
+      "selected": "new/grid3/06",
+      "task": "glyph/recover-2",
+      "test": {
+        "copy/5": 472,
+        "lookup": 542,
+        "n": 648,
+        "selected": 398,
+        "v1": 398
+      },
+      "transfer": {
+        "copy/5": 2167,
+        "lookup": 2626,
+        "n": 3312,
+        "selected": 2250,
+        "v1": 2250
+      }
+    },
+    {
+      "selected": "new/grid3/04",
+      "task": "glyph/recover-3",
+      "test": {
+        "copy/0": 444,
+        "lookup": 535,
+        "n": 648,
+        "selected": 364,
+        "v1": 364
+      },
+      "transfer": {
+        "copy/0": 1949,
+        "lookup": 2520,
+        "n": 3312,
+        "selected": 1870,
+        "v1": 1870
+      }
+    },
+    {
+      "selected": "identity",
+      "task": "glyph/recover-4",
+      "test": {
+        "copy/1": 445,
+        "lookup": 541,
+        "n": 648,
+        "selected": 315,
+        "v1": 315
+      },
+      "transfer": {
+        "copy/1": 1999,
+        "lookup": 2704,
+        "n": 3312,
+        "selected": 1772,
+        "v1": 1772
+      }
+    },
+    {
+      "selected": "identity",
+      "task": "glyph/recover-5",
+      "test": {
+        "copy/2": 472,
+        "lookup": 528,
+        "n": 648,
+        "selected": 390,
+        "v1": 390
+      },
+      "transfer": {
+        "copy/2": 2167,
+        "lookup": 2639,
+        "n": 3312,
+        "selected": 2056,
+        "v1": 2056
+      }
+    },
+    {
+      "selected": "residual/grid3/01",
+      "task": "glyph/recover-6",
+      "test": {
+        "copy/7": 454,
+        "lookup": 520,
+        "n": 648,
+        "selected": 475,
+        "v1": 345
+      },
+      "transfer": {
+        "copy/7": 2402,
+        "lookup": 2466,
+        "n": 3312,
+        "selected": 2494,
+        "v1": 1852
+      }
+    },
+    {
+      "selected": "new/grid3/05",
+      "task": "glyph/recover-7",
+      "test": {
+        "copy/8": 457,
+        "lookup": 541,
+        "n": 648,
+        "selected": 355,
+        "v1": 355
+      },
+      "transfer": {
+        "copy/8": 2469,
+        "lookup": 2701,
+        "n": 3312,
+        "selected": 2057,
+        "v1": 2057
+      }
+    },
+    {
+      "selected": "new/grid3/06",
+      "task": "glyph/recover-8",
+      "test": {
+        "copy/5": 454,
+        "lookup": 524,
+        "n": 648,
+        "selected": 422,
+        "v1": 422
+      },
+      "transfer": {
+        "copy/5": 2121,
+        "lookup": 2667,
+        "n": 3312,
+        "selected": 2151,
+        "v1": 2151
+      }
+    },
+    {
+      "selected": "p:mirror_lr",
+      "task": "glyph/advance-1",
+      "test": {
+        "lookup": 315,
+        "n": 540,
+        "persist": 187,
+        "selected": 83,
+        "v1": 83
+      },
+      "transfer": {
+        "lookup": 1602,
+        "n": 2760,
+        "persist": 1236,
+        "selected": 544,
+        "v1": 544
+      }
+    },
+    {
+      "selected": "new/grid3/01",
+      "task": "glyph/advance-2",
+      "test": {
+        "lookup": 168,
+        "n": 432,
+        "persist": 41,
+        "selected": 98,
+        "v1": 98
+      },
+      "transfer": {
+        "lookup": 849,
+        "n": 2208,
+        "persist": 327,
+        "selected": 532,
+        "v1": 532
+      }
+    },
+    {
+      "selected": "new/signal4/04",
+      "task": "temp_max/recover-0",
+      "test": {
+        "copy/1": 272,
+        "lookup": 268,
+        "n": 362,
+        "selected": 272,
+        "v1": 272
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/03",
+      "task": "temp_max/recover-1",
+      "test": {
+        "copy/2": 272,
+        "lookup": 279,
+        "n": 362,
+        "selected": 272,
+        "v1": 272
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/02",
+      "task": "temp_max/recover-2",
+      "test": {
+        "copy/3": 272,
+        "lookup": 275,
+        "n": 362,
+        "selected": 272,
+        "v1": 272
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/01",
+      "task": "temp_max/recover-3",
+      "test": {
+        "copy/2": 272,
+        "lookup": 271,
+        "n": 362,
+        "selected": 272,
+        "v1": 272
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/05",
+      "task": "temp_max/advance-1",
+      "test": {
+        "lookup": 264,
+        "n": 361,
+        "persist": 272,
+        "selected": 272,
+        "v1": 272
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/06",
+      "task": "temp_max/advance-2",
+      "test": {
+        "lookup": 197,
+        "n": 360,
+        "persist": 210,
+        "selected": 210,
+        "v1": 210
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/04",
+      "task": "temp_min/recover-0",
+      "test": {
+        "copy/1": 259,
+        "lookup": 260,
+        "n": 362,
+        "selected": 259,
+        "v1": 259
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/03",
+      "task": "temp_min/recover-1",
+      "test": {
+        "copy/2": 259,
+        "lookup": 272,
+        "n": 362,
+        "selected": 259,
+        "v1": 259
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/02",
+      "task": "temp_min/recover-2",
+      "test": {
+        "copy/3": 259,
+        "lookup": 272,
+        "n": 362,
+        "selected": 259,
+        "v1": 259
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/01",
+      "task": "temp_min/recover-3",
+      "test": {
+        "copy/2": 259,
+        "lookup": 255,
+        "n": 362,
+        "selected": 259,
+        "v1": 259
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/05",
+      "task": "temp_min/advance-1",
+      "test": {
+        "lookup": 253,
+        "n": 361,
+        "persist": 258,
+        "selected": 258,
+        "v1": 258
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/06",
+      "task": "temp_min/advance-2",
+      "test": {
+        "lookup": 171,
+        "n": 360,
+        "persist": 192,
+        "selected": 192,
+        "v1": 192
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/04",
+      "task": "wind/recover-0",
+      "test": {
+        "copy/1": 130,
+        "lookup": 109,
+        "n": 362,
+        "selected": 130,
+        "v1": 130
+      },
+      "transfer": null
+    },
+    {
+      "selected": "residual/signal4/01",
+      "task": "wind/recover-1",
+      "test": {
+        "copy/0": 130,
+        "lookup": 125,
+        "n": 362,
+        "selected": 140,
+        "v1": 130
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/02",
+      "task": "wind/recover-2",
+      "test": {
+        "copy/3": 131,
+        "lookup": 124,
+        "n": 362,
+        "selected": 131,
+        "v1": 131
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/01",
+      "task": "wind/recover-3",
+      "test": {
+        "copy/2": 131,
+        "lookup": 129,
+        "n": 362,
+        "selected": 131,
+        "v1": 131
+      },
+      "transfer": null
+    },
+    {
+      "selected": "new/signal4/05",
+      "task": "wind/advance-1",
+      "test": {
+        "lookup": 105,
+        "n": 361,
+        "persist": 131,
+        "selected": 131,
+        "v1": 131
+      },
+      "transfer": null
+    },
+    {
+      "selected": "residual/signal4/02",
+      "task": "wind/advance-2",
+      "test": {
+        "lookup": 38,
+        "n": 360,
+        "persist": 50,
+        "selected": 44,
+        "v1": 50
+      },
+      "transfer": null
+    }
+  ],
+  "sealed": "c0f76cae05ea6b5db5491f0b03b60234f1d9c6990f4106aa831e63c2f29cb22c"
+}

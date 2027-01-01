@@ -1,0 +1,254 @@
+{
+  "admitted": [],
+  "digest": "fdbf622850367fd5240a5739bce951b736bfda02c50c13885089c1541f02b548",
+  "parent": "9d1da98e9e21b59c1c3fcb219a7195290f166326ee1896a38f99592ca1808c35",
+  "probe": {
+    "injection_count": {
+      "cohorts": {
+        "separate/6x9": {
+          "counts_sha256": "8a7aa025bb983749a4794c8adb571baa11e9c4c3d86439f19262c2fe8c0dca20",
+          "distinct_graphs": 100,
+          "distinct_infeasible_graphs": 28,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 120,
+              "peak_factor_row_masks": 0,
+              "peak_subset_states": 119,
+              "subset_states": 2919
+            },
+            "raw_factors": {
+              "exact_snapshots": 120,
+              "factor_calls": 89,
+              "factor_hits": 97,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 23,
+              "subset_states": 706
+            },
+            "retained_factors": {
+              "augment_edge_visits": 172,
+              "discarded_before_search": 346,
+              "edges_sent_to_solver": 1082,
+              "empty_row_shortcuts": 13,
+              "exact_snapshots": 120,
+              "factor_calls": 122,
+              "factor_hits": 177,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 23,
+              "reachability_checks": 2556,
+              "retained_matching_edges": 354,
+              "reused_support": 33,
+              "solver_calls": 74,
+              "subset_states": 709
+            },
+            "support_without_factors": {
+              "augment_edge_visits": 172,
+              "discarded_before_search": 346,
+              "edges_sent_to_solver": 1082,
+              "empty_row_shortcuts": 13,
+              "exact_snapshots": 120,
+              "factor_calls": 299,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 23,
+              "reachability_checks": 2556,
+              "retained_matching_edges": 354,
+              "reused_support": 33,
+              "solver_calls": 74,
+              "subset_states": 1741
+            }
+          },
+          "trees_sha256": "ba6a9d4e0ef937277617e1ecefbb452bc180326905e33079af2a0b1c0ff72699"
+        },
+        "separate/8x12": {
+          "counts_sha256": "6fa8e16e60ebec8988b82fb51af466004154b6a2ddc116c5d6bbb020a7183fc7",
+          "distinct_graphs": 106,
+          "distinct_infeasible_graphs": 26,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 120,
+              "peak_factor_row_masks": 0,
+              "peak_subset_states": 589,
+              "subset_states": 15936
+            },
+            "raw_factors": {
+              "exact_snapshots": 120,
+              "factor_calls": 91,
+              "factor_hits": 91,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 92,
+              "subset_states": 2782
+            },
+            "retained_factors": {
+              "augment_edge_visits": 249,
+              "discarded_before_search": 417,
+              "edges_sent_to_solver": 2489,
+              "empty_row_shortcuts": 12,
+              "exact_snapshots": 120,
+              "factor_calls": 109,
+              "factor_hits": 132,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 92,
+              "reachability_checks": 5184,
+              "retained_matching_edges": 590,
+              "reused_support": 20,
+              "solver_calls": 88,
+              "subset_states": 2772
+            },
+            "support_without_factors": {
+              "augment_edge_visits": 249,
+              "discarded_before_search": 417,
+              "edges_sent_to_solver": 2489,
+              "empty_row_shortcuts": 12,
+              "exact_snapshots": 120,
+              "factor_calls": 241,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 92,
+              "reachability_checks": 5184,
+              "retained_matching_edges": 590,
+              "reused_support": 20,
+              "solver_calls": 88,
+              "subset_states": 5757
+            }
+          },
+          "trees_sha256": "5ea69a454373b8f64d4aa4c31eefd0ac19f5b15b007f3489cb8258bd4fa483f3"
+        },
+        "shared/6x9": {
+          "counts_sha256": "ae2fb2ff0302ef276f1608b4a595db5cb4d758e53fb073d57c68bd86105ff561",
+          "distinct_graphs": 117,
+          "distinct_infeasible_graphs": 9,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 120,
+              "peak_factor_row_masks": 0,
+              "peak_subset_states": 435,
+              "subset_states": 16814
+            },
+            "raw_factors": {
+              "exact_snapshots": 120,
+              "factor_calls": 108,
+              "factor_hits": 1,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 442,
+              "subset_states": 16943
+            },
+            "retained_factors": {
+              "augment_edge_visits": 375,
+              "discarded_before_search": 287,
+              "edges_sent_to_solver": 3096,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 120,
+              "factor_hits": 8,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 442,
+              "reachability_checks": 3888,
+              "retained_matching_edges": 545,
+              "reused_support": 9,
+              "solver_calls": 108,
+              "subset_states": 16936
+            },
+            "support_without_factors": {
+              "augment_edge_visits": 375,
+              "discarded_before_search": 287,
+              "edges_sent_to_solver": 3096,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 128,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 442,
+              "reachability_checks": 3888,
+              "retained_matching_edges": 545,
+              "reused_support": 9,
+              "solver_calls": 108,
+              "subset_states": 17053
+            }
+          },
+          "trees_sha256": "cd9a620a6e508fd683a4ef7021b137de330fe6e8e9961c8aa50a3a9526ef709f"
+        },
+        "shared/8x12": {
+          "counts_sha256": "100d4ba067c5558fc452fb222d9937535baa55afd8a30d44008c2ab3133365d9",
+          "distinct_graphs": 113,
+          "distinct_infeasible_graphs": 7,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "direct": {
+              "exact_snapshots": 120,
+              "peak_factor_row_masks": 0,
+              "peak_subset_states": 3726,
+              "subset_states": 176005
+            },
+            "raw_factors": {
+              "exact_snapshots": 120,
+              "factor_calls": 106,
+              "factor_hits": 7,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 3726,
+              "subset_states": 165911
+            },
+            "retained_factors": {
+              "augment_edge_visits": 589,
+              "discarded_before_search": 225,
+              "edges_sent_to_solver": 5644,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 111,
+              "factor_hits": 14,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 3726,
+              "reachability_checks": 6784,
+              "retained_matching_edges": 726,
+              "reused_support": 11,
+              "solver_calls": 106,
+              "subset_states": 165718
+            },
+            "support_without_factors": {
+              "augment_edge_visits": 589,
+              "discarded_before_search": 225,
+              "edges_sent_to_solver": 5644,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 125,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 3726,
+              "reachability_checks": 6784,
+              "retained_matching_edges": 726,
+              "reused_support": 11,
+              "solver_calls": 106,
+              "subset_states": 177192
+            }
+          },
+          "trees_sha256": "42eb2dec6469d71763b29f2c34c576fc250d5ca15eaa1b90cd85467bcce9f40f"
+        }
+      }
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "9d1da98e9e21b59c1c3fcb219a7195290f166326ee1896a38f99592ca1808c35"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "binary_depth": 3,
+    "families": [
+      "separate",
+      "shared"
+    ],
+    "references": [
+      "https://adventofcode.com/2020/day/21",
+      "https://developers.google.com/optimization/assignment/linear_assignment"
+    ],
+    "scenarios_per_family_and_size": 8,
+    "sizes": [
+      [
+        6,
+        9
+      ],
+      [
+        8,
+        12
+      ]
+    ]
+  }
+}

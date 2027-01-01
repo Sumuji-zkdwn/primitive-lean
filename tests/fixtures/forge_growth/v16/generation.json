@@ -1,0 +1,206 @@
+{
+  "admitted": [],
+  "digest": "add19451e42e75d80fb675f100718533db806c2893380ad23f2695c8422bdfda",
+  "parent": "a75c0e13f85c680877c84bb399f5c05aecb4992aacbddb887894fe727720a954",
+  "probe": {
+    "local_support": {
+      "cohorts": {
+        "12": {
+          "distinct_graphs": 1116,
+          "distinct_histories": 356,
+          "distinct_infeasible_graphs": 2,
+          "distinct_output_tables": 1,
+          "histories_sha256": "b5ac13a3d6d85c8d7eace8459ee8488124dbdfc03e90f1458eb481870888d766",
+          "solvers": {
+            "cold": {
+              "augment_edge_visits": 30470,
+              "edges_sent_to_solver": 48080,
+              "exact_snapshots": 1609,
+              "reachability_checks": 57852,
+              "solver_calls": 1609
+            },
+            "full_cycles": {
+              "augment_edge_visits": 10366,
+              "discarded_before_search": 5,
+              "edges_sent_to_solver": 48075,
+              "exact_snapshots": 1609,
+              "reachability_checks": 57852,
+              "retained_matching_edges": 6689,
+              "solver_calls": 1609
+            },
+            "lazy": {
+              "cache_hits": 35756,
+              "cache_misses": 59279,
+              "discarded_before_search": 5,
+              "edges_sent_to_solver": 48075,
+              "exact_snapshots": 1609,
+              "fallbacks": 556,
+              "max_unit_cache_entries": 65,
+              "minor_calls": 12483,
+              "parent_reads": 510,
+              "permutation_checks": 1777,
+              "solver_calls": 1609
+            },
+            "local_cycles": {
+              "augment_edge_visits": 10366,
+              "discarded_before_search": 5,
+              "edges_sent_to_solver": 48075,
+              "exact_snapshots": 1609,
+              "reachability_checks": 57814,
+              "retained_matching_edges": 6689,
+              "reused_cycle_rows": 4,
+              "solver_calls": 1609
+            },
+            "packed": {
+              "cache_hits": 35756,
+              "cache_misses": 59279,
+              "discarded_before_search": 5,
+              "edges_sent_to_solver": 48075,
+              "exact_snapshots": 1609,
+              "max_unit_cache_entries": 65,
+              "minor_calls": 12483,
+              "solver_calls": 1609
+            },
+            "parent_removed": {
+              "cache_hits": 35756,
+              "cache_misses": 59279,
+              "discarded_before_search": 5,
+              "edges_sent_to_solver": 48075,
+              "exact_snapshots": 1609,
+              "fallbacks": 620,
+              "max_unit_cache_entries": 65,
+              "minor_calls": 12483,
+              "permutation_checks": 1893,
+              "solver_calls": 1609
+            }
+          },
+          "support_sha256": "abc23b52ec3775817820b2d62bcd2da5906680254254bf4268b8cbd9a59244ba"
+        },
+        "16": {
+          "distinct_graphs": 2140,
+          "distinct_histories": 517,
+          "distinct_infeasible_graphs": 0,
+          "distinct_output_tables": 1,
+          "histories_sha256": "36c3a1ed9fa1b69656f545e6245b6968a6f48e45ef9765e7b7e67b6e0332912e",
+          "solvers": {
+            "cold": {
+              "augment_edge_visits": 92993,
+              "edges_sent_to_solver": 152307,
+              "exact_snapshots": 2767,
+              "reachability_checks": 177088,
+              "solver_calls": 2767
+            },
+            "full_cycles": {
+              "augment_edge_visits": 24834,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 152307,
+              "exact_snapshots": 2767,
+              "reachability_checks": 177088,
+              "retained_matching_edges": 16596,
+              "solver_calls": 2767
+            },
+            "lazy": {
+              "cache_hits": 132837,
+              "cache_misses": 252554,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 152307,
+              "exact_snapshots": 2767,
+              "fallbacks": 172,
+              "max_unit_cache_entries": 171,
+              "minor_calls": 19828,
+              "parent_reads": 181,
+              "permutation_checks": 574,
+              "solver_calls": 2767
+            },
+            "local_cycles": {
+              "augment_edge_visits": 24834,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 152307,
+              "exact_snapshots": 2767,
+              "reachability_checks": 177088,
+              "retained_matching_edges": 16596,
+              "reused_cycle_rows": 0,
+              "solver_calls": 2767
+            },
+            "packed": {
+              "cache_hits": 132837,
+              "cache_misses": 252554,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 152307,
+              "exact_snapshots": 2767,
+              "max_unit_cache_entries": 171,
+              "minor_calls": 19828,
+              "solver_calls": 2767
+            },
+            "parent_removed": {
+              "cache_hits": 132837,
+              "cache_misses": 252554,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 152307,
+              "exact_snapshots": 2767,
+              "fallbacks": 191,
+              "max_unit_cache_entries": 171,
+              "minor_calls": 19828,
+              "permutation_checks": 609,
+              "solver_calls": 2767
+            }
+          },
+          "support_sha256": "1a001030ad668cbc734e7fdb545cf6e31d2da27fb3c2509995543f514c5e5d48"
+        }
+      },
+      "minor_domain": {
+        "base_keys": 12,
+        "deferred_entries": 1,
+        "deferred_keys": 1,
+        "distinct_completed_tables": 1,
+        "distinct_partial_tables": 3,
+        "inputs": 512,
+        "routes": {
+          "eager": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 512,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "lazy": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 90,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "packed": {
+            "fallbacks": 0,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "cca6b40315a60e99cfccf027ea8e1839162a4c54a40e8feb990d43458935c964",
+            "permutation_checks": 0
+          },
+          "parent_removed": {
+            "fallbacks": 135,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d",
+            "permutation_checks": 508
+          }
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621"
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "a75c0e13f85c680877c84bb399f5c05aecb4992aacbddb887894fe727720a954"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "attempts_per_week": 16,
+    "reference": "https://www.csplib.org/Problems/prob026/",
+    "seeds": 40,
+    "team_counts": [
+      12,
+      16
+    ]
+  }
+}

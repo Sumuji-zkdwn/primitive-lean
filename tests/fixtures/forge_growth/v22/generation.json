@@ -1,0 +1,386 @@
+{
+  "admitted": [],
+  "digest": "ab273398e9cfa25eb1dd0c2d91e0dc08b34747d2ce0fc5118ce78cd7ab8a1dad",
+  "parent": "fdbf622850367fd5240a5739bce951b736bfda02c50c13885089c1541f02b548",
+  "probe": {
+    "grouped_count": {
+      "cohorts": {
+        "individual/6x12": {
+          "counts_sha256": "fe4b1d1379fc273799ff245b92e89492596622ad4bf938796e49b76059a43e57",
+          "distinct_graphs": 105,
+          "distinct_infeasible_graphs": 0,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "grouped_with_factors": {
+              "augment_edge_visits": 163,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 2432,
+              "exact_snapshots": 120,
+              "factor_calls": 124,
+              "factor_hits": 133,
+              "grouped_calls": 109,
+              "merged_columns": 203,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 25,
+              "reachability_checks": 3780,
+              "retained_matching_edges": 542,
+              "reused_support": 15,
+              "solver_calls": 105,
+              "subset_states": 1254
+            },
+            "grouped_without_factors": {
+              "augment_edge_visits": 163,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 2432,
+              "exact_snapshots": 120,
+              "factor_calls": 257,
+              "grouped_calls": 232,
+              "merged_columns": 474,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 25,
+              "reachability_checks": 3780,
+              "retained_matching_edges": 542,
+              "reused_support": 15,
+              "solver_calls": 105,
+              "subset_states": 2901
+            },
+            "parent": {
+              "augment_edge_visits": 163,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 2432,
+              "exact_snapshots": 120,
+              "factor_calls": 124,
+              "factor_hits": 133,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 41,
+              "reachability_checks": 3780,
+              "retained_matching_edges": 542,
+              "reused_support": 15,
+              "solver_calls": 105,
+              "subset_states": 2416
+            }
+          },
+          "trees_sha256": "60552865f4fae2b7c4264f2f293c7be9aa263d492f28e16830d0e4aa146c8ff3"
+        },
+        "individual/8x12": {
+          "counts_sha256": "97497202e936b91d02af43fa743a40b6cf9ecf3669ff267ab00dbd03942018f1",
+          "distinct_graphs": 98,
+          "distinct_infeasible_graphs": 3,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "grouped_with_factors": {
+              "augment_edge_visits": 286,
+              "discarded_before_search": 14,
+              "edges_sent_to_solver": 2876,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 121,
+              "factor_hits": 140,
+              "grouped_calls": 78,
+              "merged_columns": 115,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 47,
+              "reachability_checks": 6080,
+              "retained_matching_edges": 642,
+              "reused_support": 22,
+              "solver_calls": 95,
+              "subset_states": 1951
+            },
+            "grouped_without_factors": {
+              "augment_edge_visits": 286,
+              "discarded_before_search": 14,
+              "edges_sent_to_solver": 2876,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 261,
+              "grouped_calls": 187,
+              "merged_columns": 284,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 47,
+              "reachability_checks": 6080,
+              "retained_matching_edges": 642,
+              "reused_support": 22,
+              "solver_calls": 95,
+              "subset_states": 4845
+            },
+            "parent": {
+              "augment_edge_visits": 286,
+              "discarded_before_search": 14,
+              "edges_sent_to_solver": 2876,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 121,
+              "factor_hits": 140,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 56,
+              "reachability_checks": 6080,
+              "retained_matching_edges": 642,
+              "reused_support": 22,
+              "solver_calls": 95,
+              "subset_states": 2924
+            }
+          },
+          "trees_sha256": "624583aa5f7597631b9cfba77731f493d7b4a42e338826230d9a3539ff03f525"
+        },
+        "repeated/6x12": {
+          "counts_sha256": "094ec47d134f71b338a5c9f0a9d58e62674f652a79b7f21e77a437f36db0fedb",
+          "distinct_graphs": 104,
+          "distinct_infeasible_graphs": 5,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "grouped_with_factors": {
+              "augment_edge_visits": 157,
+              "discarded_before_search": 72,
+              "edges_sent_to_solver": 2290,
+              "empty_row_shortcuts": 4,
+              "exact_snapshots": 120,
+              "factor_calls": 125,
+              "factor_hits": 144,
+              "grouped_calls": 102,
+              "merged_columns": 249,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 16,
+              "reachability_checks": 3564,
+              "retained_matching_edges": 508,
+              "reused_support": 17,
+              "solver_calls": 99,
+              "subset_states": 868
+            },
+            "grouped_without_factors": {
+              "augment_edge_visits": 157,
+              "discarded_before_search": 72,
+              "edges_sent_to_solver": 2290,
+              "empty_row_shortcuts": 4,
+              "exact_snapshots": 120,
+              "factor_calls": 269,
+              "grouped_calls": 222,
+              "merged_columns": 586,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 16,
+              "reachability_checks": 3564,
+              "retained_matching_edges": 508,
+              "reused_support": 17,
+              "solver_calls": 99,
+              "subset_states": 1968
+            },
+            "parent": {
+              "augment_edge_visits": 157,
+              "discarded_before_search": 72,
+              "edges_sent_to_solver": 2290,
+              "empty_row_shortcuts": 4,
+              "exact_snapshots": 120,
+              "factor_calls": 125,
+              "factor_hits": 144,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 42,
+              "reachability_checks": 3564,
+              "retained_matching_edges": 508,
+              "reused_support": 17,
+              "solver_calls": 99,
+              "subset_states": 2128
+            }
+          },
+          "trees_sha256": "48a088d168e01770e81f78199f6d18e63aaf48c2320f4b2fabac1fd43d3f00c6"
+        },
+        "repeated/8x12": {
+          "counts_sha256": "7e2407d95b0d115fb96c1d42a94d67e05c01f6f0e917da54f32e2e0e6e072729",
+          "distinct_graphs": 104,
+          "distinct_infeasible_graphs": 6,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "grouped_with_factors": {
+              "augment_edge_visits": 257,
+              "discarded_before_search": 134,
+              "edges_sent_to_solver": 3268,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 133,
+              "factor_hits": 152,
+              "grouped_calls": 111,
+              "merged_columns": 248,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 39,
+              "reachability_checks": 6272,
+              "retained_matching_edges": 693,
+              "reused_support": 17,
+              "solver_calls": 100,
+              "subset_states": 1328
+            },
+            "grouped_without_factors": {
+              "augment_edge_visits": 257,
+              "discarded_before_search": 134,
+              "edges_sent_to_solver": 3268,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 285,
+              "grouped_calls": 246,
+              "merged_columns": 577,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 39,
+              "reachability_checks": 6272,
+              "retained_matching_edges": 693,
+              "reused_support": 17,
+              "solver_calls": 100,
+              "subset_states": 2865
+            },
+            "parent": {
+              "augment_edge_visits": 257,
+              "discarded_before_search": 134,
+              "edges_sent_to_solver": 3268,
+              "empty_row_shortcuts": 3,
+              "exact_snapshots": 120,
+              "factor_calls": 133,
+              "factor_hits": 152,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 54,
+              "reachability_checks": 6272,
+              "retained_matching_edges": 693,
+              "reused_support": 17,
+              "solver_calls": 100,
+              "subset_states": 3042
+            }
+          },
+          "trees_sha256": "0355304213e04738bcde02572ecf230e3e2789aa3db7a201bb4dd59f3fd1baa1"
+        },
+        "shared/6x12": {
+          "counts_sha256": "924153b17fc4ee279e2beb8c895f6a6df9068ff118d048f0191c3df31dc997ac",
+          "distinct_graphs": 115,
+          "distinct_infeasible_graphs": 0,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "grouped_with_factors": {
+              "augment_edge_visits": 359,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 5249,
+              "exact_snapshots": 120,
+              "factor_calls": 116,
+              "factor_hits": 5,
+              "grouped_calls": 115,
+              "merged_columns": 494,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 1243,
+              "reachability_checks": 4140,
+              "retained_matching_edges": 591,
+              "reused_support": 5,
+              "solver_calls": 115,
+              "subset_states": 36063
+            },
+            "grouped_without_factors": {
+              "augment_edge_visits": 359,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 5249,
+              "exact_snapshots": 120,
+              "factor_calls": 121,
+              "grouped_calls": 120,
+              "merged_columns": 518,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 1243,
+              "reachability_checks": 4140,
+              "retained_matching_edges": 591,
+              "reused_support": 5,
+              "solver_calls": 115,
+              "subset_states": 37254
+            },
+            "parent": {
+              "augment_edge_visits": 359,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 5249,
+              "exact_snapshots": 120,
+              "factor_calls": 116,
+              "factor_hits": 5,
+              "peak_factor_row_masks": 24,
+              "peak_subset_states": 2467,
+              "reachability_checks": 4140,
+              "retained_matching_edges": 591,
+              "reused_support": 5,
+              "solver_calls": 115,
+              "subset_states": 147341
+            }
+          },
+          "trees_sha256": "011b0d33e0e50647948d959be61001cd5943e73a98538ceb818798db56f1cb8e"
+        },
+        "shared/8x12": {
+          "counts_sha256": "a5f4bca697180f97aac9f4b7889c11c7b620681aa5d4933e40a2dfb8b311d158",
+          "distinct_graphs": 113,
+          "distinct_infeasible_graphs": 0,
+          "distinct_output_tables": 1,
+          "solvers": {
+            "grouped_with_factors": {
+              "augment_edge_visits": 571,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 6961,
+              "exact_snapshots": 120,
+              "factor_calls": 113,
+              "factor_hits": 7,
+              "grouped_calls": 112,
+              "merged_columns": 418,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 2454,
+              "reachability_checks": 7232,
+              "retained_matching_edges": 790,
+              "reused_support": 7,
+              "solver_calls": 113,
+              "subset_states": 74117
+            },
+            "grouped_without_factors": {
+              "augment_edge_visits": 571,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 6961,
+              "exact_snapshots": 120,
+              "factor_calls": 120,
+              "grouped_calls": 119,
+              "merged_columns": 448,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 2454,
+              "reachability_checks": 7232,
+              "retained_matching_edges": 790,
+              "reused_support": 7,
+              "solver_calls": 113,
+              "subset_states": 77239
+            },
+            "parent": {
+              "augment_edge_visits": 571,
+              "discarded_before_search": 0,
+              "edges_sent_to_solver": 6961,
+              "exact_snapshots": 120,
+              "factor_calls": 113,
+              "factor_hits": 7,
+              "peak_factor_row_masks": 32,
+              "peak_subset_states": 3754,
+              "reachability_checks": 7232,
+              "retained_matching_edges": 790,
+              "reused_support": 7,
+              "solver_calls": 113,
+              "subset_states": 214001
+            }
+          },
+          "trees_sha256": "059b81bc32d4c7100d3d50e6f15569ab5d95ca3ed2d98d4e50ecac72f1facfcb"
+        }
+      }
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "fdbf622850367fd5240a5739bce951b736bfda02c50c13885089c1541f02b548"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "binary_depth": 3,
+    "families": [
+      "repeated",
+      "individual",
+      "shared"
+    ],
+    "scenarios_per_family_and_size": 8,
+    "sizes": [
+      [
+        6,
+        12
+      ],
+      [
+        8,
+        12
+      ]
+    ]
+  }
+}

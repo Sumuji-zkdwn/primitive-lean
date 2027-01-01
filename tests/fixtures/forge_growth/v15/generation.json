@@ -1,0 +1,216 @@
+{
+  "admitted": [],
+  "digest": "a75c0e13f85c680877c84bb399f5c05aecb4992aacbddb887894fe727720a954",
+  "parent": "6f5c7b562c1dd4199bfc4331ae8916e0543934e797185f6d1b95ac718e557335",
+  "probe": {
+    "matching_repair": {
+      "cohorts": {
+        "6": {
+          "distinct_graphs": 885,
+          "distinct_histories": 96,
+          "distinct_output_tables": 1,
+          "histories_sha256": "d9b40acdbdcff6fd609d7a7c520f355c0c0027a8c32b61edceb46d10d514135b",
+          "solvers": {
+            "cold": {
+              "augment_edge_visits": 18518,
+              "edges_sent_to_solver": 28605,
+              "exact_snapshots": 1244,
+              "reachability_checks": 44784,
+              "solver_calls": 1244
+            },
+            "learned": {
+              "cache_hits": 19695,
+              "cache_misses": 37029,
+              "discarded_before_search": 155,
+              "edges_sent_to_solver": 28182,
+              "exact_snapshots": 1244,
+              "fallbacks": 476,
+              "max_unit_cache_entries": 67,
+              "minor_calls": 8527,
+              "parent_reads": 520,
+              "permutation_checks": 1359,
+              "reused_support": 33,
+              "solver_calls": 1211
+            },
+            "packed": {
+              "cache_hits": 19695,
+              "cache_misses": 37029,
+              "discarded_before_search": 155,
+              "edges_sent_to_solver": 28182,
+              "exact_snapshots": 1244,
+              "max_unit_cache_entries": 67,
+              "minor_calls": 8527,
+              "reused_support": 33,
+              "solver_calls": 1211
+            },
+            "parent_removed": {
+              "cache_hits": 19695,
+              "cache_misses": 37029,
+              "discarded_before_search": 155,
+              "edges_sent_to_solver": 28182,
+              "exact_snapshots": 1244,
+              "fallbacks": 854,
+              "max_unit_cache_entries": 67,
+              "minor_calls": 8527,
+              "permutation_checks": 2011,
+              "reused_support": 33,
+              "solver_calls": 1211
+            },
+            "repair": {
+              "augment_edge_visits": 3313,
+              "discarded_before_search": 155,
+              "edges_sent_to_solver": 28182,
+              "exact_snapshots": 1244,
+              "reachability_checks": 43596,
+              "retained_matching_edges": 6109,
+              "reused_support": 33,
+              "solver_calls": 1211
+            },
+            "support_only": {
+              "augment_edge_visits": 18181,
+              "discarded_before_search": 155,
+              "edges_sent_to_solver": 28182,
+              "exact_snapshots": 1244,
+              "reachability_checks": 43596,
+              "reused_support": 33,
+              "solver_calls": 1211
+            }
+          },
+          "support_sha256": "3980a9584e4d721aca6f0bf723a08b1eca4cdeecf677d606a344c874f9a60c63"
+        },
+        "8": {
+          "distinct_graphs": 2118,
+          "distinct_histories": 128,
+          "distinct_output_tables": 1,
+          "histories_sha256": "4cdee7bc79c739a8efbf8b892dbcdcc919029fb2adfc266739e98c406e4a2fe8",
+          "solvers": {
+            "cold": {
+              "augment_edge_visits": 68506,
+              "edges_sent_to_solver": 109309,
+              "exact_snapshots": 2751,
+              "reachability_checks": 176064,
+              "solver_calls": 2751
+            },
+            "learned": {
+              "cache_hits": 88251,
+              "cache_misses": 217214,
+              "discarded_before_search": 369,
+              "edges_sent_to_solver": 108259,
+              "exact_snapshots": 2751,
+              "fallbacks": 564,
+              "max_unit_cache_entries": 164,
+              "minor_calls": 20203,
+              "parent_reads": 628,
+              "permutation_checks": 1832,
+              "reused_support": 57,
+              "solver_calls": 2694
+            },
+            "packed": {
+              "cache_hits": 88251,
+              "cache_misses": 217214,
+              "discarded_before_search": 369,
+              "edges_sent_to_solver": 108259,
+              "exact_snapshots": 2751,
+              "max_unit_cache_entries": 164,
+              "minor_calls": 20203,
+              "reused_support": 57,
+              "solver_calls": 2694
+            },
+            "parent_removed": {
+              "cache_hits": 88251,
+              "cache_misses": 217214,
+              "discarded_before_search": 369,
+              "edges_sent_to_solver": 108259,
+              "exact_snapshots": 2751,
+              "fallbacks": 857,
+              "max_unit_cache_entries": 164,
+              "minor_calls": 20203,
+              "permutation_checks": 2279,
+              "reused_support": 57,
+              "solver_calls": 2694
+            },
+            "repair": {
+              "augment_edge_visits": 7619,
+              "discarded_before_search": 369,
+              "edges_sent_to_solver": 108259,
+              "exact_snapshots": 2751,
+              "reachability_checks": 172416,
+              "retained_matching_edges": 19429,
+              "reused_support": 57,
+              "solver_calls": 2694
+            },
+            "support_only": {
+              "augment_edge_visits": 67727,
+              "discarded_before_search": 369,
+              "edges_sent_to_solver": 108259,
+              "exact_snapshots": 2751,
+              "reachability_checks": 172416,
+              "reused_support": 57,
+              "solver_calls": 2694
+            }
+          },
+          "support_sha256": "9b9308556a55fa23b1ad94b7a4867f56e4ae84314839157946e3d286819fdc6b"
+        }
+      },
+      "minor_domain": {
+        "base_keys": 12,
+        "deferred_entries": 1,
+        "deferred_keys": 1,
+        "distinct_completed_tables": 1,
+        "distinct_partial_tables": 3,
+        "inputs": 512,
+        "routes": {
+          "eager": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 512,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "lazy": {
+            "fallbacks": 126,
+            "minor_calls": 512,
+            "parent_reads": 90,
+            "partial_sha256": "61f0198365f0743a3562f22eb3261e061ce8e62609c00f5288391fa41420a7c7",
+            "permutation_checks": 486
+          },
+          "packed": {
+            "fallbacks": 0,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "cca6b40315a60e99cfccf027ea8e1839162a4c54a40e8feb990d43458935c964",
+            "permutation_checks": 0
+          },
+          "parent_removed": {
+            "fallbacks": 135,
+            "minor_calls": 512,
+            "parent_reads": 0,
+            "partial_sha256": "e3df60705be45b8bec5285cd18015793174629e088f615a99ab620865fa59a6d",
+            "permutation_checks": 508
+          }
+        }
+      },
+      "parent_classifier_sha256": "b9e967633ab50e6ec160fab6d5c904af6dd360bd14b2095ea04a49014389d621"
+    },
+    "proposal": {
+      "decisions": [],
+      "parent": "6f5c7b562c1dd4199bfc4331ae8916e0543934e797185f6d1b95ac718e557335"
+    }
+  },
+  "protocol": "forge-growth-generation-1",
+  "source": {
+    "clue_orders_per_family": 8,
+    "families": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "max_revealed_fraction": "1/2",
+    "reference": "https://www.csplib.org/Problems/prob067/"
+  }
+}
