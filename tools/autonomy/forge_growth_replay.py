@@ -8,6 +8,7 @@ import urllib.request
 from tools.autonomy import generic_forge as gf
 from tools.autonomy import forge_growth_assignment_count as assignment_count
 from tools.autonomy import forge_growth_schema_count as schema_count
+from tools.autonomy import forge_growth_injection_count as injection_count
 from tools.autonomy import forge_growth as growth, forge_growth_matching as matching
 from tools.autonomy import forge_growth_certified_support as certified_support
 from tools.autonomy import forge_growth_edge_support as edge_support
@@ -383,6 +384,15 @@ def schema_count_generation(tip, previous):
     return seal_generation(probe, source)
 
 
+def injection_count_generation(tip, previous):
+    gf.require(previous is not None and previous["digest"] == tip
+               and "schema_count" in previous["probe"], "need the replayed schema factors")
+    result = injection_count.experiment()
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "injection_count": result}
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: retro_generation(cache, lib, rules, tip),
     lambda cache, lib, rules, tip, previous: genome_generation(cache, lib, rules, tip),
@@ -401,6 +411,7 @@ GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: shift_support_generation(tip, previous),
     lambda cache, lib, rules, tip, previous: assignment_count_generation(tip, previous),
     lambda cache, lib, rules, tip, previous: schema_count_generation(tip, previous),
+    lambda cache, lib, rules, tip, previous: injection_count_generation(tip, previous),
 )
 
 
@@ -447,6 +458,8 @@ def main():
                    help="include exact perfect-assignment counts after edge deletions")
     p.add_argument("--with-schema-count", action="store_true",
                    help="include retained counts of unchanged schema components")
+    p.add_argument("--with-injection-count", action="store_true",
+                   help="include retained exact counts with spare candidates")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
@@ -455,7 +468,7 @@ def main():
                     or args.with_certified_support or args.with_lazy_support or args.with_shared_support
                     or args.with_incremental_support or args.with_matching_repair or args.with_local_support
                     or args.with_branch_support or args.with_shift_support or args.with_assignment_count
-                    or args.with_schema_count)
+                    or args.with_schema_count or args.with_injection_count)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -488,6 +501,8 @@ def main():
                "assignment count replay requires the shift support generation")
     gf.require(not args.with_schema_count or (args.action == "verify" and args.with_assignment_count),
                "schema count replay requires the assignment count generation")
+    gf.require(not args.with_injection_count or (args.action == "verify" and args.with_schema_count),
+               "injection count replay requires the schema count generation")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -521,7 +536,8 @@ def main():
                     args.with_digits, args.with_matching, args.with_edge_support, args.with_certified_support,
                     args.with_lazy_support, args.with_shared_support, args.with_incremental_support,
                     args.with_matching_repair, args.with_local_support, args.with_branch_support,
-                    args.with_shift_support, args.with_assignment_count, args.with_schema_count)
+                    args.with_shift_support, args.with_assignment_count, args.with_schema_count,
+                    args.with_injection_count)
         for index, include in enumerate(selected):
             if not include:
                 continue

@@ -18,7 +18,7 @@ POLICIES = ("direct", "raw_components", "cold_support", "retained_support")
 
 
 def subset_count(rows, stats):
-    """Count completions by the set of used columns, in minimum-degree row order."""
+    """Count row-saturating injections by used columns, in minimum-degree row order."""
     ordered = sorted(rows, key=int.bit_count)
 
     @cache
@@ -51,8 +51,8 @@ def component_count(rows, stats):
     return prod(subset_count(component, stats) for component in components)
 
 
-def balanced_components(rows):
-    """Return row masks grouped by connectivity, or None when balance fails."""
+def balanced_components(rows, *, allow_spare=False):
+    """Group connected row masks; reject shortages, or imbalance in square mode."""
     if any(row == 0 for row in rows):
         return None
     pending = list(rows)
@@ -67,7 +67,8 @@ def balanced_components(rows):
             component.extend(linked)
             for row in linked:
                 columns |= row
-        if columns.bit_count() != len(component):
+        capacity = columns.bit_count()
+        if capacity < len(component) or (not allow_spare and capacity != len(component)):
             return None
         components.append(component)
     return components

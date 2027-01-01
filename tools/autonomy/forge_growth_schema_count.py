@@ -16,15 +16,15 @@ SCENARIOS = 8
 POLICIES = ("direct", "raw_factors", "retained_support", "retained_factors")
 
 
-def factor_step(rows, previous, stats):
+def factor_step(rows, previous, stats, *, allow_spare=False):
     """Count this graph using only identical components in the parent's factors."""
-    components = count.balanced_components(rows)
+    components = count.balanced_components(rows, allow_spare=allow_spare)
     if components is None:
         return 0, {}
 
     factors = {}
     for component in components:
-        # Row order cannot affect a permanent. Keep the original column labels.
+        # Row order cannot affect the count. Keep the original column labels.
         key = tuple(sorted(component))
         if key in previous:
             factors[key] = previous[key]

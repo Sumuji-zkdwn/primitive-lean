@@ -50,6 +50,32 @@ class TestForgeGrowth(unittest.TestCase):
                 self.assertEqual(result, totals[child], (parent, child))
         self.assertGreater(stats["factor_hits"], 0)
 
+    def test_injection_counts_on_all_small_rectangular_graphs(self):
+        from tools.autonomy import forge_growth_injection_count as injection
+
+        for width, height in ((3, 2), (4, 3)):
+            orders = tuple(permutations(range(width), height))
+            expected = {
+                rows: sum(all(mask & (1 << col) for mask, col in zip(rows, order))
+                          for order in orders)
+                for rows in product(range(1 << width), repeat=height)
+            }
+            leaves = tuple((rows, ()) for rows in expected)
+            self.assertEqual([injection.column_count(rows, width) for rows in expected],
+                             list(expected.values()))
+            for policy in injection.POLICIES:
+                outputs, _ = injection.evaluate(leaves, width, policy)
+                self.assertEqual(outputs, list(expected.values()), policy)
+            if width == 3:
+                trees = tuple(
+                    (rows, tuple((child, ()) for child in expected
+                                 if all(new & prior == new for new, prior in zip(child, rows))))
+                    for rows in expected
+                )
+                outputs, _ = injection.evaluate(trees, width, "retained_factors")
+                self.assertEqual(outputs, [expected[rows] for parent, children in trees
+                                           for rows in (parent, *(child for child, _ in children))])
+
     def test_root_primitives(self):
         for d in gf.DOMAINS:
             r.verify_primitives(d)
@@ -759,6 +785,29 @@ class TestSupportScreen(unittest.TestCase):
                                  solvers["retained_support"]["augment_edge_visits"])
                 self.assertLess(solvers["retained_factors"]["subset_states"],
                                 solvers["retained_support"]["subset_states"])
+            injection_path = BASE.parent / "v21/generation.json"
+            injection_tip, rectangular = runner.replay_generation(
+                CACHE, injection_path, lib, rules, schema_tip, 17, inferred)
+            self.assertEqual(injection_tip, rectangular["digest"])
+            self.assertEqual(rectangular["admitted"], [])
+            cohorts_injection = rectangular["probe"]["injection_count"]["cohorts"]
+            for cohort in cohorts_injection.values():
+                solvers = cohort["solvers"]
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                self.assertGreater(cohort["distinct_infeasible_graphs"], 0)
+                self.assertGreater(solvers["retained_factors"]["factor_hits"], 0)
+                self.assertEqual(solvers["retained_factors"]["augment_edge_visits"],
+                                 solvers["support_without_factors"]["augment_edge_visits"])
+                self.assertLess(solvers["retained_factors"]["subset_states"],
+                                solvers["support_without_factors"]["subset_states"])
+            cohorts_injection["shared/8x12"]["solvers"]["retained_factors"]["factor_hits"] += 1
+            rectangular["digest"] = gf.digest({k: v for k, v in rectangular.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(rectangular))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, schema_tip, 17, inferred)
+
             cohorts_schema["separate/12"]["solvers"]["retained_factors"]["factor_hits"] += 1
             inferred["digest"] = gf.digest({k: v for k, v in inferred.items() if k != "digest"})
             with TemporaryDirectory() as td:
