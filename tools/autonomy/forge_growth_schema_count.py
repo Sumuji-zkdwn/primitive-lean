@@ -16,7 +16,7 @@ SCENARIOS = 8
 POLICIES = ("direct", "raw_factors", "retained_support", "retained_factors")
 
 
-def factor_step(rows, previous, stats, *, allow_spare=False):
+def factor_step(rows, previous, stats, *, allow_spare=False, solve=count.subset_count):
     """Count this graph using only identical components in the parent's factors."""
     components = count.balanced_components(rows, allow_spare=allow_spare)
     if components is None:
@@ -30,7 +30,7 @@ def factor_step(rows, previous, stats, *, allow_spare=False):
             factors[key] = previous[key]
             stats["factor_hits"] += 1
         else:
-            factors[key] = count.subset_count(component, stats)
+            factors[key] = solve(component, stats)
             stats["factor_calls"] += 1
     return prod(factors.values()), factors
 

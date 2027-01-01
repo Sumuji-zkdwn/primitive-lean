@@ -9,6 +9,7 @@ from tools.autonomy import generic_forge as gf
 from tools.autonomy import forge_growth_assignment_count as assignment_count
 from tools.autonomy import forge_growth_schema_count as schema_count
 from tools.autonomy import forge_growth_injection_count as injection_count
+from tools.autonomy import forge_growth_grouped_count as grouped_count
 from tools.autonomy import forge_growth as growth, forge_growth_matching as matching
 from tools.autonomy import forge_growth_certified_support as certified_support
 from tools.autonomy import forge_growth_edge_support as edge_support
@@ -393,6 +394,15 @@ def injection_count_generation(tip, previous):
     return seal_generation(probe, source)
 
 
+def grouped_count_generation(tip, previous):
+    gf.require(previous is not None and previous["digest"] == tip
+               and "injection_count" in previous["probe"], "need the replayed rectangular counts")
+    result = grouped_count.experiment()
+    source = result.pop("source")
+    probe = {"proposal": {"parent": tip, "decisions": []}, "grouped_count": result}
+    return seal_generation(probe, source)
+
+
 GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: retro_generation(cache, lib, rules, tip),
     lambda cache, lib, rules, tip, previous: genome_generation(cache, lib, rules, tip),
@@ -412,6 +422,7 @@ GENERATION_RECIPES = (
     lambda cache, lib, rules, tip, previous: assignment_count_generation(tip, previous),
     lambda cache, lib, rules, tip, previous: schema_count_generation(tip, previous),
     lambda cache, lib, rules, tip, previous: injection_count_generation(tip, previous),
+    lambda cache, lib, rules, tip, previous: grouped_count_generation(tip, previous),
 )
 
 
@@ -460,6 +471,8 @@ def main():
                    help="include retained counts of unchanged schema components")
     p.add_argument("--with-injection-count", action="store_true",
                    help="include retained exact counts with spare candidates")
+    p.add_argument("--with-grouped-count", action="store_true",
+                   help="include exact counts over interchangeable candidates")
     p.add_argument("--generation", type=Path, action="append", default=[],
                    help="verified prior generation to re-enter; repeat in chain order")
     args = p.parse_args()
@@ -468,7 +481,7 @@ def main():
                     or args.with_certified_support or args.with_lazy_support or args.with_shared_support
                     or args.with_incremental_support or args.with_matching_repair or args.with_local_support
                     or args.with_branch_support or args.with_shift_support or args.with_assignment_count
-                    or args.with_schema_count or args.with_injection_count)
+                    or args.with_schema_count or args.with_injection_count or args.with_grouped_count)
                or args.action in ("fetch", "verify"),
                "invalid external action")
     gf.require(not args.with_eca or (args.action == "verify" and args.with_retro and args.with_genome),
@@ -503,6 +516,8 @@ def main():
                "schema count replay requires the assignment count generation")
     gf.require(not args.with_injection_count or (args.action == "verify" and args.with_schema_count),
                "injection count replay requires the schema count generation")
+    gf.require(not args.with_grouped_count or (args.action == "verify" and args.with_injection_count),
+               "grouped count replay requires the injection count generation")
     gf.require(not args.generation or not (args.with_city or args.with_retro),
                "external replay starts from the base generation")
     if args.action == "fetch":
@@ -537,7 +552,7 @@ def main():
                     args.with_lazy_support, args.with_shared_support, args.with_incremental_support,
                     args.with_matching_repair, args.with_local_support, args.with_branch_support,
                     args.with_shift_support, args.with_assignment_count, args.with_schema_count,
-                    args.with_injection_count)
+                    args.with_injection_count, args.with_grouped_count)
         for index, include in enumerate(selected):
             if not include:
                 continue

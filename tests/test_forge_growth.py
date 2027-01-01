@@ -51,6 +51,7 @@ class TestForgeGrowth(unittest.TestCase):
         self.assertGreater(stats["factor_hits"], 0)
 
     def test_injection_counts_on_all_small_rectangular_graphs(self):
+        from tools.autonomy import forge_growth_grouped_count as grouped
         from tools.autonomy import forge_growth_injection_count as injection
 
         for width, height in ((3, 2), (4, 3)):
@@ -66,15 +67,20 @@ class TestForgeGrowth(unittest.TestCase):
             for policy in injection.POLICIES:
                 outputs, _ = injection.evaluate(leaves, width, policy)
                 self.assertEqual(outputs, list(expected.values()), policy)
+            stats = Counter()
+            self.assertEqual([grouped.grouped_count(rows, stats) for rows in expected],
+                             list(expected.values()))
+            self.assertGreater(stats["grouped_calls"], 0)
             if width == 3:
                 trees = tuple(
                     (rows, tuple((child, ()) for child in expected
                                  if all(new & prior == new for new, prior in zip(child, rows))))
                     for rows in expected
                 )
-                outputs, _ = injection.evaluate(trees, width, "retained_factors")
-                self.assertEqual(outputs, [expected[rows] for parent, children in trees
-                                           for rows in (parent, *(child for child, _ in children))])
+                for solve in (injection.count.subset_count, grouped.grouped_count):
+                    outputs, _ = injection.evaluate(trees, width, "retained_factors", solve=solve)
+                    self.assertEqual(outputs, [expected[rows] for parent, children in trees
+                                               for rows in (parent, *(child for child, _ in children))])
 
     def test_root_primitives(self):
         for d in gf.DOMAINS:
@@ -800,6 +806,30 @@ class TestSupportScreen(unittest.TestCase):
                                  solvers["support_without_factors"]["augment_edge_visits"])
                 self.assertLess(solvers["retained_factors"]["subset_states"],
                                 solvers["support_without_factors"]["subset_states"])
+            grouped_path = BASE.parent / "v22/generation.json"
+            grouped_tip, grouped = runner.replay_generation(
+                CACHE, grouped_path, lib, rules, injection_tip, 18, rectangular)
+            self.assertEqual(grouped_tip, grouped["digest"])
+            self.assertEqual(grouped["admitted"], [])
+            cohorts_grouped = grouped["probe"]["grouped_count"]["cohorts"]
+            for cohort in cohorts_grouped.values():
+                self.assertEqual(cohort["distinct_output_tables"], 1)
+                parent = cohort["solvers"]["parent"]
+                retained = cohort["solvers"]["grouped_with_factors"]
+                cold = cohort["solvers"]["grouped_without_factors"]
+                self.assertGreater(retained["factor_hits"], 0)
+                self.assertEqual(retained["factor_hits"], parent["factor_hits"])
+                self.assertLess(retained["subset_states"], parent["subset_states"])
+                self.assertLess(retained["subset_states"], cold["subset_states"])
+
+            cohorts_grouped["shared/8x12"]["solvers"]["grouped_with_factors"]["merged_columns"] += 1
+            grouped["digest"] = gf.digest({k: v for k, v in grouped.items() if k != "digest"})
+            with TemporaryDirectory() as td:
+                path = Path(td) / "generation.json"
+                path.write_text(json.dumps(grouped))
+                with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                    runner.replay_generation(CACHE, path, lib, rules, injection_tip, 18, rectangular)
+
             cohorts_injection["shared/8x12"]["solvers"]["retained_factors"]["factor_hits"] += 1
             rectangular["digest"] = gf.digest({k: v for k, v in rectangular.items() if k != "digest"})
             with TemporaryDirectory() as td:

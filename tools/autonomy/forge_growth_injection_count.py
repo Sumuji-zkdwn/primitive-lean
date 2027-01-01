@@ -36,7 +36,7 @@ def column_count(rows, columns):
     return states[-1]
 
 
-def evaluate(trees, columns, policy):
+def evaluate(trees, columns, policy, *, solve=count.subset_count):
     full = (1 << columns) - 1
     stats = Counter()
     outputs = []
@@ -49,7 +49,8 @@ def evaluate(trees, columns, policy):
         if policy == "direct":
             total, factors = count.subset_count(rows, stats), {}
         else:
-            total, factors = schema.factor_step(rows, parent_factors, stats, allow_spare=True)
+            total, factors = schema.factor_step(
+                rows, parent_factors, stats, allow_spare=True, solve=solve)
         outputs.append(total)
         active_keys += sum(map(len, factors))
         stats["peak_factor_row_masks"] = max(stats["peak_factor_row_masks"], active_keys)
