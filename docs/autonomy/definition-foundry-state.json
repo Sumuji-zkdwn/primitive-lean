@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2026-12-31",
+  "last_utc_day": "2027-01-01",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -5399,6 +5399,147 @@
       "source_sha256": "ce3ce89937a726bb1554c1ca8ffd5469b91bacf333532aca64f948d182138554",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "362d43d734e339fe08d4422abb29d85336c5ab7c9eeae2462ada7c71a8bc5348"
+    },
+    {
+      "base_lean_sha256": "e6e9d796b15f5cf11161cd6d4a29a496ed8d931a66cd8055e83eb4ba3c0a6a8f",
+      "base_model": {
+        "name": "fd_53bba5616fcbab3b",
+        "observations": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ]
+        ]
+      },
+      "base_request_sha256": "daa060b2fd3c43a5b16f2a51321bc647a7bce10f047c045d2b5f98c5ea30d969",
+      "baseline": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            0,
+            4
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "2f03e03d015556c1dca21e7a060a44e954967764913855f44b687c190876939b",
+      "criterion": {
+        "direction": "decrease",
+        "metric": "global_distinctions"
+      },
+      "date": "2027-01-01",
+      "derived": {
+        "kind": "EQUIVALENT",
+        "pairs": [
+          [
+            0,
+            4
+          ]
+        ],
+        "reachable_pairs": 1
+      },
+      "derived_lean_sha256": "bda5d5faef3f0cdc67ea761a44afa116e5e6853e1c5299b01ed3b5a6833b09f8",
+      "derived_model": {
+        "name": "fd_fb15aab71108d48b",
+        "observations": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            2,
+            3,
+            3,
+            4,
+            6,
+            7,
+            7
+          ],
+          [
+            0,
+            3,
+            3,
+            3,
+            4,
+            7,
+            7,
+            7
+          ]
+        ]
+      },
+      "derived_request_sha256": "3db0136387e56b3e44a5e7c0dc122768e82f06031e6af51b8838d96d1ff15430",
+      "expression": {
+        "action": 0,
+        "arg": {
+          "op": "read"
+        },
+        "op": "after"
+      },
+      "finite_state_sha256": "4854b4e8525be3bdebeb569970ab110d705ca73a0c270f68bee6f5973f4454e5",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "define_2f3b800d33689b4c",
+      "metric": {
+        "baseline_kind": "EQUIVALENT",
+        "baseline_word": null,
+        "derived_kind": "EQUIVALENT",
+        "derived_word": null,
+        "direction": "decrease",
+        "metric": "global_distinctions",
+        "score": 12,
+        "value": -8
+      },
+      "parent": "define_4c8b6ff7b4344f3f",
+      "previous_sha256": "4c39c3913f1bc861fc1d555a6afca381dfc6ec2965c8985706ff8dfd49735f33",
+      "score": 12,
+      "semantics_sha256": "d2a4ba21c2ccd2d2770f42a81c27ac554f304487e85828dd474714a8131e078e",
+      "source_id": "foundry:define_4c8b6ff7b4344f3f",
+      "source_sha256": "ad8a1ebc045ace627ec70ace4a2d1f98723ed6a9b8d2f6fab5a4e2e7ef9cac11",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "1297312b48be459d276fecc175a0769f2c60517b0d401b2d04bb534e127c7c58"
     }
   ],
   "schema_version": 1
