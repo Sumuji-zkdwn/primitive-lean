@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2027-01-01",
+  "last_utc_day": "2027-01-02",
   "receipts": [
     {
       "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
@@ -5540,6 +5540,155 @@
       "source_sha256": "ad8a1ebc045ace627ec70ace4a2d1f98723ed6a9b8d2f6fab5a4e2e7ef9cac11",
       "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
       "strategy_state_sha256": "1297312b48be459d276fecc175a0769f2c60517b0d401b2d04bb534e127c7c58"
+    },
+    {
+      "base_lean_sha256": "741c1a16526a47fd6308ae465602e052a7804a4ed1652fdd2bf8d6c96a540271",
+      "base_model": {
+        "name": "fd_1f30ef3d048d1579",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "base_request_sha256": "7f5cf8606b0c64977f56490f76058ecf7b836543447a5733ad68f4fcd9b129dc",
+      "baseline": {
+        "kind": "DISTINGUISHABLE",
+        "reachable_pairs": 3,
+        "states_at_witness": [
+          2,
+          3
+        ],
+        "word": [
+          1,
+          1
+        ]
+      },
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "26ed547f5f28961f8c27cad220a25557f45639e53bffae86628e15900ca04a85",
+      "criterion": {
+        "direction": "decrease",
+        "metric": "global_distinctions"
+      },
+      "date": "2027-01-02",
+      "derived": {
+        "kind": "DISTINGUISHABLE",
+        "reachable_pairs": 1,
+        "states_at_witness": [
+          4,
+          5
+        ],
+        "word": []
+      },
+      "derived_lean_sha256": "6b7111ccab78fe420b086713cfd03819a4b2c1d184fb95aed370cd0dbb25f074",
+      "derived_model": {
+        "name": "fd_0525461162a66143",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            2,
+            3
+          ]
+        ]
+      },
+      "derived_request_sha256": "e19c5a584bc016ad7a23ccdc5f83aafd46896ab68f2541bc40875ccb3cc09f2c",
+      "expression": {
+        "action": 1,
+        "arg": {
+          "action": 1,
+          "arg": {
+            "op": "read"
+          },
+          "op": "after"
+        },
+        "op": "after"
+      },
+      "finite_state_sha256": "1e4a0fbd35708d712171837711afb223d3c8a0354ae3118a93b7828cff030352",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "id": "define_53d1eef95f2844de",
+      "metric": {
+        "baseline_kind": "DISTINGUISHABLE",
+        "baseline_word": [
+          1,
+          1
+        ],
+        "derived_kind": "DISTINGUISHABLE",
+        "derived_word": [],
+        "direction": "decrease",
+        "metric": "global_distinctions",
+        "score": 12,
+        "value": -6
+      },
+      "parent": null,
+      "previous_sha256": "2f03e03d015556c1dca21e7a060a44e954967764913855f44b687c190876939b",
+      "score": 12,
+      "semantics_sha256": "b87393bb0390809c60aeac7b95c97c9401387e731168a958341e856aec97c274",
+      "source_id": "reviewed:laakso",
+      "source_sha256": "dcb1ac7d4080ffa93cc9ca699cd556f5e51173ad06d8fb65d4aa2df97bc7e5a0",
+      "status": "LEAN_VERIFIED_FINITE_DEFINITION_ONLY",
+      "strategy_state_sha256": "0404f01f620a55737027997c1dddd5ec97619e91f6071e0372d92df0aca3c2b5"
     }
   ],
   "schema_version": 1
