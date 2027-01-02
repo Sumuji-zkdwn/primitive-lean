@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
-  "last_utc_day": "2027-01-01",
+  "last_utc_day": "2027-01-02",
   "receipts": [
     {
       "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
@@ -2108,6 +2108,55 @@
       "previous_sha256": "b48636fa79f8c363577aaedd70833cae0eade4ecb2be8d11d4545c6e333055dc",
       "request_sha256": "614b3b3aebe1d1910d7698b99e85e83ce27f080be48b6d37fba05ca4969cb0d2",
       "seed": "observer",
+      "status": "LEAN_VERIFIED_FINITE_ONLY",
+      "word": null
+    },
+    {
+      "catalog_sha256": "3f2a0c61e5e564b5bd44993c434eb752ff4ef98676585c8d25f6d9fbe2cd7d64",
+      "chain_sha256": "76df324f34e84b176fc340805a61eb607e18f5abe8612ba3e68dc1fb3f717315",
+      "comparison": "FINITE_PAIR_BEHAVIOR_CHANGED",
+      "day": "2027-01-02",
+      "depth": 2,
+      "fingerprint": "31860c7a4eba87e60626fca44beec936315e3d826f285fd1126492be76f160f4",
+      "head_sha": "0fa6917fec5a6821d37263d41175fd4e262cb708",
+      "lean_sha256": "d02509ac8ea24773abf47adacd94a9c7a2dac30eaa95ed6240f98b876404afba",
+      "model": {
+        "name": "fd_31860c7a4eba87e6",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          0
+        ],
+        "pair": [
+          4,
+          5
+        ],
+        "schema_version": 1,
+        "transitions": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ]
+      },
+      "mutation": "remove_last_action",
+      "name": "fd_31860c7a4eba87e6",
+      "outcome": "EQUIVALENT",
+      "parent": "fd_11342b922002ab25",
+      "previous_sha256": "83f88096a3a72d43bb3891af9ff9764044d288484c4f0c2214a67a49630e0e5d",
+      "request_sha256": "ef6060021246474cb9efe24a3c330fbdd5897b2545522f0090a4e47fba98702d",
+      "seed": "laakso",
       "status": "LEAN_VERIFIED_FINITE_ONLY",
       "word": null
     }
